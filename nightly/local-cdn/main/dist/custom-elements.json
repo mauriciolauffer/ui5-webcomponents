@@ -32928,21 +32928,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/bundle-assets/IconPensilJSXTemplate.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "IconPensilJSXTemplate",
-            "module": "dist/bundle-assets/IconPensilJSXTemplate.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "dist/colorpicker-utils/ColorValue.js",
       "declarations": [],
       "exports": [
@@ -33270,9 +33255,18 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/form-utils/FormUtils.js",
+      "path": "dist/bundle-assets/IconPensilJSXTemplate.js",
       "declarations": [],
-      "exports": []
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "IconPensilJSXTemplate",
+            "module": "dist/bundle-assets/IconPensilJSXTemplate.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
@@ -33375,6 +33369,12 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/form-utils/FormUtils.js",
+      "declarations": [],
+      "exports": []
     },
     {
       "kind": "javascript-module",
