@@ -139,6 +139,11 @@ declare class SideNavigationSelectableItemBase extends SideNavigationItemBase {
     get _ariaCurrent(): "page" | undefined;
     get _ariaSelected(): boolean | undefined;
     get _tagId(): string;
+    /**
+     * Forces the slotted tag onto a single line (truncated) in collapsed mode,
+     * and restores the author's wrapping when expanded.
+     */
+    _syncTagWrapping(): void;
     _onkeydown(e: KeyboardEvent): void;
     _onkeyup(e: KeyboardEvent): void;
     _onclick(e: MouseEvent): void;

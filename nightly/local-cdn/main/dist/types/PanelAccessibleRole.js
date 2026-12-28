@@ -22,6 +22,13 @@ var PanelAccessibleRole;
      * @public
      */
     PanelAccessibleRole["Region"] = "Region";
+    /**
+     * No ARIA role is rendered on the root element.
+     * Use this when the Panel is purely presentational and exposing it as a landmark would add noise for screen reader users.
+     * @public
+     * @since 2.30.0
+     */
+    PanelAccessibleRole["None"] = "None";
 })(PanelAccessibleRole || (PanelAccessibleRole = {}));
 export default PanelAccessibleRole;
 //# sourceMappingURL=PanelAccessibleRole.js.map

@@ -1,5 +1,6 @@
 import UI5Element from "@ui5/webcomponents-base/dist/UI5Element.js";
 import type { Slot, DefaultSlot } from "@ui5/webcomponents-base/dist/UI5Element.js";
+import type I18nBundle from "@ui5/webcomponents-base/dist/i18nBundle.js";
 /**
  * @class
  *
@@ -18,6 +19,7 @@ declare class ShellBarBranding extends UI5Element {
     eventDetails: {
         click: void;
     };
+    static i18nBundle: I18nBundle;
     /**
      * Defines the component href.
      *
@@ -50,12 +52,6 @@ declare class ShellBarBranding extends UI5Element {
      */
     accessibleName?: string;
     /**
-     * Defines if the title of the branding is shown on an S breakpoint.
-     * @default false
-     * @private
-     */
-    _isSBreakPoint: boolean;
-    /**
      * Defines the title for the ui5-shellbar-branding component.
      *
      * **Note:** Although this slot accepts HTML Elements, it is strongly recommended that you only use text in order to preserve the intended design.
@@ -68,10 +64,22 @@ declare class ShellBarBranding extends UI5Element {
      * @public
      */
     logo: Slot<HTMLElement>;
+    /**
+     * Returns `true` when the branding has neither an assigned logo nor title text,
+     * so it should render nothing instead of an empty.
+     * @private
+     */
+    get isEmpty(): boolean;
     get parsedRef(): string | undefined;
     get _role(): "button" | "link";
-    get accessibleNameText(): string | undefined;
+    /**
+     * Returns the trimmed text of the default (title) slot only — ignores the logo slot.
+     * @private
+     */
+    get titleText(): string | undefined;
+    get accessibleNameText(): string;
     _fireClick(): void;
+    onBeforeRendering(): void;
     private _activate;
     private _getAnchor;
     _onclick(e: MouseEvent): void;

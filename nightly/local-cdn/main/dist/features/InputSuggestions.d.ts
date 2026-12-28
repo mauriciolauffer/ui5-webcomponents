@@ -90,7 +90,6 @@ declare class Suggestions {
     _getListWidth(): number;
     _getPicker(): ResponsivePopover;
     get itemSelectionAnnounce(): string;
-    hightlightInput(text: string, input: string): string;
     get _hasValueState(): boolean;
     _clearSelectedSuggestionAndaccInfo(): void;
 }

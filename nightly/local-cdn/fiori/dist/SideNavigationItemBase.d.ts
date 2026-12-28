@@ -78,12 +78,6 @@ declare class SideNavigationItemBase extends UI5Element implements ITabbable {
     _groupDisabled: boolean;
     onEnterDOM(): void;
     get _tooltip(): string | undefined;
-    /**
-     * Returns the item's text as markup, with the portions matching the
-     * side navigation's `highlightedText` wrapped in `.ui5-sn-item-highlight`.
-     * @private
-     */
-    get _markupText(): string;
     get hasSubItems(): boolean;
     get effectiveDisabled(): boolean;
     get classesArray(): string[];

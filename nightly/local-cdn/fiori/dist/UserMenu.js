@@ -16,7 +16,7 @@ import { isPhone, isDesktop } from "@ui5/webcomponents-base/dist/Device.js";
 import UserMenuTemplate from "./UserMenuTemplate.js";
 import UserMenuCss from "./generated/themes/UserMenu.css.js";
 // Texts
-import { USER_MENU_OTHER_ACCOUNT_BUTTON_TXT, USER_MENU_MANAGE_ACCOUNT_BUTTON_TXT, USER_MENU_SIGN_OUT_BUTTON_TXT, USER_MENU_POPOVER_ACCESSIBLE_NAME, USER_MENU_EDIT_AVATAR_TXT, USER_MENU_EDIT_ACCOUNTS_TXT, USER_MENU_CLOSE_DIALOG_BUTTON, USER_MENU_POPOVER_ACCESSIBLE_ACCOUNT_SELECTED_TXT, USER_MENU_CURRENT_INFORMATION_TXT, USER_MENU_ACTIONS_TXT, USER_MENU_HEADING_TXT, } from "./generated/i18n/i18n-defaults.js";
+import { USER_MENU_OTHER_ACCOUNT_BUTTON_TXT, USER_MENU_MANAGE_ACCOUNT_BUTTON_TXT, USER_MENU_SIGN_OUT_BUTTON_TXT, USER_MENU_POPOVER_ACCESSIBLE_NAME, USER_MENU_EDIT_AVATAR_TXT, USER_MENU_EDIT_ACCOUNTS_TXT, USER_MENU_CLOSE_DIALOG_BUTTON, USER_MENU_POPOVER_ACCESSIBLE_ACCOUNT_SELECTED_TXT, USER_MENU_POPOVER_ACCOUNT_SELECTED_TOOLTIP_TXT, USER_MENU_CURRENT_INFORMATION_TXT, USER_MENU_ACTIONS_TXT, } from "./generated/i18n/i18n-defaults.js";
 const MENU_OPEN_DELAY = 300;
 /**
  * @class
@@ -273,6 +273,9 @@ let UserMenu = UserMenu_1 = class UserMenu extends UI5Element {
     get _closeDialogAriaLabel() {
         return UserMenu_1.i18nBundle.getText(USER_MENU_CLOSE_DIALOG_BUTTON);
     }
+    get _accountSelectedTooltipText() {
+        return UserMenu_1.i18nBundle.getText(USER_MENU_POPOVER_ACCOUNT_SELECTED_TOOLTIP_TXT);
+    }
     get accessibleNameText() {
         if (!this._selectedAccount) {
             return "";
@@ -284,9 +287,6 @@ let UserMenu = UserMenu_1 = class UserMenu extends UI5Element {
     }
     get _ariaLabelledByActions() {
         return UserMenu_1.i18nBundle.getText(USER_MENU_ACTIONS_TXT);
-    }
-    get _userMenuHeadingText() {
-        return UserMenu_1.i18nBundle.getText(USER_MENU_HEADING_TXT);
     }
     get _hasCustomFooter() {
         return this.footer.length > 0 && this.footer[0]?.innerHTML.trim() !== "";

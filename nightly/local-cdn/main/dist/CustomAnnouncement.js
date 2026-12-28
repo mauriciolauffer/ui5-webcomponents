@@ -4,7 +4,7 @@ import { ACC_STATE_EMPTY, ACC_STATE_REQUIRED, ACC_STATE_DISABLED, ACC_STATE_READ
 let i18nBundle;
 let invisibleText;
 const getBundle = () => {
-    i18nBundle ??= new I18nBundle("@ui5/webcomponents-base");
+    i18nBundle ??= new I18nBundle("@ui5/webcomponents");
     return i18nBundle;
 };
 const checkVisibility = (element) => {

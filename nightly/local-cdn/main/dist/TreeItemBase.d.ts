@@ -162,7 +162,6 @@ declare class TreeItemBase extends ListItem {
         ariaOwns: string | undefined;
         ariaHaspopup: import("@ui5/webcomponents-base/dist/types.js").AriaHasPopup | undefined;
         ariaLabel: string;
-        ariaLabelRadioButton: string;
         ariaSelected?: boolean;
         ariaChecked?: boolean;
         tooltip?: string;

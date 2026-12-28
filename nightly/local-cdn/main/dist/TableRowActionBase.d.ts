@@ -29,6 +29,7 @@ declare abstract class TableRowActionBase extends UI5Element {
         text: string;
         icon: string;
         interactive?: boolean;
+        disabled?: boolean;
     };
     isFixedAction(): boolean;
     onEnterDOM(): void;
@@ -37,5 +38,6 @@ declare abstract class TableRowActionBase extends UI5Element {
     get _text(): string;
     get _icon(): string;
     get _isInteractive(): boolean;
+    get _isDisabled(): boolean;
 }
 export default TableRowActionBase;

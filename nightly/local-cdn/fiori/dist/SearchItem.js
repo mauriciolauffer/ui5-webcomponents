@@ -11,7 +11,6 @@ import ListItemBase from "@ui5/webcomponents/dist/ListItemBase.js";
 import customElement from "@ui5/webcomponents-base/dist/decorators/customElement.js";
 import SearchItemTemplate from "./SearchItemTemplate.js";
 import SearchItemCss from "./generated/themes/SearchItem.css.js";
-import generateHighlightedMarkup from "@ui5/webcomponents-base/dist/util/generateHighlightedMarkup.js";
 import jsxRenderer from "@ui5/webcomponents-base/dist/renderer/JsxRenderer.js";
 import event from "@ui5/webcomponents-base/dist/decorators/event-strict.js";
 import { SEARCH_ITEM_DELETE_BUTTON_TOOLTIP, } from "./generated/i18n/i18n-defaults.js";
@@ -20,8 +19,6 @@ import { getFirstFocusableElement } from "@ui5/webcomponents-base/dist/util/Focu
 import { getTabbableElements } from "@ui5/webcomponents-base/dist/util/TabbableElements.js";
 import { isSpace, isEnter, isF2, isTabNext, isTabPrevious, } from "@ui5/webcomponents-base/dist/Keys.js";
 import { i18n } from "@ui5/webcomponents-base/dist/decorators.js";
-// @ts-expect-error
-import encodeXML from "@ui5/webcomponents-base/dist/sap/base/security/encodeXML.js";
 /**
  * @class
  *
@@ -55,7 +52,6 @@ let SearchItem = SearchItem_1 = class SearchItem extends ListItemBase {
          */
         this.deletable = false;
         this.highlightText = "";
-        this._markupText = "";
     }
     _onfocusin(e) {
         super._onfocusin(e);
@@ -149,11 +145,6 @@ let SearchItem = SearchItem_1 = class SearchItem extends ListItemBase {
         if (isSpace(e) || isEnter(e)) {
             this.fireDecoratorEvent("delete");
         }
-    }
-    onBeforeRendering() {
-        super.onBeforeRendering();
-        // bold the matched text
-        this._markupText = this.highlightText ? generateHighlightedMarkup((this.text || ""), this.highlightText) : encodeXML(this.text || "");
     }
     get _deleteButtonTooltip() {
         return SearchItem_1.i18nBundle.getText(SEARCH_ITEM_DELETE_BUTTON_TOOLTIP);

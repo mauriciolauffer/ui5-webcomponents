@@ -4,11 +4,14 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var SideNavigationSubItem_1;
 import customElement from "@ui5/webcomponents-base/dist/decorators/customElement.js";
 import jsxRender from "@ui5/webcomponents-base/dist/renderer/JsxRenderer.js";
 import slot from "@ui5/webcomponents-base/dist/decorators/slot-strict.js";
+import i18n from "@ui5/webcomponents-base/dist/decorators/i18n.js";
 import SideNavigationSelectableItemBase from "./SideNavigationSelectableItemBase.js";
 import SideNavigationSubItemTemplate from "./SideNavigationSubItemTemplate.js";
+import { SIDE_NAVIGATION_LIST_ITEM_TAG_TEXT } from "./generated/i18n/i18n-defaults.js";
 import "@ui5/webcomponents/dist/Tag.js";
 // Styles
 import SideNavigationSubItemCss from "./generated/themes/SideNavigationSubItem.css.js";
@@ -29,9 +32,18 @@ import SideNavigationSubItemCss from "./generated/themes/SideNavigationSubItem.c
  * @abstract
  * @since 1.0.0
  */
-let SideNavigationSubItem = class SideNavigationSubItem extends SideNavigationSelectableItemBase {
+let SideNavigationSubItem = SideNavigationSubItem_1 = class SideNavigationSubItem extends SideNavigationSelectableItemBase {
     get hasTag() {
         return !!this.tag.length;
+    }
+    onBeforeRendering() {
+        this._syncTagWrapping();
+    }
+    get _tagText() {
+        return this.tag[0]?.textContent?.trim() ?? "";
+    }
+    get _tagDescriptionText() {
+        return this.hasTag ? SideNavigationSubItem_1.i18nBundle.getText(SIDE_NAVIGATION_LIST_ITEM_TAG_TEXT, this._tagText) : undefined;
     }
     get _textId() {
         return `${this._id}-text`;
@@ -65,7 +77,10 @@ let SideNavigationSubItem = class SideNavigationSubItem extends SideNavigationSe
 __decorate([
     slot({ type: HTMLElement })
 ], SideNavigationSubItem.prototype, "tag", void 0);
-SideNavigationSubItem = __decorate([
+__decorate([
+    i18n("@ui5/webcomponents-fiori")
+], SideNavigationSubItem, "i18nBundle", void 0);
+SideNavigationSubItem = SideNavigationSubItem_1 = __decorate([
     customElement({
         tag: "ui5-side-navigation-sub-item",
         renderer: jsxRender,

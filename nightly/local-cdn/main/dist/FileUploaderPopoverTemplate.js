@@ -3,7 +3,7 @@ import Icon from "./Icon.js";
 import Popover from "./Popover.js";
 import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
 export default function FileUploaderPopoverTemplate() {
-    return (_jsx(Popover, { preventInitialFocus: true, preventFocusRestore: true, hideArrow: true, placement: "Bottom", horizontalAlign: "Start", class: "ui5-valuestatemessage-popover", children: _jsxs("div", { slot: "header", class: {
+    return (_jsx(Popover, { preventInitialFocus: true, preventFocusRestore: true, hideArrow: true, accessibleRole: "None", placement: "Bottom", horizontalAlign: "Start", class: "ui5-valuestatemessage-popover", children: _jsxs("div", { slot: "header", class: {
                 "ui5-valuestatemessage-root": true,
                 "ui5-valuestatemessage--success": this.valueState === ValueState.Positive,
                 "ui5-valuestatemessage--error": this.valueState === ValueState.Negative,

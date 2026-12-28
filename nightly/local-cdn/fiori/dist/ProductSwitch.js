@@ -47,6 +47,21 @@ import ProductSwitchCss from "./generated/themes/ProductSwitch.css.js";
 let ProductSwitch = ProductSwitch_1 = class ProductSwitch extends UI5Element {
     constructor() {
         super();
+        /**
+         * Defines whether the component is in loading state.
+         * When set to `true`, the component displays a busy indicator over its content.
+         * @default false
+         * @public
+         * @since 2.29.0
+         */
+        this.loading = false;
+        /**
+         * Defines the delay in milliseconds, after which the busy indicator will show up for this component.
+         * @default 1000
+         * @public
+         * @since 2.29.0
+         */
+        this.loadingDelay = 1000;
         this._currentIndex = 0;
         this._rowSize = 4;
         this._itemNavigation = new ItemNavigation(this, {
@@ -55,20 +70,14 @@ let ProductSwitch = ProductSwitch_1 = class ProductSwitch extends UI5Element {
         });
         this._handleResizeBound = this._handleResize.bind(this);
     }
-    static get ROW_MIN_WIDTH() {
-        return {
-            ONE_COLUMN: 600,
-            THREE_COLUMN: 900,
-        };
-    }
     get _ariaLabelText() {
         return ProductSwitch_1.i18nBundle.getText(PRODUCT_SWITCH_CONTAINER_LABEL);
     }
     onEnterDOM() {
-        ResizeHandler.register(document.body, this._handleResizeBound);
+        ResizeHandler.register(this, this._handleResizeBound);
     }
     onExitDOM() {
-        ResizeHandler.deregister(document.body, this._handleResizeBound);
+        ResizeHandler.deregister(this, this._handleResizeBound);
     }
     onBeforeRendering() {
         if (this.items.length > 6) {
@@ -82,19 +91,36 @@ let ProductSwitch = ProductSwitch_1 = class ProductSwitch extends UI5Element {
         }
     }
     _handleResize() {
-        const documentWidth = document.body.clientWidth;
-        if (documentWidth <= this.constructor.ROW_MIN_WIDTH.ONE_COLUMN) {
-            this._setRowSize(1);
+        const items = this.items;
+        if (!items.length) {
+            return;
         }
-        else if (this.items.length <= 2) {
-            this._setRowSize(2);
+        const root = this.shadowRoot?.querySelector(".ui5-product-switch-root");
+        if (!root) {
+            return;
         }
-        else if (documentWidth <= this.constructor.ROW_MIN_WIDTH.THREE_COLUMN || this.items.length <= 6) {
-            this._setRowSize(3);
+        // Derive the column count from the component's own available width (not the
+        // viewport), so the keyboard navigation matches the columns that actually render.
+        const firstItemStyle = getComputedStyle(items[0]);
+        const itemOuterWidth = items[0].offsetWidth
+            + parseFloat(firstItemStyle.marginLeft)
+            + parseFloat(firstItemStyle.marginRight);
+        if (itemOuterWidth <= 0) {
+            return;
         }
-        else {
-            this._setRowSize(4);
+        const rootStyle = getComputedStyle(root);
+        const availableWidth = root.clientWidth
+            - parseFloat(rootStyle.paddingLeft)
+            - parseFloat(rootStyle.paddingRight);
+        let maxColumnsByItems = 3;
+        if (items.length > 6) {
+            maxColumnsByItems = 4;
         }
+        else if (items.length <= 2) {
+            maxColumnsByItems = 2;
+        }
+        const columnsByWidth = Math.floor(availableWidth / itemOuterWidth);
+        this._setRowSize(Math.max(1, Math.min(columnsByWidth, maxColumnsByItems)));
     }
     handleProductSwitchItemClick(e) {
         this.items.forEach(item => { item.selected = false; });
@@ -132,6 +158,12 @@ let ProductSwitch = ProductSwitch_1 = class ProductSwitch extends UI5Element {
         return this._itemNavigation._getCurrentItem();
     }
 };
+__decorate([
+    property({ type: Boolean })
+], ProductSwitch.prototype, "loading", void 0);
+__decorate([
+    property({ type: Number })
+], ProductSwitch.prototype, "loadingDelay", void 0);
 __decorate([
     property({ type: Number })
 ], ProductSwitch.prototype, "desktopColumns", void 0);

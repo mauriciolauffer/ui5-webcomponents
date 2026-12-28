@@ -1,3 +1,4 @@
+import type I18nBundle from "@ui5/webcomponents-base/dist/i18nBundle.js";
 import type { Slot } from "@ui5/webcomponents-base/dist/UI5Element.js";
 import SideNavigationSelectableItemBase from "./SideNavigationSelectableItemBase.js";
 import "@ui5/webcomponents/dist/Tag.js";
@@ -19,6 +20,7 @@ import "@ui5/webcomponents/dist/Tag.js";
  * @since 1.0.0
  */
 declare class SideNavigationSubItem extends SideNavigationSelectableItemBase {
+    static i18nBundle: I18nBundle;
     /**
      * Defines the tag to be displayed.
      *
@@ -39,6 +41,9 @@ declare class SideNavigationSubItem extends SideNavigationSelectableItemBase {
      */
     tag: Slot<HTMLElement>;
     get hasTag(): boolean;
+    onBeforeRendering(): void;
+    get _tagText(): string;
+    get _tagDescriptionText(): string | undefined;
     get _textId(): string;
     get _describedBy(): string | undefined;
     _onkeydown(e: KeyboardEvent): void;

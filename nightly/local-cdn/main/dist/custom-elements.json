@@ -3154,6 +3154,10 @@
             {
               "description": "Used to style the content of the component",
               "name": "content"
+            },
+            {
+              "description": "Used to style the item of the component",
+              "name": "item"
             }
           ],
           "slots": [
@@ -7163,7 +7167,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -7183,7 +7187,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -7241,7 +7245,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "privacy": "public"
             },
             {
@@ -7251,7 +7255,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "privacy": "public"
             },
             {
@@ -7260,7 +7264,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -7318,7 +7322,7 @@
                 ]
               },
               "default": "\"Text\"",
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "privacy": "public"
             },
             {
@@ -7367,7 +7371,7 @@
             },
             {
               "name": "valueStateMessage",
-              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state.\n\n**Note:** If the component has `suggestionItems`,\nthe `valueStateMessage` would be displayed as part of the same popover, if used on desktop, or dialog - on phone."
+              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state."
             }
           ],
           "cssParts": [
@@ -7395,7 +7399,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "name": "accessible-description-ref",
               "default": "undefined",
               "fieldName": "accessibleDescriptionRef",
@@ -7413,7 +7417,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "name": "accessible-name-ref",
               "default": "undefined",
               "fieldName": "accessibleNameRef",
@@ -7458,7 +7462,7 @@
               }
             },
             {
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "name": "no-typeahead",
               "default": "false",
               "fieldName": "noTypeahead",
@@ -7467,7 +7471,7 @@
               }
             },
             {
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "name": "open",
               "default": "false",
               "fieldName": "open",
@@ -7476,7 +7480,7 @@
               }
             },
             {
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "name": "placeholder",
               "default": "undefined",
               "fieldName": "placeholder",
@@ -7521,7 +7525,7 @@
               }
             },
             {
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "name": "type",
               "default": "\"Text\"",
               "fieldName": "type",
@@ -7554,7 +7558,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the input operation has finished by pressing Enter or on focusout."
+              "description": "Fired when the input operation has finished, either by pressing Enter or on focusout."
             },
             {
               "name": "close",
@@ -7568,7 +7572,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the value of the component changes at each keystroke,\nand when a suggestion item has been selected."
+              "description": "Fired when the value of the component changes with each keystroke."
             },
             {
               "name": "open",
@@ -10660,7 +10664,7 @@
             },
             {
               "name": "valueStateMessage",
-              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state.\n\n**Note:** If the component has `suggestionItems`,\nthe `valueStateMessage` would be displayed as part of the same popover, if used on desktop, or dialog - on phone."
+              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state."
             }
           ],
           "members": [
@@ -10680,7 +10684,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -10700,7 +10704,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -10758,7 +10762,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "privacy": "public"
             },
             {
@@ -10768,7 +10772,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "privacy": "public"
             },
             {
@@ -10777,7 +10781,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -10835,7 +10839,7 @@
                 ]
               },
               "default": "\"Text\"",
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "privacy": "public"
             },
             {
@@ -10872,7 +10876,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the input operation has finished by pressing Enter or on focusout."
+              "description": "Fired when the input operation has finished, either by pressing Enter or on focusout."
             },
             {
               "name": "close",
@@ -10886,7 +10890,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the value of the component changes at each keystroke,\nand when a suggestion item has been selected."
+              "description": "Fired when the value of the component changes with each keystroke."
             },
             {
               "name": "open",
@@ -10928,7 +10932,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "name": "accessible-description-ref",
               "default": "undefined",
               "fieldName": "accessibleDescriptionRef",
@@ -10946,7 +10950,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "name": "accessible-name-ref",
               "default": "undefined",
               "fieldName": "accessibleNameRef",
@@ -10991,7 +10995,7 @@
               }
             },
             {
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "name": "no-typeahead",
               "default": "false",
               "fieldName": "noTypeahead",
@@ -11000,7 +11004,7 @@
               }
             },
             {
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "name": "open",
               "default": "false",
               "fieldName": "open",
@@ -11009,7 +11013,7 @@
               }
             },
             {
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "name": "placeholder",
               "default": "undefined",
               "fieldName": "placeholder",
@@ -11054,7 +11058,360 @@
               }
             },
             {
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
+              "name": "type",
+              "default": "\"Text\"",
+              "fieldName": "type",
+              "type": {
+                "text": "\"Text\" | \"Email\" | \"Number\" | \"Password\" | \"Tel\" | \"URL\" | \"Search\""
+              }
+            },
+            {
+              "description": "Defines the value of the component.\n\n**Note:** The property is updated upon typing.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "description": "Defines the value state of the component.",
+              "name": "value-state",
+              "default": "\"None\"",
+              "fieldName": "valueState",
+              "type": {
+                "text": "\"None\" | \"Positive\" | \"Critical\" | \"Negative\" | \"Information\""
+              }
+            }
+          ],
+          "superclass": {
+            "name": "InputField",
+            "package": "@ui5/webcomponents",
+            "module": "dist/InputField.js"
+          },
+          "tagName": "ui5-input",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "Input",
+            "module": "dist/Input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-input",
+          "declaration": {
+            "name": "Input",
+            "module": "dist/Input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputField.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `InputField` is a private base class for input components that provides basic input functionality\nwithout any suggestion-related features. It handles value state, icons, form integration, and accessibility.\n\n**Note:** This is an internal base class and should not be used directly.\nUse `ui5-input` or `ui5-input-table-suggest` instead.",
+          "name": "InputField",
+          "slots": [
+            {
+              "name": "icon",
+              "description": "Defines the icon to be displayed in the component."
+            },
+            {
+              "name": "valueStateMessage",
+              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "accessibleDescription",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the accessible description of the component.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleDescriptionRef",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleName",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the accessible ARIA name of the component.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleNameRef",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the component is in disabled state.\n\n**Note:** A disabled component is completely noninteractive.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Sets the maximum number of characters available in the input field.\n\n**Note:** This property is not compatible with the ui5-input type InputType.Number. If the ui5-input type is set to Number, the maxlength value is ignored.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Determines the name by which the component will be identified upon submission in an HTML form.\n\n**Note:** This property is only applicable within the context of an HTML Form element.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the component is read-only.\n\n**Note:** A read-only component is not editable,\nbut still provides visual feedback upon user interaction.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the component is required.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "showClearIcon",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the clear icon of the input will be shown.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "InputType",
+                "references": [
+                  {
+                    "name": "InputType",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/types/InputType.js"
+                  }
+                ]
+              },
+              "default": "\"Text\"",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Defines the value of the component.\n\n**Note:** The property is updated upon typing.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "valueState",
+              "type": {
+                "text": "ValueState",
+                "references": [
+                  {
+                    "name": "ValueState",
+                    "package": "@ui5/webcomponents-base",
+                    "module": "dist/types/ValueState.js"
+                  }
+                ]
+              },
+              "default": "\"None\"",
+              "description": "Defines the value state of the component.",
+              "privacy": "public"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the input operation has finished, either by pressing Enter or on focusout."
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the value of the component changes with each keystroke."
+            },
+            {
+              "name": "select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when some text has been selected."
+            }
+          ],
+          "attributes": [
+            {
+              "description": "Defines the accessible description of the component.",
+              "name": "accessible-description",
+              "default": "undefined",
+              "fieldName": "accessibleDescription",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
+              "name": "accessible-description-ref",
+              "default": "undefined",
+              "fieldName": "accessibleDescriptionRef",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines the accessible ARIA name of the component.",
+              "name": "accessible-name",
+              "default": "undefined",
+              "fieldName": "accessibleName",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
+              "name": "accessible-name-ref",
+              "default": "undefined",
+              "fieldName": "accessibleNameRef",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines whether the component is in disabled state.\n\n**Note:** A disabled component is completely noninteractive.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Sets the maximum number of characters available in the input field.\n\n**Note:** This property is not compatible with the ui5-input type InputType.Number. If the ui5-input type is set to Number, the maxlength value is ignored.",
+              "name": "maxlength",
+              "default": "undefined",
+              "fieldName": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "description": "Determines the name by which the component will be identified upon submission in an HTML form.\n\n**Note:** This property is only applicable within the context of an HTML Form element.",
+              "name": "name",
+              "default": "undefined",
+              "fieldName": "name",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
+              "name": "placeholder",
+              "default": "undefined",
+              "fieldName": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines whether the component is read-only.\n\n**Note:** A read-only component is not editable,\nbut still provides visual feedback upon user interaction.",
+              "name": "readonly",
+              "default": "false",
+              "fieldName": "readonly",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines whether the component is required.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines whether the clear icon of the input will be shown.",
+              "name": "show-clear-icon",
+              "default": "false",
+              "fieldName": "showClearIcon",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "name": "type",
               "default": "\"Text\"",
               "fieldName": "type",
@@ -11086,7 +11443,7 @@
             "package": "@ui5/webcomponents-base",
             "module": "dist/UI5Element.js"
           },
-          "tagName": "ui5-input",
+          "tagName": "ui5-input-field",
           "customElement": true
         }
       ],
@@ -11095,16 +11452,31 @@
           "kind": "js",
           "name": "default",
           "declaration": {
-            "name": "Input",
-            "module": "dist/Input.js"
+            "name": "InputField",
+            "module": "dist/InputField.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "ui5-input",
+          "name": "ui5-input-field",
           "declaration": {
-            "name": "Input",
-            "module": "dist/Input.js"
+            "name": "InputField",
+            "module": "dist/InputField.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputFieldTemplate.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputFieldTemplate",
+            "module": "dist/InputFieldTemplate.js"
           }
         }
       ]
@@ -11222,6 +11594,1011 @@
           "declaration": {
             "name": "InputPopoverTemplate",
             "module": "dist/InputPopoverTemplate.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputTableSuggest.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `ui5-input-table-suggest` component is an input field with tabular suggestion support.\nIt displays suggestions in a table format with multiple columns, allowing users to\nsee more information about each suggestion before selecting it.\n\nThis component supports:\n- Multiple columns via the `headerRow` slot\n- Tabular rows via the default (`rows`) slot\n- Automatic popin mode for responsive behavior\n\n### Usage\n\nUse this component when:\n- Users need to see additional information in columns for each suggestion\n- A simple text-based suggestion list is not sufficient\n- You want to display data in a tabular format\n\n### Structure\n\nThis component uses its own tabular suggestion mechanism instead of the standard\n`showSuggestions` / `suggestionItems` from ui5-input. The tabular suggestions\nare defined via:\n- `headerRow`: Table header cells defining the columns\n- `rows` (default slot): Table rows with cells containing the suggestion data\n\n**Note:** Autocomplete (typeahead) is based on the first column of suggestion rows only.\n\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/InputTableSuggest.js\";`",
+          "name": "InputTableSuggest",
+          "slots": [
+            {
+              "name": "default",
+              "description": "Defines the rows for the tabular suggestions.\nUse the `ui5-input-table-suggest-row` component with `ui5-input-table-suggest-cell`\nchildren to define each suggestion row.\n\n**Note:** The cells in each row should correspond to the columns defined in the `headerRow`."
+            },
+            {
+              "name": "headerRow",
+              "description": "Defines the columns for the tabular suggestions.\nUse a single `ui5-input-table-suggest-header-row` component with\n`ui5-input-table-suggest-header-cell` children to define the columns.\n\n**Note:** This is a single-element slot. Provide exactly one `ui5-input-table-suggest-header-row`."
+            },
+            {
+              "name": "icon",
+              "description": "Defines the icon to be displayed in the component."
+            },
+            {
+              "name": "valueStateMessage",
+              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "accessibleDescription",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the accessible description of the component.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleDescriptionRef",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleName",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the accessible ARIA name of the component.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleNameRef",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the component is in disabled state.\n\n**Note:** A disabled component is completely noninteractive.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Sets the maximum number of characters available in the input field.\n\n**Note:** This property is not compatible with the ui5-input type InputType.Number. If the ui5-input type is set to Number, the maxlength value is ignored.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Determines the name by which the component will be identified upon submission in an HTML form.\n\n**Note:** This property is only applicable within the context of an HTML Form element.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "noTypeahead",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the typeahead feature is disabled.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the component is read-only.\n\n**Note:** A read-only component is not editable,\nbut still provides visual feedback upon user interaction.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the component is required.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "showClearIcon",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the clear icon of the input will be shown.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "showSuggestions",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether suggestions should be shown.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "InputType",
+                "references": [
+                  {
+                    "name": "InputType",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/types/InputType.js"
+                  }
+                ]
+              },
+              "default": "\"Text\"",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Defines the value of the component.\n\n**Note:** The property is updated upon typing.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "valueState",
+              "type": {
+                "text": "ValueState",
+                "references": [
+                  {
+                    "name": "ValueState",
+                    "package": "@ui5/webcomponents-base",
+                    "module": "dist/types/ValueState.js"
+                  }
+                ]
+              },
+              "default": "\"None\"",
+              "description": "Defines the value state of the component.",
+              "privacy": "public"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the input operation has finished, either by pressing Enter or on focusout."
+            },
+            {
+              "name": "close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the suggestions picker is closed."
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the value of the component changes with each keystroke."
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the suggestions picker is opened."
+            },
+            {
+              "name": "select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when some text has been selected."
+            },
+            {
+              "name": "selection-change",
+              "type": {
+                "text": "CustomEvent<InputTableSuggestSelectionChangeEventDetail>",
+                "references": [
+                  {
+                    "name": "InputTableSuggestSelectionChangeEventDetail",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/InputTableSuggest.js"
+                  }
+                ]
+              },
+              "description": "Fired when a suggestion row is highlighted during navigation or selected by the user."
+            },
+            {
+              "name": "suggestion-scroll",
+              "type": {
+                "text": "CustomEvent<InputTableSuggestScrollEventDetail>",
+                "references": [
+                  {
+                    "name": "InputTableSuggestScrollEventDetail",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/InputTableSuggest.js"
+                  }
+                ]
+              },
+              "description": "Fired when the user scrolls the suggestions picker."
+            }
+          ],
+          "attributes": [
+            {
+              "description": "Defines the accessible description of the component.",
+              "name": "accessible-description",
+              "default": "undefined",
+              "fieldName": "accessibleDescription",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
+              "name": "accessible-description-ref",
+              "default": "undefined",
+              "fieldName": "accessibleDescriptionRef",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines the accessible ARIA name of the component.",
+              "name": "accessible-name",
+              "default": "undefined",
+              "fieldName": "accessibleName",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
+              "name": "accessible-name-ref",
+              "default": "undefined",
+              "fieldName": "accessibleNameRef",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines whether the component is in disabled state.\n\n**Note:** A disabled component is completely noninteractive.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Sets the maximum number of characters available in the input field.\n\n**Note:** This property is not compatible with the ui5-input type InputType.Number. If the ui5-input type is set to Number, the maxlength value is ignored.",
+              "name": "maxlength",
+              "default": "undefined",
+              "fieldName": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "description": "Determines the name by which the component will be identified upon submission in an HTML form.\n\n**Note:** This property is only applicable within the context of an HTML Form element.",
+              "name": "name",
+              "default": "undefined",
+              "fieldName": "name",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines whether the typeahead feature is disabled.",
+              "name": "no-typeahead",
+              "default": "false",
+              "fieldName": "noTypeahead",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
+              "name": "placeholder",
+              "default": "undefined",
+              "fieldName": "placeholder",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines whether the component is read-only.\n\n**Note:** A read-only component is not editable,\nbut still provides visual feedback upon user interaction.",
+              "name": "readonly",
+              "default": "false",
+              "fieldName": "readonly",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines whether the component is required.",
+              "name": "required",
+              "default": "false",
+              "fieldName": "required",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines whether the clear icon of the input will be shown.",
+              "name": "show-clear-icon",
+              "default": "false",
+              "fieldName": "showClearIcon",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines whether suggestions should be shown.",
+              "name": "show-suggestions",
+              "default": "false",
+              "fieldName": "showSuggestions",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
+              "name": "type",
+              "default": "\"Text\"",
+              "fieldName": "type",
+              "type": {
+                "text": "\"Text\" | \"Email\" | \"Number\" | \"Password\" | \"Tel\" | \"URL\" | \"Search\""
+              }
+            },
+            {
+              "description": "Defines the value of the component.\n\n**Note:** The property is updated upon typing.",
+              "name": "value",
+              "default": "\"\"",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "description": "Defines the value state of the component.",
+              "name": "value-state",
+              "default": "\"None\"",
+              "fieldName": "valueState",
+              "type": {
+                "text": "\"None\" | \"Positive\" | \"Critical\" | \"Negative\" | \"Information\""
+              }
+            }
+          ],
+          "superclass": {
+            "name": "InputField",
+            "package": "@ui5/webcomponents",
+            "module": "dist/InputField.js"
+          },
+          "tagName": "ui5-input-table-suggest",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputTableSuggest",
+            "module": "dist/InputTableSuggest.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-input-table-suggest",
+          "declaration": {
+            "name": "InputTableSuggest",
+            "module": "dist/InputTableSuggest.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputTableSuggestCell.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `ui5-input-table-suggest-cell` component represents a cell in a `ui5-input-table-suggest-row`.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/InputTableSuggestCell.js\";`",
+          "name": "InputTableSuggestCell",
+          "members": [
+            {
+              "kind": "field",
+              "name": "horizontalAlign",
+              "type": {
+                "text": "TableCellHorizontalAlign | undefined",
+                "references": [
+                  {
+                    "name": "TableCellHorizontalAlign",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/types/TableCellHorizontalAlign.js"
+                  }
+                ]
+              },
+              "description": "Determines the horizontal alignment of table cells.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "merged",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the cell is visually merged with the cell directly above it.\n\nThis is useful if consecutive cells in a column have the same value and should visually appear as a single merged cell.\nAlthough the cell is visually merged with the previous one, its content must still be provided for accessibility purposes.\n**Note:** This feature is disabled when cells are rendered as a popin, and should remain `false` for interactive cell content.",
+              "privacy": "public"
+            }
+          ],
+          "superclass": {
+            "name": "TableCell",
+            "package": "@ui5/webcomponents",
+            "module": "dist/TableCell.js"
+          },
+          "tagName": "ui5-input-table-suggest-cell",
+          "customElement": true,
+          "attributes": [
+            {
+              "description": "Determines the horizontal alignment of table cells.",
+              "name": "horizontal-align",
+              "default": "undefined",
+              "fieldName": "horizontalAlign",
+              "type": {
+                "text": "\"Start\" | \"End\" | \"Center\" | \"Left\" | \"Right\" | undefined"
+              }
+            },
+            {
+              "description": "Defines whether the cell is visually merged with the cell directly above it.\n\nThis is useful if consecutive cells in a column have the same value and should visually appear as a single merged cell.\nAlthough the cell is visually merged with the previous one, its content must still be provided for accessibility purposes.\n**Note:** This feature is disabled when cells are rendered as a popin, and should remain `false` for interactive cell content.",
+              "name": "merged",
+              "default": "false",
+              "fieldName": "merged",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "Defines the content of the component."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputTableSuggestCell",
+            "module": "dist/InputTableSuggestCell.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-input-table-suggest-cell",
+          "declaration": {
+            "name": "InputTableSuggestCell",
+            "module": "dist/InputTableSuggestCell.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputTableSuggestHeaderCell.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `ui5-input-table-suggest-header-cell` component represents a column in the\n`ui5-input-table-suggest-header-row`.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/InputTableSuggestHeaderCell.js\";`",
+          "name": "InputTableSuggestHeaderCell",
+          "slots": [
+            {
+              "name": "default",
+              "description": "Defines the content of the component."
+            },
+            {
+              "name": "action",
+              "description": "Defines the action of the column.\n\n**Note:** While multiple actions are technically possible, this is not supported."
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "horizontalAlign",
+              "type": {
+                "text": "TableCellHorizontalAlign | undefined",
+                "references": [
+                  {
+                    "name": "TableCellHorizontalAlign",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/types/TableCellHorizontalAlign.js"
+                  }
+                ]
+              },
+              "description": "Determines the horizontal alignment of table cells.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the column header is interactive.\n\nIf set to `true`, the column header can be activated by a click, <kbd>Enter</kbd> or <kbd>Space</kbd>,\nwhich fires the `header-click` event and can be used, for example, to open a column menu.\nA hover effect is shown to signal the interactivity to the user.\n\n**Note:** If the click opens a menu or dialog, set the `aria-haspopup` attribute on the `ui5-table-header-cell`\ncorrespondingly. This allows assistive technologies to properly announce the associated popup.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "minWidth",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the minimum width of the column.\n\nIf the suggestion table moves columns into the popin, the column will move into the popin\nonce its minimum width no longer fits.",
+              "privacy": "public",
+              "default": "undefined"
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the width of the column.\n\nBy default, the column will grow and shrink according to the available space.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "importance",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Defines the importance of the column.\n\nThis property affects the popin behaviour.\nColumns with higher importance will move into the popin area later then less important\ncolumns.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "popinHidden",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines if the column is hidden in the popin.\n\n**Note:** Please be aware that hiding the column in the popin might lead to accessibility issues as\nusers might not be able to access the content of the column on small screens.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "popinText",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "The text for the column when it pops in.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "sortIndicator",
+              "type": {
+                "text": "SortOrder",
+                "references": [
+                  {
+                    "name": "SortOrder",
+                    "package": "@ui5/webcomponents-base",
+                    "module": "dist/types/SortOrder.js"
+                  }
+                ]
+              },
+              "default": "\"None\"",
+              "description": "Defines the sort indicator of the column.",
+              "privacy": "public"
+            }
+          ],
+          "attributes": [
+            {
+              "description": "Determines the horizontal alignment of table cells.",
+              "name": "horizontal-align",
+              "default": "undefined",
+              "fieldName": "horizontalAlign",
+              "type": {
+                "text": "\"Start\" | \"End\" | \"Center\" | \"Left\" | \"Right\" | undefined"
+              }
+            },
+            {
+              "description": "Defines the importance of the column.\n\nThis property affects the popin behaviour.\nColumns with higher importance will move into the popin area later then less important\ncolumns.",
+              "name": "importance",
+              "default": "0",
+              "fieldName": "importance",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "description": "Defines whether the column header is interactive.\n\nIf set to `true`, the column header can be activated by a click, <kbd>Enter</kbd> or <kbd>Space</kbd>,\nwhich fires the `header-click` event and can be used, for example, to open a column menu.\nA hover effect is shown to signal the interactivity to the user.\n\n**Note:** If the click opens a menu or dialog, set the `aria-haspopup` attribute on the `ui5-table-header-cell`\ncorrespondingly. This allows assistive technologies to properly announce the associated popup.",
+              "name": "interactive",
+              "default": "false",
+              "fieldName": "interactive",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines the minimum width of the column.\n\nIf the suggestion table moves columns into the popin, the column will move into the popin\nonce its minimum width no longer fits.",
+              "name": "min-width",
+              "default": "undefined",
+              "fieldName": "minWidth",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines if the column is hidden in the popin.\n\n**Note:** Please be aware that hiding the column in the popin might lead to accessibility issues as\nusers might not be able to access the content of the column on small screens.",
+              "name": "popin-hidden",
+              "default": "false",
+              "fieldName": "popinHidden",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "The text for the column when it pops in.",
+              "name": "popin-text",
+              "default": "undefined",
+              "fieldName": "popinText",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines the sort indicator of the column.",
+              "name": "sort-indicator",
+              "default": "\"None\"",
+              "fieldName": "sortIndicator",
+              "type": {
+                "text": "\"None\" | \"Ascending\" | \"Descending\""
+              }
+            },
+            {
+              "description": "Defines the width of the column.\n\nBy default, the column will grow and shrink according to the available space.",
+              "name": "width",
+              "default": "undefined",
+              "fieldName": "width",
+              "type": {
+                "text": "string | undefined"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "TableHeaderCell",
+            "package": "@ui5/webcomponents",
+            "module": "dist/TableHeaderCell.js"
+          },
+          "tagName": "ui5-input-table-suggest-header-cell",
+          "customElement": true,
+          "events": [
+            {
+              "name": "header-click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the column header is activated by a click, <kbd>Enter</kbd> or <kbd>Space</kbd>.\n\n**Note:** This event is only fired if the `interactive` property is set to `true`."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputTableSuggestHeaderCell",
+            "module": "dist/InputTableSuggestHeaderCell.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-input-table-suggest-header-cell",
+          "declaration": {
+            "name": "InputTableSuggestHeaderCell",
+            "module": "dist/InputTableSuggestHeaderCell.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputTableSuggestHeaderRow.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `ui5-input-table-suggest-header-row` component represents the header row in the `ui5-input-table-suggest`.\nIt is authored in the `headerRow` slot of `ui5-input-table-suggest` and uses\n`ui5-input-table-suggest-header-cell` children to define the columns.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/InputTableSuggestHeaderRow.js\";`",
+          "name": "InputTableSuggestHeaderRow",
+          "slots": [
+            {
+              "name": "default",
+              "description": "Defines the columns of the suggestion table.\n\n**Note:** Use `ui5-input-table-suggest-header-cell` for the intended design."
+            },
+            {
+              "name": "status",
+              "description": "Defines the status configuration of the table.\nIts presence reserves the status column and enables the `ui5-table-row-status` of the rows to be rendered."
+            }
+          ],
+          "superclass": {
+            "name": "TableHeaderRow",
+            "package": "@ui5/webcomponents",
+            "module": "dist/TableHeaderRow.js"
+          },
+          "tagName": "ui5-input-table-suggest-header-row",
+          "customElement": true,
+          "attributes": [
+            {
+              "description": "Sticks the `ui5-table-header-row` to the top of a table.\n\nNote: If used in combination with overflowMode \"Scroll\", the table needs a defined height for the sticky header to work as expected.",
+              "name": "sticky",
+              "default": "false",
+              "fieldName": "sticky",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "sticky",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Sticks the `ui5-table-header-row` to the top of a table.\n\nNote: If used in combination with overflowMode \"Scroll\", the table needs a defined height for the sticky header to work as expected.",
+              "privacy": "public"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputTableSuggestHeaderRow",
+            "module": "dist/InputTableSuggestHeaderRow.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-input-table-suggest-header-row",
+          "declaration": {
+            "name": "InputTableSuggestHeaderRow",
+            "module": "dist/InputTableSuggestHeaderRow.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputTableSuggestPopoverTemplate.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputTableSuggestPopoverTemplate",
+            "module": "dist/InputTableSuggestPopoverTemplate.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputTableSuggestRow.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `ui5-input-table-suggest-row` component represents a suggestion row in the `ui5-input-table-suggest`.\nIt is authored in the default slot of `ui5-input-table-suggest` and uses `ui5-input-table-suggest-cell`\nchildren to define the cells of the row.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/InputTableSuggestRow.js\";`",
+          "name": "InputTableSuggestRow",
+          "slots": [
+            {
+              "name": "default",
+              "description": "Defines the cells of the suggestion row.\n\n**Note:** Use `ui5-input-table-suggest-cell` for the intended design."
+            },
+            {
+              "name": "status",
+              "description": "Defines the status indicator of the row.\n\n**Note:** The status is only rendered if the `ui5-table-header-row` contains a `ui5-table-header-row-status`."
+            },
+            {
+              "name": "actions",
+              "description": "Defines the actions of the component.\n\n**Note:** Use `ui5-table-row-action` or `ui5-table-row-action-navigation` for the intended design."
+            }
+          ],
+          "superclass": {
+            "name": "TableRow",
+            "package": "@ui5/webcomponents",
+            "module": "dist/TableRow.js"
+          },
+          "tagName": "ui5-input-table-suggest-row",
+          "customElement": true,
+          "attributes": [
+            {
+              "description": "Defines the interactive state of the row.",
+              "name": "interactive",
+              "default": "false",
+              "fieldName": "interactive",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines whether the row is movable.",
+              "name": "movable",
+              "default": "false",
+              "fieldName": "movable",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines the navigated state of the row.",
+              "name": "navigated",
+              "default": "false",
+              "fieldName": "navigated",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "description": "Defines the 0-based position of the row related to the total number of rows within the table when the `ui5-table-virtualizer` feature is used.",
+              "name": "position",
+              "default": "undefined",
+              "fieldName": "position",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "description": "Unique identifier of the row.\n\n**Note:** For selection features to work properly, this property is mandatory, and its value must not contain spaces.",
+              "name": "row-key",
+              "default": "undefined",
+              "fieldName": "rowKey",
+              "type": {
+                "text": "string | undefined"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines the interactive state of the row.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "movable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the row is movable.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "navigated",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines the navigated state of the row.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Defines the 0-based position of the row related to the total number of rows within the table when the `ui5-table-virtualizer` feature is used.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "rowKey",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Unique identifier of the row.\n\n**Note:** For selection features to work properly, this property is mandatory, and its value must not contain spaces.",
+              "default": "undefined",
+              "privacy": "public"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputTableSuggestRow",
+            "module": "dist/InputTableSuggestRow.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-input-table-suggest-row",
+          "declaration": {
+            "name": "InputTableSuggestRow",
+            "module": "dist/InputTableSuggestRow.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/InputTableSuggestTemplate.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "InputTableSuggestTemplate",
+            "module": "dist/InputTableSuggestTemplate.js"
           }
         }
       ]
@@ -15975,7 +17352,7 @@
             },
             {
               "name": "valueStateMessage",
-              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state.\n\n**Note:** If the component has `suggestionItems`,\nthe `valueStateMessage` would be displayed as part of the same popover, if used on desktop, or dialog - on phone."
+              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state."
             }
           ],
           "members": [
@@ -15995,7 +17372,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -16015,7 +17392,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -16073,7 +17450,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "privacy": "public"
             },
             {
@@ -16083,7 +17460,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "privacy": "public"
             },
             {
@@ -16092,7 +17469,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -16160,7 +17537,7 @@
                 ]
               },
               "default": "\"Text\"",
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "privacy": "public"
             },
             {
@@ -16197,7 +17574,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the input operation has finished by pressing Enter or on focusout."
+              "description": "Fired when the input operation has finished, either by pressing Enter or on focusout."
             },
             {
               "name": "close",
@@ -16211,7 +17588,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the value of the component changes at each keystroke,\nand when a suggestion item has been selected."
+              "description": "Fired when the value of the component changes with each keystroke."
             },
             {
               "name": "open",
@@ -16274,7 +17651,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "name": "accessible-description-ref",
               "default": "undefined",
               "fieldName": "accessibleDescriptionRef",
@@ -16292,7 +17669,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "name": "accessible-name-ref",
               "default": "undefined",
               "fieldName": "accessibleNameRef",
@@ -16337,7 +17714,7 @@
               }
             },
             {
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "name": "no-typeahead",
               "default": "false",
               "fieldName": "noTypeahead",
@@ -16346,7 +17723,7 @@
               }
             },
             {
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "name": "open",
               "default": "false",
               "fieldName": "open",
@@ -16355,7 +17732,7 @@
               }
             },
             {
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "name": "placeholder",
               "default": "undefined",
               "fieldName": "placeholder",
@@ -16409,7 +17786,7 @@
               }
             },
             {
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "name": "type",
               "default": "\"Text\"",
               "fieldName": "type",
@@ -17283,7 +18660,7 @@
                 ]
               },
               "default": "\"Form\"",
-              "description": "Sets the accessible ARIA role of the component.\nDepending on the usage, you can change the role from the default `Form`\nto `Region` or `Complementary`.",
+              "description": "Sets the accessible ARIA role of the component.\nDepending on the usage, you can change the role from the default `Form`\nto `Region`, `Complementary` or `None`.\n\n**Note:** When set to `None`, no ARIA role is rendered on the root element.\nUse this when the Panel is purely presentational and should not appear as a landmark in the accessibility tree.",
               "privacy": "public"
             },
             {
@@ -17374,12 +18751,12 @@
               }
             },
             {
-              "description": "Sets the accessible ARIA role of the component.\nDepending on the usage, you can change the role from the default `Form`\nto `Region` or `Complementary`.",
+              "description": "Sets the accessible ARIA role of the component.\nDepending on the usage, you can change the role from the default `Form`\nto `Region`, `Complementary` or `None`.\n\n**Note:** When set to `None`, no ARIA role is rendered on the root element.\nUse this when the Panel is purely presentational and should not appear as a landmark in the accessibility tree.",
               "name": "accessible-role",
               "default": "\"Form\"",
               "fieldName": "accessibleRole",
               "type": {
-                "text": "\"Complementary\" | \"Form\" | \"Region\""
+                "text": "\"None\" | \"Complementary\" | \"Form\" | \"Region\""
               }
             },
             {
@@ -23953,7 +25330,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "### Overview\n\nThe `ui5-table` component provides a set of sophisticated features for displaying and dealing with vast amounts of data in a responsive manner.\nTo render the `ui5-table`, you need to define the columns and rows. You can use the provided `ui5-table-header-row` and `ui5-table-row` components for this purpose.\n\n### Features\n\nThe `ui5-table` can be enhanced in its functionalities by applying different features.\nFeatures can be slotted into the `features` slot, to enable them in the component.\nFeatures need to be imported separately, as they are not enabled by default.\n\nThe following features are currently available:\n\n* [TableSelectionMulti](../TableSelectionMulti) - adds multi-selection capabilities to the table\n* [TableSelectionSingle](../TableSelectionSingle) - adds single-selection capabilities to the table\n* [TableGrowing](../TableGrowing) - provides growing capabilities to load more data\n* [TableVirtualizer](../TableVirtualizer) - adds virtualization capabilities to the table\n\n### Keyboard Handling\n\nThis component provides a build in fast navigation group which can be used via [F6] / [Shift] + [F6] / [Ctrl] + [Alt/Option] / [Down] or [Ctrl] + [Alt/Option] + [Up].\nIn order to use this functionality, you need to import the following module:\n`import \"@ui5/webcomponents-base/dist/features/F6Navigation.js\"`\n\nFurthermore, you can interact with `ui5-table` via the following keys:\n\nIf the focus is on a row, the following keyboard shortcuts are available:\n* <kbd>Down</kbd> - Navigates down\n* <kbd>Up</kbd> - Navigates up\n* <kbd>Right</kbd> - Selects the first cell of the row\n* <kbd>Space</kbd> - Toggles the selection of the row\n* <kbd>Ctrl/Cmd + A</kbd> - In multi selection mode, toggles the selection of all rows\n* <kbd>Home</kbd> - Navigates to the first row, if the focus is on the first row, navigates to the header row\n* <kbd>End</kbd> - Navigates to the last row, if the focus is on the last row, navigates to the growing button\n* <kbd>Page Up</kbd> - Navigates one page up, if the focus is on the first row, navigates to the header row\n* <kbd>Page Down</kbd> - Navigates one page down, if the focus is on the last row, navigates to the growing button\n* <kbd>F2</kbd> - Focuses the first tabbable element in the row\n* <kbd>F7</kbd> - If focus position is remembered, moves focus to the corresponding focus position row, otherwise to the first tabbable element within the row\n* <kbd>[Shift]Tab</kbd> - Move focus to the element in the tab chain outside the table\n\nIf the focus is on a cell, the following keyboard shortcuts are available:\n* <kbd>Down</kbd> - Navigates down\n* <kbd>Up</kbd> - Navigates up\n* <kbd>Right</kbd> - Navigates right\n* <kbd>Left</kbd> - Navigates left, if the focus is on the first cell of the row, the focus is moved to the row.\n* <kbd>Home</kbd> - Navigates to the first cell of the current row, if the focus is on the first cell, navigates to the corresponding row\n* <kbd>End</kbd> - Navigates to the last cell of the current row, if the focus is on the last cell, navigates to the corresponding row\n* <kbd>Page Up</kbd> - Navigates one page up while keeping the focus in same column\n* <kbd>Page Down</kbd> - Navigates one page down while keeping the focus in same column\n* <kbd>F2</kbd> - Toggles the focus between the first tabbable cell content and the cell\n* <kbd>Enter</kbd> - Focuses the first tabbable cell content\n* <kbd>F7</kbd> - If the focus is on an interactive element inside a row, moves focus to the corresponding row and remembers the focus position of the element within the row\n* <kbd>[Shift]Tab</kbd> - Move focus to the element in the tab chain outside the table\n\nIf the focus is on an interactive cell content, the following keyboard shortcuts are available:\n* <kbd>Down</kbd> - Move the focus to the interactive element in the same column of the previous row, unless the focused element prevents the default\n* <kbd>Up</kbd> - Move the focus to the interactive element in the same column of the next row, unless the focused element prevents the default\n* <kbd>[Shift]Tab</kbd> - Move the focus to the element in the tab chain\n\n### Accessibility\n\nThe `ui5-table` follows the [ARIA grid design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/).\nThis pattern enables cell-based keyboard navigation and, as explained above, we also support row-based keyboard navigation.\nSince the grid design pattern does not inherently provide row-based keyboard behavior, if the focus is on a row, not only the row information but also the corresponding column headers for each cell must be announced.\nThis can only be achieved through a custom accessibility announcement.\nTo support this, UI5 Web Components expose its own accessibility metadata via the `accessibilityInfo` property.\nThe `ui5-table` uses this information to create the required custom announcements dynamically.\nIf you include custom web components inside table cells that are not part of the standard UI5 Web Components set, their accessibility information can be provided using the `data-ui5-acc-text` attribute.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/Table.js\";` (`ui5-table`)\\\n`import \"@ui5/webcomponents/dist/TableRow.js\";` (`ui5-table-row`)\\\n`import \"@ui5/webcomponents/dist/TableCell.js\";` (`ui5-table-cell`)\\\n`import \"@ui5/webcomponents/dist/TableHeaderRow.js\";` (`ui5-table-header-row`)\\\n`import \"@ui5/webcomponents/dist/TableHeaderCell.js\";` (`ui5-table-header-cell`)",
+          "description": "### Overview\n\nThe `ui5-table` component provides a set of sophisticated features for displaying and dealing with vast amounts of data in a responsive manner.\nTo render the `ui5-table`, you need to define the columns and rows. You can use the provided `ui5-table-header-row` and `ui5-table-row` components for this purpose.\n\n### Features\n\nThe `ui5-table` can be enhanced in its functionalities by applying different features.\nFeatures can be slotted into the `features` slot, to enable them in the component.\nFeatures need to be imported separately, as they are not enabled by default.\n\nThe following features are currently available:\n\n* [TableSelectionMulti](../TableSelectionMulti) - adds multi-selection capabilities to the table\n* [TableSelectionSingle](../TableSelectionSingle) - adds single-selection capabilities to the table\n* [TableGrowing](../TableGrowing) - provides growing capabilities to load more data\n* [TableVirtualizer](../TableVirtualizer) - adds virtualization capabilities to the table\n\n### Keyboard Handling\n\nThis component provides a build in fast navigation group which can be used via [F6] / [Shift] + [F6] / [Ctrl] + [Alt/Option] / [Down] or [Ctrl] + [Alt/Option] + [Up].\nIn order to use this functionality, you need to import the following module:\n`import \"@ui5/webcomponents-base/dist/features/F6Navigation.js\"`\n\nFurthermore, you can interact with `ui5-table` via the following keys:\n\nIf the focus is on a row, the following keyboard shortcuts are available:\n* <kbd>Down</kbd> - Navigates down\n* <kbd>Up</kbd> - Navigates up\n* <kbd>Right</kbd> - Selects the first cell of the row\n* <kbd>Space</kbd> - Toggles the selection of the row\n* <kbd>Ctrl/Cmd + A</kbd> - In multi selection mode, toggles the selection of all rows\n* <kbd>Home</kbd> - Navigates to the first row, if the focus is on the first row, navigates to the header row\n* <kbd>End</kbd> - Navigates to the last row, if the focus is on the last row, navigates to the growing button\n* <kbd>Page Up</kbd> - Navigates one page up, if the focus is on the first row, navigates to the header row\n* <kbd>Page Down</kbd> - Navigates one page down, if the focus is on the last row, navigates to the growing button\n* <kbd>F2</kbd> - Focuses the first tabbable element in the row\n* <kbd>F7</kbd> - If focus position is remembered, moves focus to the corresponding focus position row, otherwise to the first tabbable element within the row\n* <kbd>[Shift]Tab</kbd> - Move focus to the element in the tab chain outside the table\n* <kbd>Alt + Enter</kbd> - Triggers the navigation action of the row, if available\n\nIf the focus is on a cell, the following keyboard shortcuts are available:\n* <kbd>Down</kbd> - Navigates down\n* <kbd>Up</kbd> - Navigates up\n* <kbd>Right</kbd> - Navigates right\n* <kbd>Left</kbd> - Navigates left, if the focus is on the first cell of the row, the focus is moved to the row.\n* <kbd>Home</kbd> - Navigates to the first cell of the current row, if the focus is on the first cell, navigates to the corresponding row\n* <kbd>End</kbd> - Navigates to the last cell of the current row, if the focus is on the last cell, navigates to the corresponding row\n* <kbd>Page Up</kbd> - Navigates one page up while keeping the focus in same column\n* <kbd>Page Down</kbd> - Navigates one page down while keeping the focus in same column\n* <kbd>F2</kbd> - Toggles the focus between the first tabbable cell content and the cell\n* <kbd>Enter</kbd> - Focuses the first tabbable cell content\n* <kbd>F7</kbd> - If the focus is on an interactive element inside a row, moves focus to the corresponding row and remembers the focus position of the element within the row\n* <kbd>[Shift]Tab</kbd> - Move focus to the element in the tab chain outside the table\n* <kbd>Alt + Enter</kbd> - Triggers the navigation action of the row, if available\n\nIf the focus is on an interactive cell content, the following keyboard shortcuts are available:\n* <kbd>Down</kbd> - Move the focus to the interactive element in the same column of the previous row, unless the focused element prevents the default\n* <kbd>Up</kbd> - Move the focus to the interactive element in the same column of the next row, unless the focused element prevents the default\n* <kbd>[Shift]Tab</kbd> - Move the focus to the element in the tab chain\n\n### Accessibility\n\nThe `ui5-table` follows the [ARIA grid design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/).\nThis pattern enables cell-based keyboard navigation and, as explained above, we also support row-based keyboard navigation.\nSince the grid design pattern does not inherently provide row-based keyboard behavior, if the focus is on a row, not only the row information but also the corresponding column headers for each cell must be announced.\nThis can only be achieved through a custom accessibility announcement.\nTo support this, UI5 Web Components expose its own accessibility metadata via the `accessibilityInfo` property.\nThe `ui5-table` uses this information to create the required custom announcements dynamically.\nIf you include custom web components inside table cells that are not part of the standard UI5 Web Components set, their accessibility information can be provided using the `data-ui5-acc-text` attribute.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/Table.js\";` (`ui5-table`)\\\n`import \"@ui5/webcomponents/dist/TableRow.js\";` (`ui5-table-row`)\\\n`import \"@ui5/webcomponents/dist/TableCell.js\";` (`ui5-table-cell`)\\\n`import \"@ui5/webcomponents/dist/TableHeaderRow.js\";` (`ui5-table-header-row`)\\\n`import \"@ui5/webcomponents/dist/TableHeaderCell.js\";` (`ui5-table-header-cell`)",
           "name": "Table",
           "slots": [
             {
@@ -24442,7 +25819,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "### Overview\n\nThe `ui5-table-group-row` component represents a group header row in the `ui5-table`.\nIt is used to visually group rows and spans across all visible table columns.\n\n### Usage\n\nThe `ui5-table-group-row` is placed as a direct child of `ui5-table`, alongside `ui5-table-row` elements.\nRows following a group row are considered part of that group until the next group row.\n\n```html\n<ui5-table>\n  <ui5-table-header-row>...</ui5-table-header-row>\n  <ui5-table-group-row>Country: Germany</ui5-table-group-row>\n  <ui5-table-row>...</ui5-table-row>\n  <ui5-table-row>...</ui5-table-row>\n  <ui5-table-group-row>Country: France</ui5-table-group-row>\n  <ui5-table-row>...</ui5-table-row>\n</ui5-table>\n```\n\n### Unsupported Features\n\nThe following features of `ui5-table-row` are currently not supported by `ui5-table-group-row` and have no effect:\n\n- **Cells** (`cells` slot): Group rows render a single spanning cell with a text. Any slotted `ui5-table-cell` elements are ignored.\n- **Actions** (`actions` slot): Row actions such as `ui5-table-row-action` or `ui5-table-row-action-navigation` are not rendered.\n- **Navigation** (`navigated` property): The navigated indicator is not rendered on group rows.\n- **Interactive** (`interactive` property): Group rows do not support click/activation behavior.\n- **Selection** (`rowKey` property`): Group rows cannot be selected. They are excluded from select all and range selection operations.\n- **Virtualizer** (`position` property`): Group rows are not supported by the `ui5-table-virtualizer`.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/TableGroupRow.js\";`",
+          "description": "### Overview\n\nThe `ui5-table-group-row` component represents a group header row in the `ui5-table`.\nIt is used to visually group rows and spans across all visible table columns.\n\n### Usage\n\nThe `ui5-table-group-row` is placed as a direct child of `ui5-table`, alongside `ui5-table-row` elements.\nRows following a group row are considered part of that group until the next group row.\nWhen the first header cell is marked as a row header and the overflow mode is set to `Scroll`, the group\nlabel stays visible during horizontal scrolling on viewports at least 600px wide.\n\n```html\n<ui5-table>\n  <ui5-table-header-row>...</ui5-table-header-row>\n  <ui5-table-group-row>Country: Germany</ui5-table-group-row>\n  <ui5-table-row>...</ui5-table-row>\n  <ui5-table-row>...</ui5-table-row>\n  <ui5-table-group-row>Country: France</ui5-table-group-row>\n  <ui5-table-row>...</ui5-table-row>\n</ui5-table>\n```\n\n### Unsupported Features\n\nThe following features of `ui5-table-row` are currently not supported by `ui5-table-group-row` and have no effect:\n\n- **Cells** (`cells` slot): Group rows render a single spanning cell with a text. Any slotted `ui5-table-cell` elements are ignored.\n- **Actions** (`actions` slot): Row actions such as `ui5-table-row-action` or `ui5-table-row-action-navigation` are not rendered.\n- **Navigation** (`navigated` property): The navigated indicator is not rendered on group rows.\n- **Interactive** (`interactive` property): Group rows do not support click/activation behavior.\n- **Selection** (`rowKey` property`): Group rows cannot be selected. They are excluded from select all and range selection operations.\n- **Virtualizer** (`position` property`): Group rows are not supported by the `ui5-table-virtualizer`.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/TableGroupRow.js\";`",
           "name": "TableGroupRow",
           "members": [
             {
@@ -24511,6 +25888,10 @@
             {
               "name": "default",
               "description": "Defines the cells of the component.\n\n**Note:** Use `ui5-table-cell` for the intended design."
+            },
+            {
+              "name": "status",
+              "description": "Defines the status indicator of the row.\n\n**Note:** The status is only rendered if the `ui5-table-header-row` contains a `ui5-table-header-row-status`."
             }
           ],
           "attributes": [
@@ -24730,7 +26111,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "### Overview\n\nThe `ui5-table-header-cell` component represents a column in the `ui5-table`.\n\nAs it is tightly coupled to the `ui5-table`, it should only be used in the `ui5-table-header-row`\nto ensure correct layout and design.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/TableHeaderCell.js\";`",
+          "description": "### Overview\n\nThe `ui5-table-header-cell` component represents a column in the `ui5-table`.\n\nAs it is tightly coupled to the `ui5-table`, it should only be used in the `ui5-table-header-row`\nto ensure correct layout and design.\n\n### Accessibility\n\nWhen the `header-click` event is used to open a menu or a dialog, set the `aria-haspopup` attribute\non the `ui5-table-header-cell` correspondingly.\nThis allows assistive technologies to properly announce the associated popup.\n\n```html\n<ui5-table-header-cell interactive aria-haspopup=\"menu\">Column Header</ui5-table-header-cell>\n```\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/TableHeaderCell.js\";`",
           "name": "TableHeaderCell",
           "slots": [
             {
@@ -24768,6 +26149,16 @@
               },
               "default": "0",
               "description": "Defines the importance of the column.\n\nThis property affects the popin behaviour.\nColumns with higher importance will move into the popin area later then less important\ncolumns.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "interactive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the column header is interactive.\n\nIf set to `true`, the column header can be activated by a click, <kbd>Enter</kbd> or <kbd>Space</kbd>,\nwhich fires the `header-click` event and can be used, for example, to open a column menu.\nA hover effect is shown to signal the interactivity to the user.\n\n**Note:** If the click opens a menu or dialog, set the `aria-haspopup` attribute on the `ui5-table-header-cell`\ncorrespondingly. This allows assistive technologies to properly announce the associated popup.",
               "privacy": "public"
             },
             {
@@ -24828,6 +26219,15 @@
               "privacy": "public"
             }
           ],
+          "events": [
+            {
+              "name": "header-click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the column header is activated by a click, <kbd>Enter</kbd> or <kbd>Space</kbd>.\n\n**Note:** This event is only fired if the `interactive` property is set to `true`."
+            }
+          ],
           "attributes": [
             {
               "description": "Determines the horizontal alignment of table cells.",
@@ -24845,6 +26245,15 @@
               "fieldName": "importance",
               "type": {
                 "text": "number"
+              }
+            },
+            {
+              "description": "Defines whether the column header is interactive.\n\nIf set to `true`, the column header can be activated by a click, <kbd>Enter</kbd> or <kbd>Space</kbd>,\nwhich fires the `header-click` event and can be used, for example, to open a column menu.\nA hover effect is shown to signal the interactivity to the user.\n\n**Note:** If the click opens a menu or dialog, set the `aria-haspopup` attribute on the `ui5-table-header-cell`\ncorrespondingly. This allows assistive technologies to properly announce the associated popup.",
+              "name": "interactive",
+              "default": "false",
+              "fieldName": "interactive",
+              "type": {
+                "text": "boolean"
               }
             },
             {
@@ -25058,6 +26467,10 @@
             {
               "name": "default",
               "description": "Defines the cells of the component.\n\n**Note:** Use `ui5-table-header-cell` for the intended design."
+            },
+            {
+              "name": "status",
+              "description": "Defines the status configuration of the table.\nIts presence reserves the status column and enables the `ui5-table-row-status` of the rows to be rendered."
             }
           ],
           "members": [
@@ -25113,6 +26526,72 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/TableHeaderRowStatus.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `ui5-table-header-row-status` component configures the status column of a `ui5-table`.\nPlaced in the `status` slot of the `ui5-table-header-row`, its presence reserves the status\ncolumn so that the `ui5-table-row-status` of the data rows can be rendered.\nSet `design` to `Extended` to display row statuses with a colored background and an icon.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/TableHeaderRowStatus.js\";`",
+          "name": "TableHeaderRowStatus",
+          "members": [
+            {
+              "kind": "field",
+              "name": "design",
+              "type": {
+                "text": "RowStatusDesign",
+                "references": [
+                  {
+                    "name": "RowStatusDesign",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/types/RowStatusDesign.js"
+                  }
+                ]
+              },
+              "default": "\"Simple\"",
+              "description": "Defines the rendering design of all row status indicators of the table.\n`Simple` displays a status bar. `Extended` adds a colored background and an icon;\nthe icon is derived from the row status `value` or supplied through its `icon` property.",
+              "privacy": "public"
+            }
+          ],
+          "attributes": [
+            {
+              "description": "Defines the rendering design of all row status indicators of the table.\n`Simple` displays a status bar. `Extended` adds a colored background and an icon;\nthe icon is derived from the row status `value` or supplied through its `icon` property.",
+              "name": "design",
+              "default": "\"Simple\"",
+              "fieldName": "design",
+              "type": {
+                "text": "\"Simple\" | \"Extended\""
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UI5Element",
+            "package": "@ui5/webcomponents-base",
+            "module": "dist/UI5Element.js"
+          },
+          "tagName": "ui5-table-header-row-status",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "TableHeaderRowStatus",
+            "module": "dist/TableHeaderRowStatus.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-table-header-row-status",
+          "declaration": {
+            "name": "TableHeaderRowStatus",
+            "module": "dist/TableHeaderRowStatus.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/TableHeaderRowTemplate.js",
       "declarations": [],
       "exports": [
@@ -25157,6 +26636,10 @@
             {
               "name": "default",
               "description": "Defines the cells of the component.\n\n**Note:** Use `ui5-table-cell` for the intended design."
+            },
+            {
+              "name": "status",
+              "description": "Defines the status indicator of the row.\n\n**Note:** The status is only rendered if the `ui5-table-header-row` contains a `ui5-table-header-row-status`."
             }
           ],
           "members": [
@@ -25297,6 +26780,16 @@
           "members": [
             {
               "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Defines whether the row action is disabled.\n\nA disabled row action remains visible but cannot be activated and is not counted\nin the available row actions announcement.",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
               "name": "icon",
               "type": {
                 "text": "string"
@@ -25327,6 +26820,15 @@
             }
           ],
           "attributes": [
+            {
+              "description": "Defines whether the row action is disabled.\n\nA disabled row action remains visible but cannot be activated and is not counted\nin the available row actions announcement.",
+              "name": "disabled",
+              "default": "false",
+              "fieldName": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
             {
               "description": "Defines the icon of the row action.\n\n**Note:** For row actions to work properly, this property is mandatory.\n\n**Note:** SAP-icons font provides numerous built-in icons. To find all the available icons, see the\n[Icon Explorer](https://sdk.openui5.org/test-resources/sap/m/demokit/iconExplorer/webapp/index.html).",
               "name": "icon",
@@ -25578,6 +27080,144 @@
           "declaration": {
             "name": "TableRowBase",
             "module": "dist/TableRowBase.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/TableRowStatus.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "### Overview\n\nThe `ui5-table-row-status` component defines the status indicator of a `ui5-table-row`.\nIt is placed in the `status` slot of the `ui5-table-row` and renders a colored bar based on its `value` or `colorScheme`.\nSet the header status component's `design` to `Extended` to also display a background and an icon.\n\n**Note:** For the status to be rendered, the `ui5-table-header-row` must contain a `ui5-table-header-row-status` in its `status` slot.\n\n### ES6 Module Import\n\n`import \"@ui5/webcomponents/dist/TableRowStatus.js\";`",
+          "name": "TableRowStatus",
+          "members": [
+            {
+              "kind": "field",
+              "name": "colorScheme",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the color scheme of the status indicator using the indication color palette.\n\nAvailable options are strings from `\"1\"` to `\"10\"`.\n\n**Note:** The `value` property takes precedence over `colorScheme`.\nIf `value` is set, its semantic colors apply and `colorScheme` is ignored.\n\nColor schemes have no built-in semantic announcement or default icon.\nProvide descriptive `text` for assistive technologies. In the extended design,\nthis text is also shown as a tooltip, and a custom `icon` can be supplied.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the icon of the status indicator, rendered only in the extended design.\nDefaults to an icon derived from the `value`. For statuses defined only by `colorScheme`,\nno default icon is provided; supply an `icon` and descriptive `text`.\nImport the corresponding icon module from `@ui5/webcomponents-icons` before using a custom icon.",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Defines the text alternative announced by assistive technologies for the status indicator.\n\nIf set, it overrides the default announcement derived from `value`.\nIn the extended design, this text is also shown as a tooltip over the entire status cell.\nUse it to provide a more specific description of the row's status (for example, \"Out of stock\" instead of \"Error\").",
+              "default": "undefined",
+              "privacy": "public"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "TableRowStatusValue | undefined",
+                "references": [
+                  {
+                    "name": "TableRowStatusValue",
+                    "package": "@ui5/webcomponents",
+                    "module": "dist/types/TableRowStatusValue.js"
+                  }
+                ]
+              },
+              "description": "Defines the semantic status value of the row.\n\nA colored indicator is rendered at the start of the row to signal its status.\nSemantic values (`Positive`, `Critical`, `Negative`, `Information`) also provide a built-in screen reader announcement.\nIf neither `value` nor `colorScheme` is set, no status indicator is rendered.",
+              "default": "undefined",
+              "privacy": "public"
+            }
+          ],
+          "attributes": [
+            {
+              "description": "Defines the color scheme of the status indicator using the indication color palette.\n\nAvailable options are strings from `\"1\"` to `\"10\"`.\n\n**Note:** The `value` property takes precedence over `colorScheme`.\nIf `value` is set, its semantic colors apply and `colorScheme` is ignored.\n\nColor schemes have no built-in semantic announcement or default icon.\nProvide descriptive `text` for assistive technologies. In the extended design,\nthis text is also shown as a tooltip, and a custom `icon` can be supplied.",
+              "name": "color-scheme",
+              "default": "undefined",
+              "fieldName": "colorScheme",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines the icon of the status indicator, rendered only in the extended design.\nDefaults to an icon derived from the `value`. For statuses defined only by `colorScheme`,\nno default icon is provided; supply an `icon` and descriptive `text`.\nImport the corresponding icon module from `@ui5/webcomponents-icons` before using a custom icon.",
+              "name": "icon",
+              "default": "undefined",
+              "fieldName": "icon",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines the text alternative announced by assistive technologies for the status indicator.\n\nIf set, it overrides the default announcement derived from `value`.\nIn the extended design, this text is also shown as a tooltip over the entire status cell.\nUse it to provide a more specific description of the row's status (for example, \"Out of stock\" instead of \"Error\").",
+              "name": "text",
+              "default": "undefined",
+              "fieldName": "text",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "description": "Defines the semantic status value of the row.\n\nA colored indicator is rendered at the start of the row to signal its status.\nSemantic values (`Positive`, `Critical`, `Negative`, `Information`) also provide a built-in screen reader announcement.\nIf neither `value` nor `colorScheme` is set, no status indicator is rendered.",
+              "name": "value",
+              "default": "undefined",
+              "fieldName": "value",
+              "type": {
+                "text": "\"Positive\" | \"Critical\" | \"Negative\" | \"Information\" | undefined"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "UI5Element",
+            "package": "@ui5/webcomponents-base",
+            "module": "dist/UI5Element.js"
+          },
+          "tagName": "ui5-table-row-status",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "TableRowStatus",
+            "module": "dist/TableRowStatus.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ui5-table-row-status",
+          "declaration": {
+            "name": "TableRowStatus",
+            "module": "dist/TableRowStatus.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/TableRowStatusTemplate.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "TableRowStatusTemplate",
+            "module": "dist/TableRowStatusTemplate.js"
           }
         }
       ]
@@ -34197,6 +35837,21 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/types/RowStatusDesign.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "RowStatusDesign",
+            "module": "dist/types/RowStatusDesign.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/types/SegmentedButtonSelectionMode.js",
       "declarations": [],
       "exports": [
@@ -34326,6 +35981,21 @@
           "declaration": {
             "name": "TableOverflowMode",
             "module": "dist/types/TableOverflowMode.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/types/TableRowStatusValue.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "TableRowStatusValue",
+            "module": "dist/types/TableRowStatusValue.js"
           }
         }
       ]

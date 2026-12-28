@@ -173,6 +173,7 @@ declare class SearchField extends UI5Element {
         placeholderWithScope: string;
     };
     get _effectivePlaceholder(): string | undefined;
+    get _effectiveAccessibleDescription(): string;
     get _scopeIconAccessibleName(): string;
     get _effectiveIconTooltip(): string;
     captureRef(ref: HTMLElement & {

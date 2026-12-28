@@ -24,7 +24,7 @@ import { isPageUp, isPageDown, isPageUpShift, isPageDownShift, isPageUpShiftCtrl
 import { isPhone, isDesktop } from "@ui5/webcomponents-base/dist/Device.js";
 import CalendarPickersMode from "./types/CalendarPickersMode.js";
 import "@ui5/webcomponents-icons/dist/appointment-2.js";
-import { DATEPICKER_OPEN_ICON_TITLE, DATEPICKER_OPEN_ICON_TITLE_OPENED, DATEPICKER_DATE_DESCRIPTION, DATETIME_COMPONENTS_PLACEHOLDER_PREFIX, DATEPICKER_MOBILE_HEADER_TITLE, DATEPICKER_POPOVER_ACCESSIBLE_NAME, VALUE_STATE_ERROR, VALUE_STATE_INFORMATION, VALUE_STATE_SUCCESS, VALUE_STATE_WARNING, DATEPICKER_VALUE_MISSING, DATEPICKER_PATTERN_MISSMATCH, DATEPICKER_RANGE_UNDERFLOW, DATEPICKER_RANGE_OVERFLOW, TIMEPICKER_CANCEL_BUTTON, } from "./generated/i18n/i18n-defaults.js";
+import { DATEPICKER_OPEN_ICON_TITLE, DATEPICKER_OPEN_ICON_TITLE_OPENED, DATEPICKER_DATE_DESCRIPTION, DATEPICKER_MOBILE_HEADER_TITLE, DATEPICKER_POPOVER_ACCESSIBLE_NAME, VALUE_STATE_ERROR, VALUE_STATE_INFORMATION, VALUE_STATE_SUCCESS, VALUE_STATE_WARNING, DATEPICKER_VALUE_MISSING, DATEPICKER_PATTERN_MISSMATCH, DATEPICKER_RANGE_UNDERFLOW, DATEPICKER_RANGE_OVERFLOW, TIMEPICKER_CANCEL_BUTTON, } from "./generated/i18n/i18n-defaults.js";
 import DateComponentBase from "./DateComponentBase.js";
 import InputType from "./types/InputType.js";
 import IconMode from "./types/IconMode.js";
@@ -290,6 +290,9 @@ let DatePicker = DatePicker_1 = class DatePicker extends DateComponentBase {
     }
     _onkeydown(e) {
         if (isShow(e)) {
+            if (!this._canOpenPicker()) {
+                return;
+            }
             e.preventDefault(); // Prevent scroll on Alt/Option + Arrow Up/Down
             if (this.open) {
                 if (!isF4(e)) {
@@ -305,6 +308,9 @@ let DatePicker = DatePicker_1 = class DatePicker extends DateComponentBase {
             this._togglePicker();
         }
         if (this.open) {
+            return;
+        }
+        if (!this._canOpenPicker()) {
             return;
         }
         if (isPageUpShiftCtrl(e)) {
@@ -572,7 +578,8 @@ let DatePicker = DatePicker_1 = class DatePicker extends DateComponentBase {
             return this.placeholder;
         }
         // translatable placeholder – for example "e.g. 2025-12-31"
-        return `${DatePicker_1.i18nBundle.getText(DATETIME_COMPONENTS_PLACEHOLDER_PREFIX)} ${this._lastDayOfTheYear}`;
+        // @ts-expect-error getPlaceholderText is a runtime API not exposed in type definitions
+        return (this.getFormat()?.getPlaceholderText(this._minDate.toLocalJSDate(), this._maxDate.toLocalJSDate()));
     }
     get _headerTitleText() {
         return this.ariaLabelText || DatePicker_1.i18nBundle.getText(DATEPICKER_MOBILE_HEADER_TITLE);
@@ -596,12 +603,13 @@ let DatePicker = DatePicker_1 = class DatePicker extends DateComponentBase {
         return this.getDisplayFormat().format(this.getValueFormat().parse(this.value, true), true);
     }
     get accInfo() {
+        const accessibleDescText = getAllAccessibleDescriptionRefTexts(this) || getEffectiveAriaDescriptionText(this) || "";
+        const ariaDescription = [this.roleDescription, accessibleDescText].filter(Boolean).join(" ");
         return {
-            "ariaRoledescription": this.roleDescription,
             "ariaHasPopup": "grid",
             "ariaRequired": this.required,
             "ariaLabel": this.ariaLabelText || undefined,
-            "ariaDescription": getAllAccessibleDescriptionRefTexts(this) || getEffectiveAriaDescriptionText(this) || undefined,
+            "ariaDescription": ariaDescription || undefined,
         };
     }
     get ariaLabelText() {

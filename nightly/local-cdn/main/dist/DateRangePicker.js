@@ -12,7 +12,7 @@ import CalendarDate from "@ui5/webcomponents-localization/dist/dates/CalendarDat
 import UI5Date from "@ui5/webcomponents-localization/dist/dates/UI5Date.js";
 import modifyDateBy from "@ui5/webcomponents-localization/dist/dates/modifyDateBy.js";
 import getTodayUTCTimestamp from "@ui5/webcomponents-localization/dist/dates/getTodayUTCTimestamp.js";
-import { DATERANGE_DESCRIPTION, DATERANGEPICKER_POPOVER_ACCESSIBLE_NAME, DATETIME_COMPONENTS_PLACEHOLDER_PREFIX, DATERANGE_VALUE_MISSING, DATERANGE_PATTERN_MISMATCH, DATERANGE_UNDERFLOW, DATERANGE_OVERFLOW, CALENDAR_FOOTER_CANCEL_BUTTON, CALENDAR_FOOTER_OK_BUTTON, } from "./generated/i18n/i18n-defaults.js";
+import { DATERANGE_DESCRIPTION, DATERANGEPICKER_POPOVER_ACCESSIBLE_NAME, DATERANGE_VALUE_MISSING, DATERANGE_PATTERN_MISMATCH, DATERANGE_UNDERFLOW, DATERANGE_OVERFLOW, CALENDAR_FOOTER_CANCEL_BUTTON, CALENDAR_FOOTER_OK_BUTTON, } from "./generated/i18n/i18n-defaults.js";
 import DateRangePickerTemplate from "./DateRangePickerTemplate.js";
 // Styles
 import DateRangePickerCss from "./generated/themes/DateRangePicker.css.js";
@@ -225,8 +225,14 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
         if (this.placeholder) {
             return this.placeholder;
         }
-        // translatable placeholder – for example "e.g. 2025-12-27 - 2025-12-31"
-        return `${DateRangePicker_1.i18nBundle.getText(DATETIME_COMPONENTS_PLACEHOLDER_PREFIX)} ${this._lastDateRangeForTheCurrentYear}`;
+        const delimiter = ` ${this._effectiveDelimiter} `;
+        const placeHolderFormatter = this.getFormat({
+            interval: true,
+            singleIntervalValue: true,
+            intervalDelimiter: delimiter,
+        });
+        // @ts-expect-error getPlaceholderText is a runtime API not exposed in type definitions
+        return placeHolderFormatter.getPlaceholderText(this._minDate.toLocalJSDate(), this._maxDate.toLocalJSDate());
     }
     get _submitDisabled() {
         return !this._startDateTimestamp || !this._endDateTimestamp;
@@ -362,14 +368,12 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
      */
     getValueFromDisplayValue(value) {
         const values = this._splitValueByDelimiter(value);
-        let firstDateString = "";
-        let lastDateString = "";
-        firstDateString = this._getValueStringFromTimestamp(this._exctractDisplayTimestamp(values[0]) * 1000);
-        lastDateString = this._getValueStringFromTimestamp(this._exctractDisplayTimestamp(values[1]) * 1000);
-        if (!firstDateString || !lastDateString) {
+        const firstTimestamp = this._exctractDisplayTimestamp(values[0]);
+        const lastTimestamp = this._exctractDisplayTimestamp(values[1]);
+        if (!firstTimestamp || !lastTimestamp) {
             return value;
         }
-        return `${firstDateString} ${this._effectiveDelimiter} ${lastDateString}`;
+        return this._buildValue(firstTimestamp, lastTimestamp);
     }
     /**
      * @override
@@ -425,6 +429,22 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
     get _effectiveDelimiter() {
         return this.delimiter || DEFAULT_DELIMITER;
     }
+    _getIntervalValueFormat() {
+        const delimiter = ` ${this._prevDelimiter || this._effectiveDelimiter} `;
+        return this.getValueFormat({
+            interval: true,
+            singleIntervalValue: true,
+            intervalDelimiter: delimiter,
+        });
+    }
+    _getIntervalDisplayFormat() {
+        const delimiter = ` ${this._effectiveDelimiter} `;
+        return this.getDisplayFormat({
+            interval: true,
+            singleIntervalValue: true,
+            intervalDelimiter: delimiter,
+        });
+    }
     _splitValueByDelimiter(value) {
         const valuesArray = [];
         const partsArray = value.split(this._prevDelimiter || this._effectiveDelimiter);
@@ -447,14 +467,8 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
         if (value === "") {
             return value;
         }
-        let firstDateString = "";
-        let lastDateString = "";
-        firstDateString = this._getValueStringFromTimestamp(this._extractFirstTimestamp(value) * 1000);
-        lastDateString = this._getValueStringFromTimestamp(this._extractLastTimestamp(value) * 1000);
-        if (!firstDateString && !lastDateString) {
-            return value;
-        }
-        return `${firstDateString} ${this._effectiveDelimiter} ${lastDateString}`;
+        const normalizedValue = this._buildValue(this._extractFirstTimestamp(value), this._extractLastTimestamp(value));
+        return normalizedValue || value;
     }
     /**
      * Returns a UTC timestamp, representing the first date in the value string or undefined if the value is empty
@@ -464,9 +478,11 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
         if (!value || !this._checkValueValidity(value)) {
             return undefined;
         }
-        const dateStrings = this._splitValueByDelimiter(value); // at least one item guaranteed due to the checks above (non-empty and valid)
-        const parsedDate = this.getValueFormat().parse(dateStrings[0], true);
-        return parsedDate.getTime() / 1000;
+        const parsedDates = this._getIntervalValueFormat().parse(value, true);
+        if (!parsedDates || !parsedDates[0]) {
+            return undefined;
+        }
+        return parsedDates[0].getTime() / 1000;
     }
     /**
      * Returns a UTC timestamp, representing the last date in the value string or undefined if the value is empty or there is just one date
@@ -476,13 +492,15 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
         if (!value || !this._checkValueValidity(value)) {
             return undefined;
         }
-        let dateStrings = this._splitValueByDelimiter(value);
-        dateStrings = dateStrings.filter(str => str !== " "); // remove empty strings
-        if (dateStrings[1]) {
-            const parsedDate = this.getValueFormat().parse(dateStrings[1], true);
-            return parsedDate.getTime() / 1000;
+        const rawDelimiter = (this._prevDelimiter || this._effectiveDelimiter).trim();
+        const spacedDelimiter = ` ${rawDelimiter} `;
+        const parsedDates = this._getIntervalValueFormat().parse(value, true);
+        if (!parsedDates || parsedDates[0] === null) {
+            return undefined;
         }
-        return undefined;
+        // singleIntervalValue may collapse same-start-end to [date, null]; restore from spaced delimiter presence
+        const lastDate = parsedDates[1] ?? (value.includes(spacedDelimiter) ? parsedDates[0] : null);
+        return lastDate ? lastDate.getTime() / 1000 : undefined;
     }
     _exctractDisplayTimestamp(value) {
         if (!value || !this._checkDisplayValueValidity(value)) {
@@ -500,11 +518,13 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
     _buildValue(firstDateTimestamp, lastDateTimestamp) {
         this._prevDelimiter = this._effectiveDelimiter;
         if (firstDateTimestamp) {
-            const firstDateString = this._getValueStringFromTimestamp(firstDateTimestamp * 1000);
+            const firstDate = UI5Date.getInstance(firstDateTimestamp * 1000);
+            const firstDateString = this._getIntervalValueFormat().format([firstDate, null], true);
             if (!lastDateTimestamp) {
                 return firstDateString;
             }
-            const lastDateString = this._getValueStringFromTimestamp(lastDateTimestamp * 1000);
+            const lastDate = UI5Date.getInstance(lastDateTimestamp * 1000);
+            const lastDateString = this._getIntervalValueFormat().format([lastDate, null], true);
             return `${firstDateString} ${this._effectiveDelimiter} ${lastDateString}`;
         }
         return "";
@@ -516,11 +536,13 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
     _buildDisplayValue(firstDateTimestamp, lastDateTimestamp) {
         this._prevDelimiter = this._effectiveDelimiter;
         if (firstDateTimestamp) {
-            const firstDateString = this._getDisplayStringFromTimestamp(firstDateTimestamp * 1000);
+            const firstDate = UI5Date.getInstance(firstDateTimestamp * 1000);
+            const firstDateString = this._getIntervalDisplayFormat().format([firstDate, null], true);
             if (!lastDateTimestamp) {
                 return firstDateString;
             }
-            const lastDateString = this._getDisplayStringFromTimestamp(lastDateTimestamp * 1000);
+            const lastDate = UI5Date.getInstance(lastDateTimestamp * 1000);
+            const lastDateString = this._getIntervalDisplayFormat().format([lastDate, null], true);
             return `${firstDateString} ${this._effectiveDelimiter} ${lastDateString}`;
         }
         return "";
@@ -529,14 +551,8 @@ let DateRangePicker = DateRangePicker_1 = class DateRangePicker extends DatePick
         if (this.isLiveUpdate) {
             return value;
         }
-        let firstDateString = "";
-        let lastDateString = "";
-        firstDateString = this._getDisplayStringFromTimestamp(this._extractFirstTimestamp(value) * 1000);
-        lastDateString = this._getDisplayStringFromTimestamp(this._extractLastTimestamp(value) * 1000);
-        if (!firstDateString || !lastDateString) {
-            return value;
-        }
-        return `${firstDateString} ${this._effectiveDelimiter} ${lastDateString}`;
+        const displayValue = this._buildDisplayValue(this._extractFirstTimestamp(value), this._extractLastTimestamp(value));
+        return displayValue || value;
     }
     get displayValue() {
         if (!this.value) {

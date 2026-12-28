@@ -18,7 +18,9 @@ import DateFormat from "@ui5/webcomponents-localization/dist/DateFormat.js";
 import DatePicker from "./DatePicker.js";
 import { isPhone } from "@ui5/webcomponents-base/dist/Device.js";
 // i18n texts
-import { TIMEPICKER_SUBMIT_BUTTON, TIMEPICKER_CANCEL_BUTTON, DATETIME_DESCRIPTION, DATETIME_PICKER_DATE_BUTTON, DATETIME_PICKER_TIME_BUTTON, DATETIMEPICKER_POPOVER_ACCESSIBLE_NAME, DATETIME_VALUE_MISSING, DATETIME_PATTERN_MISMATCH, DATETIME_RANGEUNDERFLOW, DATETIME_RANGEOVERFLOW, } from "./generated/i18n/i18n-defaults.js";
+import { TIMEPICKER_SUBMIT_BUTTON, TIMEPICKER_CANCEL_BUTTON, DATETIME_DESCRIPTION, DATETIME_PICKER_DATE_BUTTON, DATETIME_PICKER_TIME_BUTTON, DATETIMEPICKER_POPOVER_ACCESSIBLE_NAME, DATETIME_VALUE_MISSING, DATETIME_PATTERN_MISMATCH, DATETIME_RANGEUNDERFLOW, DATETIME_RANGEOVERFLOW, TIMEPICKER_SWITCH_TO_KEYBOARD, TIMEPICKER_SWITCH_TO_CLOCK, TIMEPICKER_ANNOUNCE_KEYBOARD, TIMEPICKER_ANNOUNCE_CLOCK, } from "./generated/i18n/i18n-defaults.js";
+import announce from "@ui5/webcomponents-base/dist/util/InvisibleMessage.js";
+import isHighZoom from "@ui5/webcomponents-base/dist/util/HighZoom.js";
 // Template
 import DateTimePickerTemplate from "./DateTimePickerTemplate.js";
 // Styles
@@ -112,6 +114,17 @@ let DateTimePicker = DateTimePicker_1 = class DateTimePicker extends DatePicker 
          */
         this._phoneMode = false;
         /**
+         * True when the user has toggled to keyboard (numeric inputs) mode in the time section of the mobile picker.
+         * @private
+         */
+        this._useTimeInputs = false;
+        /**
+         * True when the viewport is narrower than the high-zoom breakpoint (< 300 px).
+         * Forces numeric time inputs to replace the clock view and hides the toggle button.
+         * @private
+         */
+        this._highZoom = false;
+        /**
          * Selected, but not yet confirmed date/time
          * @private
          */
@@ -129,6 +142,7 @@ let DateTimePicker = DateTimePicker_1 = class DateTimePicker extends DatePicker 
     onResponsivePopoverAfterClose() {
         super.onResponsivePopoverAfterClose();
         this._showTimeView = false;
+        this._useTimeInputs = false;
         this._previewValues = {};
     }
     /**
@@ -136,6 +150,7 @@ let DateTimePicker = DateTimePicker_1 = class DateTimePicker extends DatePicker 
      */
     onEnterDOM() {
         ResizeHandler.register(document.body, this._handleResizeBound);
+        this._handleResize(); // sync phone mode and high-zoom on first attach
     }
     onExitDOM() {
         ResizeHandler.deregister(document.body, this._handleResizeBound);
@@ -230,6 +245,18 @@ let DateTimePicker = DateTimePicker_1 = class DateTimePicker extends DatePicker 
     /**
      * @override
      */
+    get showHeader() {
+        return this._phoneView;
+    }
+    /**
+     * @override
+     */
+    get _headerTitleText() {
+        return this.ariaLabelText;
+    }
+    /**
+     * @override
+     */
     get roleDescription() {
         return DateTimePicker_1.i18nBundle.getText(DATETIME_DESCRIPTION);
     }
@@ -280,7 +307,8 @@ let DateTimePicker = DateTimePicker_1 = class DateTimePicker extends DatePicker 
         };
     }
     /**
-     * Handles document resize to switch between `phoneMode` and normal appearance.
+     * Handles document resize to switch between `phoneMode` and normal appearance,
+     * and to detect high-zoom (viewport < 300 px) for numeric inputs.
      */
     _handleResize() {
         const documentWidth = document.body.offsetWidth;
@@ -289,6 +317,7 @@ let DateTimePicker = DateTimePicker_1 = class DateTimePicker extends DatePicker 
         if (modeChange) {
             this._phoneMode = toPhoneMode;
         }
+        this._highZoom = isHighZoom();
     }
     get _submitDisabled() {
         return !this._calendarSelectedDates || !this._calendarSelectedDates.length;
@@ -310,6 +339,25 @@ let DateTimePicker = DateTimePicker_1 = class DateTimePicker extends DatePicker 
      */
     _cancelClick() {
         this._togglePicker();
+    }
+    /**
+     * Toggles between clock view and keyboard input view in the time section on mobile.
+     * @private
+     */
+    _toggleDtpTimeMode() {
+        this._useTimeInputs = !this._useTimeInputs;
+        announce(DateTimePicker_1.i18nBundle.getText(this._useTimeInputs ? TIMEPICKER_ANNOUNCE_KEYBOARD : TIMEPICKER_ANNOUNCE_CLOCK), "Assertive");
+    }
+    get _showTimeViewToggle() {
+        return this._phoneView && this.showTimeView && !this._highZoom;
+    }
+    get _effectiveUseTimeInputs() {
+        return this._highZoom || this._useTimeInputs;
+    }
+    get _dtpTimeToggleLabel() {
+        return this._useTimeInputs
+            ? DateTimePicker_1.i18nBundle.getText(TIMEPICKER_SWITCH_TO_CLOCK)
+            : DateTimePicker_1.i18nBundle.getText(TIMEPICKER_SWITCH_TO_KEYBOARD);
     }
     /**
      * Handles the date/time switch available in `phoneMode` to switch
@@ -429,6 +477,12 @@ __decorate([
 __decorate([
     property({ type: Boolean })
 ], DateTimePicker.prototype, "_phoneMode", void 0);
+__decorate([
+    property({ type: Boolean, noAttribute: true })
+], DateTimePicker.prototype, "_useTimeInputs", void 0);
+__decorate([
+    property({ type: Boolean, noAttribute: true })
+], DateTimePicker.prototype, "_highZoom", void 0);
 __decorate([
     property({ type: Object })
 ], DateTimePicker.prototype, "_previewValues", void 0);

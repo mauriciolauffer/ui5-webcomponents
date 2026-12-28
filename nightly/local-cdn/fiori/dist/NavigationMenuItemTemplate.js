@@ -13,7 +13,9 @@ export default function NavigationMenuItemTemplate(hooks) {
     return _jsx(_Fragment, { children: this._href ? (_jsx("a", { role: "menuitem", class: "ui5-navmenu-item-link", href: this.href, target: this.target, children: MenuItemTemplate.call(this, currentHooks) })) : MenuItemTemplate.call(this, currentHooks) });
 }
 function listItemContent() {
-    return _jsx(_Fragment, { children: this.text });
+    return (_jsxs("div", { class: "ui5-navmenu-item-text-tag-container", children: [_jsx("span", { class: "ui5-navmenu-item-text", children: this.text }), this.hasTag &&
+                _jsx("span", { id: this._tagContainerId, class: "ui5-navmenu-item-tag-container", "aria-hidden": "true", children: _jsx("slot", { name: "tag" }) }), this.hasTag &&
+                _jsx("span", { id: this._tagTextId, class: "ui5-hidden-text", children: this._tagDescriptionText })] }));
 }
 function iconBegin() {
     if (this.hasIcon) {
@@ -24,8 +26,7 @@ function iconBegin() {
     }
 }
 function iconEnd() {
-    return (_jsxs(_Fragment, { children: [this.hasTag &&
-                _jsx("span", { id: this._tagContainerId, class: "ui5-navmenu-item-tag-container", children: _jsx("slot", { name: "tag" }) }), this.hasSubmenu &&
+    return (_jsxs(_Fragment, { children: [this.hasSubmenu &&
                 _jsx(Icon, { part: "icon", name: slimArrowRightIcon, class: "ui5-menu-item-icon-end" }), !this.hasSubmenu && this.isExternalLink &&
                 _jsx(Icon, { class: "ui5-sn-item-external-link-icon", name: arrowRightIcon })] }));
 }

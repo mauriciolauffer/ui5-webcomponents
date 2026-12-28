@@ -25,7 +25,18 @@ import TableRowActionBase from "./TableRowActionBase.js";
  */
 let TableRowAction = class TableRowAction extends TableRowActionBase {
     constructor() {
-        super(...arguments);
+        super();
+        /**
+         * Defines whether the row action is disabled.
+         *
+         * A disabled row action remains visible but cannot be activated and is not counted
+         * in the available row actions announcement.
+         *
+         * @default false
+         * @since 2.29.0
+         * @public
+         */
+        this.disabled = false;
         /**
          * Defines the icon of the row action.
          *
@@ -47,15 +58,24 @@ let TableRowAction = class TableRowAction extends TableRowActionBase {
          * @public
          */
         this.text = "";
+        this.addEventListener("click", e => {
+            if (this.disabled) {
+                e.stopImmediatePropagation();
+            }
+        });
     }
     getRenderInfo() {
         return {
             text: this.text,
             icon: this.icon,
             interactive: true,
+            disabled: this.disabled,
         };
     }
 };
+__decorate([
+    property({ type: Boolean })
+], TableRowAction.prototype, "disabled", void 0);
 __decorate([
     property()
 ], TableRowAction.prototype, "icon", void 0);

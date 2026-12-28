@@ -8,6 +8,12 @@ type BeforeComponentRenderCallback = (webComponent: UI5Element) => void;
  */
 declare const renderDeferred: (webComponent: UI5Element) => Promise<void>;
 /**
+ * Returns true if the web component is currently in the invalidation queue, i.e. it is awaiting a (re-)render.
+ *
+ * @param webComponent
+ */
+declare const isRenderScheduled: (webComponent: UI5Element) => boolean;
+/**
  * Register all web components attached to the DOM
  */
 declare const registerElement: (webComponent: UI5Element) => void;
@@ -52,4 +58,4 @@ declare const reRenderAllUI5Elements: (filters?: {
 }) => Promise<void>;
 declare const attachBeforeComponentRender: (listener: BeforeComponentRenderCallback) => void;
 declare const detachBeforeComponentRender: (listener: BeforeComponentRenderCallback) => void;
-export { renderDeferred, renderImmediately, cancelRender, registerElement, unregisterElement, renderFinished, reRenderAllUI5Elements, attachBeforeComponentRender, detachBeforeComponentRender, };
+export { renderDeferred, renderImmediately, cancelRender, isRenderScheduled, registerElement, unregisterElement, renderFinished, reRenderAllUI5Elements, attachBeforeComponentRender, detachBeforeComponentRender, };

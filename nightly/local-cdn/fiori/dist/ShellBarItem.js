@@ -86,6 +86,9 @@ __decorate([
 ], ShellBarItem.prototype, "text", void 0);
 __decorate([
     property()
+], ShellBarItem.prototype, "tooltip", void 0);
+__decorate([
+    property()
 ], ShellBarItem.prototype, "count", void 0);
 __decorate([
     property({ type: Object })

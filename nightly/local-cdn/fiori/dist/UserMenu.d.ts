@@ -197,10 +197,10 @@ declare class UserMenu extends UI5Element {
     get _editAvatarTooltip(): string;
     get _editAccountsTooltip(): string;
     get _closeDialogAriaLabel(): string;
+    get _accountSelectedTooltipText(): string;
     get accessibleNameText(): string;
     get _ariaLabelledByAccountInformationText(): string;
     get _ariaLabelledByActions(): string;
-    get _userMenuHeadingText(): string;
     get _hasCustomFooter(): boolean;
     get _showDefaultFooter(): boolean;
     get _hasInfoArea(): boolean;

@@ -25,9 +25,14 @@ declare class TimeSelectionInputs extends TimePickerInternals {
     };
     _editedInput: number;
     _editedInputValue?: string;
+    /** When true, shows visible labels above each input (used in keyboard/input mode on mobile) */
+    _showLabels: boolean;
     get enterHoursLabel(): string;
     get enterMinutesLabel(): string;
     get enterSecondsLabel(): string;
+    get hoursShortLabel(): string;
+    get minutesShortLabel(): string;
+    get secondsShortLabel(): string;
     get _numberType(): InputType;
     get _isHoursInput(): boolean;
     get _is24HoursFormat(): boolean | undefined;

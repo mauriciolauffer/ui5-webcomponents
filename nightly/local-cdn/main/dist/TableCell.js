@@ -60,6 +60,10 @@ let TableCell = class TableCell extends TableCellBase {
             ref.replaceChildren(...this._popinHeaderNodes);
         }
     }
+    get ariaRole() {
+        const row = this.parentElement;
+        return this.rowHeader && row?.cells?.[0] === this ? "rowheader" : "gridcell";
+    }
     get _headerCell() {
         const row = this.parentElement;
         const table = row?.parentElement;

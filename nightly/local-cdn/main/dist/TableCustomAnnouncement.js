@@ -68,6 +68,10 @@ class TableCustomAnnouncement extends TableExtension {
             const groupDescription = getCustomAnnouncement(groupRow._groupCell, { lessDetails: true });
             descriptions.push(groupDescription);
         }
+        if (row._renderStatus) {
+            const statusText = row._status?._accessibleText;
+            statusText && descriptions.push(statusText);
+        }
         if (row._isSelected) {
             descriptions.push(this.i18nBundle.getText(TABLE_ROW_SELECTED));
         }

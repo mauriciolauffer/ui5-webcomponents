@@ -22,6 +22,7 @@ interface ShellBarAreaAccessibilityInfo {
         ariaLabel?: AccessibilityAttributes["ariaLabel"];
         hasPopup?: AccessibilityAttributes["hasPopup"];
         expanded?: AccessibilityAttributes["expanded"];
+        controls?: AccessibilityAttributes["controls"];
     };
 }
 type ShellBarAccessibilityInfo = {

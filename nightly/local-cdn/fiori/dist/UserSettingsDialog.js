@@ -17,7 +17,7 @@ import InvisibleMessageMode from "@ui5/webcomponents-base/dist/types/InvisibleMe
 import UserSettingsDialogTemplate from "./UserSettingsDialogTemplate.js";
 import UserSettingsDialogCss from "./generated/themes/UserSettingsDialog.css.js";
 // Texts
-import { USER_SETTINGS_DIALOG_ACCESSIBLE_NAME, USER_SETTINGS_LIST_ARIA_ROLE_DESC, USER_SETTINGS_DIALOG_CLOSE_BUTTON_TEXT, USER_SETTINGS_DIALOG_SAVE_BUTTON_TEXT, USER_SETTINGS_DIALOG_CANCEL_BUTTON_TEXT, USER_SETTINGS_DIALOG_NO_SEARCH_RESULTS_TEXT, USER_SETTINGS_DIALOG_SEARCH_NO_RESULTS, USER_SETTINGS_DIALOG_SEARCH_ONE_RESULT, USER_SETTINGS_DIALOG_SEARCH_MORE_RESULTS, } from "./generated/i18n/i18n-defaults.js";
+import { USER_SETTINGS_DIALOG_ACCESSIBLE_NAME, USER_SETTINGS_DIALOG_CLOSE_BUTTON_TEXT, USER_SETTINGS_DIALOG_SAVE_BUTTON_TEXT, USER_SETTINGS_DIALOG_CANCEL_BUTTON_TEXT, USER_SETTINGS_DIALOG_NO_SEARCH_RESULTS_TEXT, USER_SETTINGS_DIALOG_SEARCH_NO_RESULTS, USER_SETTINGS_DIALOG_SEARCH_ONE_RESULT, USER_SETTINGS_DIALOG_SEARCH_MORE_RESULTS, USER_SETTINGS_DIALOG_SEARCH_IN_SETTINGS, } from "./generated/i18n/i18n-defaults.js";
 /**
  * @class
  * ### Overview
@@ -214,9 +214,6 @@ let UserSettingsDialog = UserSettingsDialog_1 = class UserSettingsDialog extends
     get accessibleNameText() {
         return UserSettingsDialog_1.i18nBundle.getText(USER_SETTINGS_DIALOG_ACCESSIBLE_NAME);
     }
-    get ariaRoleDescList() {
-        return UserSettingsDialog_1.i18nBundle.getText(USER_SETTINGS_LIST_ARIA_ROLE_DESC);
-    }
     get closeButtonText() {
         return UserSettingsDialog_1.i18nBundle.getText(USER_SETTINGS_DIALOG_CLOSE_BUTTON_TEXT);
     }
@@ -228,6 +225,9 @@ let UserSettingsDialog = UserSettingsDialog_1 = class UserSettingsDialog extends
     }
     get noSearchResultsText() {
         return UserSettingsDialog_1.i18nBundle.getText(USER_SETTINGS_DIALOG_NO_SEARCH_RESULTS_TEXT);
+    }
+    get _searchInSettingsText() {
+        return UserSettingsDialog_1.i18nBundle.getText(USER_SETTINGS_DIALOG_SEARCH_IN_SETTINGS);
     }
     get _searchResultsText() {
         const resultsCount = this._filteredItems.length + this._filteredFixedItems.length;

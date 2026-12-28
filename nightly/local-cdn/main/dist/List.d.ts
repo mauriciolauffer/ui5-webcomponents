@@ -328,7 +328,6 @@ declare class List extends UI5Element {
     _forwardingFocus: boolean;
     _selectionRequested?: boolean;
     _groupCount: number;
-    _groupItemCount: number;
     _endIntersectionObserver?: IntersectionObserver | null;
     _startIntersectionObserver?: IntersectionObserver | null;
     _itemNavigation: ItemNavigation;

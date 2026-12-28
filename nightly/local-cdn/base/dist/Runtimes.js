@@ -12,6 +12,7 @@ import { getThemeRoot } from "./config/ThemeRoot.js";
 import { getTimezone } from "./config/Timezone.js";
 import { getEnableDefaultTooltips } from "./config/Tooltips.js";
 import { getIgnoreUrlParams } from "./config/UrlParams.js";
+import { getRegisteredIconCollections } from "./asset-registries/Icons.js";
 import VersionInfo from "./generated/VersionInfo.js";
 import getSharedResource from "./getSharedResource.js";
 let currentRuntimeIndex;
@@ -69,6 +70,9 @@ const registerCurrentRuntime = () => {
             get openUI5LoadedFirst() {
                 const openUI5Support = getFeature("OpenUI5Support");
                 return openUI5Support ? openUI5Support.isOpenUI5LoadedFirst() : undefined;
+            },
+            get registeredIconCollections() {
+                return getRegisteredIconCollections();
             },
             alias: currentRuntimeAlias,
             description: `Runtime ${currentRuntimeIndex} - ver ${versionInfo.version}${currentRuntimeAlias ? ` (${currentRuntimeAlias})` : ""}`,

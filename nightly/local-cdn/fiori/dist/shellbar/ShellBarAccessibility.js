@@ -40,6 +40,7 @@ class ShellBarAccessibility {
                 accessibilityAttributes: {
                     hasPopup: accessibilityAttributes.overflow?.hasPopup || "menu",
                     expanded: overflowExpanded === undefined ? overflowPopoverOpen : overflowExpanded,
+                    controls: "ui5-shellbar-overflow-popover",
                 },
             },
         };

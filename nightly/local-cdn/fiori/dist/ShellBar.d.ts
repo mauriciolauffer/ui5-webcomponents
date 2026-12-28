@@ -61,6 +61,7 @@ type ShellBarMenuItemClickEventDetail = {
 };
 type ShellBarContentItemVisibilityChangeEventDetail = {
     items: Array<HTMLElement>;
+    revealedItems: Array<HTMLElement>;
 };
 type ShellBarSearchButtonEventDetail = {
     targetRef: HTMLElement;
@@ -290,6 +291,9 @@ declare class ShellBar extends UI5Element {
     static i18nBundle: I18nBundle;
     private readonly RESIZE_THROTTLE_RATE;
     private handleResizeBound;
+    private lastOverflowSignature;
+    private overflowSettleRaf?;
+    private lastSettleHiddenCount;
     private readonly breakpoints;
     private readonly breakpointMap;
     itemNavigation: ShellBarItemNavigation;
@@ -366,11 +370,18 @@ declare class ShellBar extends UI5Element {
     getActionOverflowText(actionId: ShellBarActionId): string;
     get isSBreakPoint(): boolean;
     private updateBreakpoint;
+    /**
+     * A string capturing every input that affects the overflow result: the available width, the
+     * enabled features and search state, and the set of content items with their hide-order hints.
+     * Two identical signatures mean the layout is unchanged, so the measurement can be skipped.
+     */
+    private getOverflowSignature;
     private updateOverflow;
     private handleUpdateOverflowResult;
     private handleContentVisibilityChanged;
     private handleResize;
     isHidden(itemId: string): boolean;
+    isNeverHide(itemId: string): boolean;
     handleOverflowClick(): void;
     onPopoverClose(): void;
     /**
@@ -378,8 +389,17 @@ declare class ShellBar extends UI5Element {
      * @public
      */
     closeOverflow(): void;
+    handleBrandingOverflowClick(): void;
     handleOverflowItemClick(e: MouseEvent): void;
     get overflowItems(): readonly import("./shellbar/ShellBarOverflow.js").ShellBarOverflowItem[];
+    get brandingOverflowTitle(): string | undefined;
+    get brandingOverflowLabel(): string | undefined;
+    /**
+     * Populates the overflow-popover branding logo container with a clone of the actual
+     * slotted logo. Cloning (rather than reading `.src`) supports every logo type the slot
+     * accepts — `<img>`, `<svg>`, `ui5-avatar` — not only elements that expose a `src`.
+     */
+    captureBrandingOverflowLogoRef(ref: HTMLElement | null): void;
     /**
      * Only entries that are actually `ui5-shellbar-item` instances participate in the
      * overflow calculation and template rendering. The default slot's type is
@@ -442,6 +462,7 @@ declare class ShellBar extends UI5Element {
         notifications: string;
         notificationsNoCount: string;
         contentItems: string | undefined;
+        cancel: string;
     };
     get popoverHorizontalAlign(): "Start" | "End";
     /**
@@ -481,7 +502,14 @@ declare class ShellBar extends UI5Element {
     get productSwitchDomRef(): HTMLElement | null;
     /**
      * Returns the search button DOM reference.
+     *
+     * The returned reference is resolved for the current search state:
+     * - when the search button is collapsed into the overflow, the overflow popover is
+     *   opened and the search entry inside it is returned;
+     * - when the search is expanded, the search input is returned;
+     * - otherwise the collapsed search toggle button is returned.
      * @public
+     * @since 2.30.0
      */
     getSearchButtonDomRef(): Promise<HTMLElement | null>;
     private _fireClickEvent;

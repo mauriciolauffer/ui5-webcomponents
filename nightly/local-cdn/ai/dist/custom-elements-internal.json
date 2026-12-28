@@ -425,7 +425,7 @@
             },
             {
               "name": "valueStateMessage",
-              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state.\n\n**Note:** If the component has `suggestionItems`,\nthe `valueStateMessage` would be displayed as part of the same popover, if used on desktop, or dialog - on phone.",
+              "description": "Defines the value state message that will be displayed as pop up under the component.\nThe value state message slot should contain only one root element.\n\n**Note:** If not specified, a default text (in the respective language) will be displayed.\n\n**Note:** The `valueStateMessage` would be displayed,\nwhen the component is in `Information`, `Critical` or `Negative` value state.",
               "_ui5since": "1.0.0",
               "_ui5type": {
                 "text": "Array<HTMLElement>"
@@ -481,7 +481,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "default": "undefined",
               "privacy": "public",
               "_ui5since": "2.9.0"
@@ -503,7 +503,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "default": "undefined",
               "privacy": "public",
               "_ui5since": "1.0.0"
@@ -564,7 +564,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "privacy": "public",
               "_ui5since": "1.4.0"
             },
@@ -575,7 +575,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "privacy": "public",
               "_ui5since": "2.0.0"
             },
@@ -585,7 +585,7 @@
               "type": {
                 "text": "string | undefined"
               },
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "default": "undefined",
               "privacy": "public"
             },
@@ -645,7 +645,7 @@
                 ]
               },
               "default": "\"Text\"",
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "privacy": "public"
             },
             {
@@ -771,7 +771,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the input operation has finished by pressing Enter or on focusout.",
+              "description": "Fired when the input operation has finished, either by pressing Enter or on focusout.",
               "_ui5Cancelable": false,
               "_ui5allowPreventDefault": false,
               "_ui5Bubbles": true
@@ -794,7 +794,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the value of the component changes at each keystroke,\nand when a suggestion item has been selected.",
+              "description": "Fired when the value of the component changes with each keystroke.",
               "_ui5Cancelable": true,
               "_ui5allowPreventDefault": true,
               "_ui5Bubbles": true
@@ -891,7 +891,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that describe the input.",
+              "description": "Receives ID (or many IDs) of the elements that describe the input.",
               "name": "accessible-description-ref",
               "default": "undefined",
               "fieldName": "accessibleDescriptionRef",
@@ -909,7 +909,7 @@
               }
             },
             {
-              "description": "Receives id(or many ids) of the elements that label the input.",
+              "description": "Receives ID (or many IDs) of the elements that label the input.",
               "name": "accessible-name-ref",
               "default": "undefined",
               "fieldName": "accessibleNameRef",
@@ -954,7 +954,7 @@
               }
             },
             {
-              "description": "Defines whether the value will be autcompleted to match an item",
+              "description": "/**\n  Defines whether the value will be autcompleted to match an item",
               "name": "no-typeahead",
               "default": "false",
               "fieldName": "noTypeahead",
@@ -963,7 +963,7 @@
               }
             },
             {
-              "description": "Defines whether the suggestions picker is open.\nThe picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\nThe picker will close automatically and `close` event will be fired if the input is not in the viewport.",
+              "description": "/**\n  Defines whether the suggestions picker is open.\n  The picker will not open if the `showSuggestions` property is set to `false`, the input is disabled or the input is readonly.\n  The picker will close automatically and `close` event will be fired if the input is not in the viewport.",
               "name": "open",
               "default": "false",
               "fieldName": "open",
@@ -972,7 +972,7 @@
               }
             },
             {
-              "description": "Defines a short hint intended to aid the user with data entry when the\ncomponent has no value.",
+              "description": "Defines a short hint intended to help the user with data entry when the\ncomponent has no value.",
               "name": "placeholder",
               "default": "undefined",
               "fieldName": "placeholder",
@@ -1017,7 +1017,7 @@
               }
             },
             {
-              "description": "Defines the HTML type of the component.\n\n**Notes:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mostly intended to be used with touch devices\nthat use different soft keyboard layouts depending on the given input type.\n- Type `Number` does not support suggestions.",
+              "description": "Defines the HTML type of the component.\n\n**Note:**\n\n- The particular effect of this property differs depending on the browser\nand the current language settings, especially for type `Number`.\n- The property is mainly intended for touch devices\nthat use different soft keyboard layouts depending on the given input type.",
               "name": "type",
               "default": "\"Text\"",
               "fieldName": "type",

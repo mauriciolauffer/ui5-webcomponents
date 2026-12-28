@@ -2,7 +2,7 @@
 
 > Enterprise-grade, framework-agnostic web components library implementing SAP Fiori design
 
-Version: 2.28.1
+Version: 2.30.0-rc.5
 Website: https://ui5.github.io/webcomponents/
 GitHub: https://github.com/SAP/ui5-webcomponents
 
@@ -193,6 +193,26 @@ import "@ui5/webcomponents/dist/Button.js";
   - tag: `ui5-input-icon`
   - description: The ui5-input-icon component represents an interactive icon that can be placed inside an ui5-input component.
 
+#### [InputTableSuggest](https://ui5.github.io/webcomponents/components/InputTableSuggest/)
+  - tag: `ui5-input-table-suggest`
+  - description: The ui5-input-table-suggest component is an input field with tabular suggestion support.
+
+#### [InputTableSuggestCell](https://ui5.github.io/webcomponents/components/InputTableSuggestCell/)
+  - tag: `ui5-input-table-suggest-cell`
+  - description: The ui5-input-table-suggest-cell component represents a cell in a ui5-input-table-suggest-row.
+
+#### [InputTableSuggestHeaderCell](https://ui5.github.io/webcomponents/components/InputTableSuggestHeaderCell/)
+  - tag: `ui5-input-table-suggest-header-cell`
+  - description: The ui5-input-table-suggest-header-cell component represents a column in the
+
+#### [InputTableSuggestHeaderRow](https://ui5.github.io/webcomponents/components/InputTableSuggestHeaderRow/)
+  - tag: `ui5-input-table-suggest-header-row`
+  - description: The ui5-input-table-suggest-header-row component represents the header row in the ui5-input-table-suggest.
+
+#### [InputTableSuggestRow](https://ui5.github.io/webcomponents/components/InputTableSuggestRow/)
+  - tag: `ui5-input-table-suggest-row`
+  - description: The ui5-input-table-suggest-row component represents a suggestion row in the ui5-input-table-suggest.
+
 #### [Label](https://ui5.github.io/webcomponents/components/Label/)
   - tag: `ui5-label`
   - description: The ui5-label is a component used to represent a label for elements like input, textarea, select.
@@ -381,6 +401,10 @@ import "@ui5/webcomponents/dist/Button.js";
   - tag: `ui5-table-header-row`
   - description: The ui5-table-header-row component represents the table headers of a ui5-table.
 
+#### [TableHeaderRowStatus](https://ui5.github.io/webcomponents/components/TableHeaderRowStatus/)
+  - tag: `ui5-table-header-row-status`
+  - description: The ui5-table-header-row-status component configures the status column of a ui5-table.
+
 #### [TableRow](https://ui5.github.io/webcomponents/components/TableRow/)
   - tag: `ui5-table-row`
   - description: The ui5-table-row component represents a row in the ui5-table.
@@ -392,6 +416,10 @@ import "@ui5/webcomponents/dist/Button.js";
 #### [TableRowActionNavigation](https://ui5.github.io/webcomponents/components/TableRowActionNavigation/)
   - tag: `ui5-table-row-action-navigation`
   - description: The ui5-table-row-action-navigation component defines a navigation action for table rows.
+
+#### [TableRowStatus](https://ui5.github.io/webcomponents/components/TableRowStatus/)
+  - tag: `ui5-table-row-status`
+  - description: The ui5-table-row-status component defines the status indicator of a ui5-table-row.
 
 #### [TableSelection](https://ui5.github.io/webcomponents/components/TableSelection/)
   - tag: `ui5-table-selection`
@@ -874,4 +902,4 @@ import "@ui5/webcomponents-icons/dist/add.js";
 
 ---
 
-Generated: 2026-12-27T03:44:31.039Z
+Generated: 2026-12-28T04:07:04.862Z

@@ -25,7 +25,6 @@ type AccInfo = {
     ariaExpanded?: boolean;
     ariaLevel?: number;
     ariaLabel: string;
-    ariaLabelRadioButton: string;
     ariaSelectedText?: string;
     ariaHaspopup?: `${AriaHasPopup}`;
     posinset?: number;

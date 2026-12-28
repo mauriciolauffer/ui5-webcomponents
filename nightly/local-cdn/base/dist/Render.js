@@ -21,6 +21,14 @@ const renderDeferred = async (webComponent) => {
     await scheduleRenderTask();
 };
 /**
+ * Returns true if the web component is currently in the invalidation queue, i.e. it is awaiting a (re-)render.
+ *
+ * @param webComponent
+ */
+const isRenderScheduled = (webComponent) => {
+    return invalidatedWebComponents.isAdded(webComponent);
+};
+/**
  * Register all web components attached to the DOM
  */
 const registerElement = (webComponent) => {
@@ -151,5 +159,5 @@ const attachBeforeComponentRender = (listener) => {
 const detachBeforeComponentRender = (listener) => {
     eventProvider.detachEvent("beforeComponentRender", listener);
 };
-export { renderDeferred, renderImmediately, cancelRender, registerElement, unregisterElement, renderFinished, reRenderAllUI5Elements, attachBeforeComponentRender, detachBeforeComponentRender, };
+export { renderDeferred, renderImmediately, cancelRender, isRenderScheduled, registerElement, unregisterElement, renderFinished, reRenderAllUI5Elements, attachBeforeComponentRender, detachBeforeComponentRender, };
 //# sourceMappingURL=Render.js.map

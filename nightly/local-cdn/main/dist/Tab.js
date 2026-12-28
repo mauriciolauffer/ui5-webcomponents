@@ -136,11 +136,6 @@ let Tab = Tab_1 = class Tab extends UI5Element {
     get hasOwnContent() {
         return willShowContent(this.content);
     }
-    get expandBtnAccessibilityAttributes() {
-        return {
-            hasPopup: "menu",
-        };
-    }
     receiveStripInfo({ getElementInStrip, posinset, setsize, isInline, isTopLevelTab, mixedMode, }) {
         this._getElementInStrip = getElementInStrip;
         this._forcedPosinset = posinset;
@@ -268,7 +263,7 @@ let Tab = Tab_1 = class Tab extends UI5Element {
         return this.items.length > 0 ? Tab_1.i18nBundle.getText(TAB_SPLIT_ROLE_DESCRIPTION) : undefined;
     }
     get _ariaHasPopup() {
-        return this.isSingleClickArea ? "menu" : undefined;
+        return this.items.length > 0 ? "menu" : undefined;
     }
     get semanticIconName() {
         switch (this.design) {
@@ -332,11 +327,6 @@ let Tab = Tab_1 = class Tab extends UI5Element {
     captureRef(ref) {
         if (ref) {
             ref.realTabReference = this;
-        }
-    }
-    captureButtonRef(ref) {
-        if (ref) {
-            ref.tab = this;
         }
     }
 };

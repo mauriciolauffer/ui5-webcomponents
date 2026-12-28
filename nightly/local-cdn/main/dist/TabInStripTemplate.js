@@ -1,5 +1,4 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "@ui5/webcomponents-base/jsx-runtime";
-import Button from "./Button.js";
 import Icon from "./Icon.js";
 import slimArrowDownIcon from "@ui5/webcomponents-icons/dist/slim-arrow-down.js";
 function additionalText() {
@@ -12,6 +11,6 @@ export default function TabInStripTemplate() {
                         additionalText.call(this), this.text &&
                         _jsxs("span", { class: "ui5-tab-strip-itemText", id: `${this._id}-text`, children: [this.semanticIconName && (_jsx(Icon, { class: this.semanticIconClasses, name: this.semanticIconName })), this.displayText, this.isSingleClickArea &&
                                     _jsx("span", { class: "ui5-tab-single-click-icon", children: _jsx(Icon, { name: slimArrowDownIcon }) })] })] }), this.requiresExpandButton &&
-                _jsxs(_Fragment, { children: [_jsx("div", { class: "ui5-tab-expand-button-separator" }), _jsx("div", { class: "ui5-tab-expand-button", children: _jsx(Button, { ref: this.captureButtonRef.bind(this), icon: slimArrowDownIcon, design: "Transparent", tabindex: -1, disabled: this.disabled, tooltip: this.expandButtonTitle, accessibilityAttributes: this.expandBtnAccessibilityAttributes }) })] })] }));
+                _jsxs(_Fragment, { children: [_jsx("div", { class: "ui5-tab-expand-button-separator" }), _jsx("div", { class: "ui5-tab-expand-button", title: this.expandButtonTitle, children: _jsx(Icon, { class: "ui5-tab-expand-icon", name: slimArrowDownIcon }) })] })] }));
 }
 //# sourceMappingURL=TabInStripTemplate.js.map

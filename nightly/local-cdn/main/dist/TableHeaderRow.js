@@ -83,12 +83,21 @@ __decorate([
         type: HTMLElement,
         "default": true,
         invalidateOnChildChange: {
-            properties: ["width", "_popin", "horizontalAlign", "popinHidden"],
+            properties: ["width", "_popin", "horizontalAlign", "popinHidden", "rowHeader"],
             slots: false,
         },
         individualSlots: true,
     })
 ], TableHeaderRow.prototype, "cells", void 0);
+__decorate([
+    slot({
+        type: HTMLElement,
+        invalidateOnChildChange: {
+            properties: ["design"],
+            slots: false,
+        },
+    })
+], TableHeaderRow.prototype, "status", void 0);
 __decorate([
     property({ type: Boolean })
 ], TableHeaderRow.prototype, "sticky", void 0);

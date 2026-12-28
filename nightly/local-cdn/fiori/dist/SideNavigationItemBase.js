@@ -7,7 +7,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 import UI5Element from "@ui5/webcomponents-base/dist/UI5Element.js";
 import property from "@ui5/webcomponents-base/dist/decorators/property.js";
 import { isDesktop, } from "@ui5/webcomponents-base/dist/Device.js";
-import highlightText from "@ui5/webcomponents-base/dist/util/highlightText.js";
 import createInstanceChecker from "@ui5/webcomponents-base/dist/util/createInstanceChecker.js";
 /**
  * @class
@@ -51,14 +50,6 @@ class SideNavigationItemBase extends UI5Element {
     }
     get _tooltip() {
         return this.tooltip || undefined;
-    }
-    /**
-     * Returns the item's text as markup, with the portions matching the
-     * side navigation's `highlightedText` wrapped in `.ui5-sn-item-highlight`.
-     * @private
-     */
-    get _markupText() {
-        return highlightText(this.text, this._highlightedText, "ui5-sn-item-highlight");
     }
     get hasSubItems() {
         return false;

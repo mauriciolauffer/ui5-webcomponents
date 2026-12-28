@@ -86,7 +86,7 @@ class TableNavigation extends TableExtension {
         this._focusElement(this._gridWalker.getCurrent());
     }
     _handleEnter(e, eventOrigin) {
-        if (eventOrigin.hasAttribute("ui5-table-cell-base")) {
+        if (eventOrigin.hasAttribute("ui5-table-cell-base") && !e.altKey && !eventOrigin.hasAttribute("interactive")) {
             this._handleF2(e, eventOrigin);
         }
     }
@@ -247,7 +247,9 @@ class TableNavigation extends TableExtension {
         }
         else if (navigationItem) {
             this._gridWalker.setCurrent(navigationItem);
-            this._gridWalker.setColPos(0);
+            if (navigationItem.hasAttribute("ui5-table-cell-base") && !navigationItem.hasAttribute("interactive")) {
+                this._gridWalker.setColPos(0);
+            }
             this._focusCurrentItem();
         }
     }

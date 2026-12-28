@@ -8,8 +8,8 @@ declare const getClassCopy: (klass: typeof UI5Element, constructorCallback: () =
         };
         __id?: string;
         _suppressInvalidation: boolean;
-        _changedState: Array<import("../UI5Element.js").ChangeInfo>;
         _invalidationEventProvider: import("../EventProvider.js").default<import("../UI5Element.js").InvalidationInfo, void>;
+        _stateChangeEventProvider: import("../EventProvider.js").default<import("../UI5Element.js").StateChangeInfo, void>;
         _componentStateFinalizedEventProvider: import("../EventProvider.js").default<void, void>;
         _inDOM: boolean;
         _fullyConnected: boolean;
@@ -45,6 +45,8 @@ declare const getClassCopy: (klass: typeof UI5Element, constructorCallback: () =
         _clearSlot(slotName: string, slotData: import("../UI5ElementMetadata.js").Slot): void;
         attachInvalidate(callback: (param: import("../UI5Element.js").InvalidationInfo) => void): void;
         detachInvalidate(callback: (param: import("../UI5Element.js").InvalidationInfo) => void): void;
+        attachStateChange(callback: (param: import("../UI5Element.js").StateChangeInfo) => void): void;
+        detachStateChange(callback: (param: import("../UI5Element.js").StateChangeInfo) => void): void;
         _onChildChange(slotName: string, childChangeInfo: import("../UI5Element.js").ChangeInfo): void;
         attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
         formAssociatedCallback(): void;
@@ -65,6 +67,7 @@ declare const getClassCopy: (klass: typeof UI5Element, constructorCallback: () =
         getFocusDomRef(): HTMLElement | undefined;
         getFocusDomRefAsync(): Promise<HTMLElement | undefined>;
         focus(focusOptions?: FocusOptions): Promise<void>;
+        _focusDomRef(focusOptions?: FocusOptions): void;
         fireEvent<T>(name: string, data?: T, cancelable?: boolean, bubbles?: boolean): boolean;
         fireDecoratorEvent<N extends never>(name: N, data?: object[N] | undefined): boolean;
         _fireEvent<T>(name: string, data?: T | undefined, cancelable?: boolean, bubbles?: boolean): boolean;
@@ -81,6 +84,7 @@ declare const getClassCopy: (klass: typeof UI5Element, constructorCallback: () =
         readonly isUI5AbstractElement: boolean;
         readonly classes: import("../types.js").ClassMap;
         readonly accessibilityInfo: import("../types.js").AccessibilityInfo | undefined;
+        readonly additionalStyleSheets: readonly CSSStyleSheet[];
         readonly validity: ValidityState;
         readonly validationMessage: string;
         checkValidity(): boolean;

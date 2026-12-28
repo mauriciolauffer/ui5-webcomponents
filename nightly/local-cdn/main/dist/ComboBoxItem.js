@@ -65,7 +65,7 @@ __decorate([
     property({ type: Boolean })
 ], ComboBoxItem.prototype, "selected", void 0);
 __decorate([
-    property()
+    property({ noAttribute: true })
 ], ComboBoxItem.prototype, "markupText", void 0);
 ComboBoxItem = __decorate([
     customElement({

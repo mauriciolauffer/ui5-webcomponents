@@ -6,6 +6,7 @@ declare const isSelectionCell: (e: Event) => boolean;
 declare const isHeaderSelectionCell: (e: Event) => boolean;
 declare const findRowInPath: (composedPath: Array<EventTarget>) => TableRow;
 declare const findRowBaseInPath: (composedPath: Array<EventTarget>) => TableRowBase | undefined;
+declare const isFocusedElementInside: (element: HTMLElement, event: Event) => Promise<boolean>;
 declare const findVerticalScrollContainer: (element: HTMLElement, requireOverflow?: boolean) => HTMLElement;
 type Axis = "x" | "y";
 declare const computeAxisScrollDelta: (element: HTMLElement, scrollContainer: HTMLElement, stickyElements: HTMLElement[], axis: Axis) => number;
@@ -19,4 +20,4 @@ declare const toggleAttribute: (element: HTMLElement, attribute: string, conditi
  * @returns {boolean} true if the width is valid, false otherwise
  */
 declare const isValidColumnWidth: (width: string | undefined) => width is string;
-export { isInstanceOfTable, isSelectionCell, isHeaderSelectionCell, findRowInPath, findRowBaseInPath, findVerticalScrollContainer, computeAxisScrollDelta, isFeature, throttle, toggleAttribute, isValidColumnWidth, };
+export { isInstanceOfTable, isSelectionCell, isHeaderSelectionCell, findRowInPath, findRowBaseInPath, isFocusedElementInside, findVerticalScrollContainer, computeAxisScrollDelta, isFeature, throttle, toggleAttribute, isValidColumnWidth, };

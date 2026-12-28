@@ -1,2 +1,2 @@
-"use strict";const e={version:"2.28.1",major:2,minor:28,patch:1,suffix:"",isNext:!1,buildTime:1798342981};export default e;
+"use strict";const e={version:"2.30.0-rc.5",major:2,minor:30,patch:0,suffix:"-rc.5",isNext:!1,buildTime:1798430734};export default e;
 //# sourceMappingURL=VersionInfo.js.map

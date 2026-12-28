@@ -1,6 +1,7 @@
 import TableRowBase from "./TableRowBase.js";
 import type TableHeaderCell from "./TableHeaderCell.js";
-import type { DefaultSlot } from "@ui5/webcomponents-base/dist/UI5Element.js";
+import type TableHeaderRowStatus from "./TableHeaderRowStatus.js";
+import type { DefaultSlot, Slot } from "@ui5/webcomponents-base/dist/UI5Element.js";
 /**
  * @class
  *
@@ -20,7 +21,7 @@ import type { DefaultSlot } from "@ui5/webcomponents-base/dist/UI5Element.js";
  * @since 2.0.0
  * @public
  */
-declare class TableHeaderRow extends TableRowBase<TableHeaderCell> {
+declare class TableHeaderRow extends TableRowBase<TableHeaderCell, TableHeaderRowStatus> {
     /**
      * Defines the cells of the component.
      *
@@ -29,6 +30,14 @@ declare class TableHeaderRow extends TableRowBase<TableHeaderCell> {
      * @public
      */
     cells: DefaultSlot<TableHeaderCell>;
+    /**
+     * Defines the status configuration of the table.
+     * Its presence reserves the status column and enables the `ui5-table-row-status` of the rows to be rendered.
+     *
+     * @since 2.30.0
+     * @public
+     */
+    status: Slot<TableHeaderRowStatus>;
     /**
      * Sticks the `ui5-table-header-row` to the top of a table.
      *

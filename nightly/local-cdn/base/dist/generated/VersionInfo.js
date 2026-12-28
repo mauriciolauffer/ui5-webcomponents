@@ -1,11 +1,11 @@
 const VersionInfo = {
-    version: "2.28.1",
+    version: "2.30.0-rc.5",
     major: 2,
-    minor: 28,
-    patch: 1,
-    suffix: "",
+    minor: 30,
+    patch: 0,
+    suffix: "-rc.5",
     isNext: false,
-    buildTime: 1798342981,
+    buildTime: 1798430734,
 };
 export default VersionInfo;
 //# sourceMappingURL=VersionInfo.js.map

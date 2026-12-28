@@ -98,7 +98,10 @@ declare class Panel extends UI5Element {
     /**
      * Sets the accessible ARIA role of the component.
      * Depending on the usage, you can change the role from the default `Form`
-     * to `Region` or `Complementary`.
+     * to `Region`, `Complementary` or `None`.
+     *
+     * **Note:** When set to `None`, no ARIA role is rendered on the root element.
+     * Use this when the Panel is purely presentational and should not appear as a landmark in the accessibility tree.
      * @default "Form"
      * @public
      */
@@ -164,7 +167,7 @@ declare class Panel extends UI5Element {
     _headerOnTarget(target: HTMLElement): boolean;
     get toggleButtonTitle(): string;
     get expanded(): boolean;
-    get accRole(): Lowercase<PanelAccessibleRole>;
+    get accRole(): "form" | "complementary" | "none" | "region" | undefined;
     get effectiveAccessibleName(): string | undefined;
     get accInfo(): {
         button: {

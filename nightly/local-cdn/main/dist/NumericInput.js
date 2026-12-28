@@ -11,7 +11,7 @@ import property from "@ui5/webcomponents-base/dist/decorators/property.js";
 import slot from "@ui5/webcomponents-base/dist/decorators/slot-strict.js";
 import event from "@ui5/webcomponents-base/dist/decorators/event-strict.js";
 import jsxRenderer from "@ui5/webcomponents-base/dist/renderer/JsxRenderer.js";
-import { isUp, isDown, isUpCtrl, isDownCtrl, isUpShift, isDownShift, isUpShiftCtrl, isDownShiftCtrl, isPageUpShift, isPageDownShift, isEscape, isEnter, isMinus, } from "@ui5/webcomponents-base/dist/Keys.js";
+import { isUp, isDown, isUpCtrl, isDownCtrl, isUpShift, isDownShift, isUpShiftCtrl, isDownShiftCtrl, isPageUpShift, isPageDownShift, isEscape, isEnter, isMinus, isCtrlA, } from "@ui5/webcomponents-base/dist/Keys.js";
 import i18n from "@ui5/webcomponents-base/dist/decorators/i18n.js";
 import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
 import { getEffectiveAriaLabelText, getAssociatedLabelForTexts } from "@ui5/webcomponents-base/dist/util/AccessibilityTextsHelper.js";
@@ -27,6 +27,7 @@ import NumericInputCss from "./generated/themes/NumericInput.css.js";
 import getCachedLocaleDataInstance from "@ui5/webcomponents-localization/dist/getCachedLocaleDataInstance.js";
 import getLocale from "@ui5/webcomponents-base/dist/locale/getLocale.js";
 import { attachLanguageChange, detachLanguageChange } from "@ui5/webcomponents-base/dist/locale/languageChange.js";
+import { isDesktop } from "@ui5/webcomponents-base/dist/Device.js";
 // Spin variables
 const INITIAL_WAIT_TIMEOUT = 500; // milliseconds
 const ACCELERATION = 0.8;
@@ -153,8 +154,11 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
     get formFormattedValue() {
         return this.value.toString();
     }
+    get _isDesktop() {
+        return isDesktop();
+    }
     get type() {
-        return InputType.Text;
+        return this._isDesktop ? InputType.Text : InputType.Number;
     }
     // icons-related
     get decIconTitle() {
@@ -234,11 +238,20 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
         if (!this._formatter) {
             this._formatter = NumberFormat.getFloatInstance({
                 decimals: this.valuePrecision,
+                ...(!this._isDesktop && {
+                    decimalSeparator: ".",
+                    groupingEnabled: false,
+                    minusSign: "-",
+                    plusSign: "+",
+                }),
             });
         }
         return this._formatter;
     }
     get delimiter() {
+        if (!this._isDesktop) {
+            return ".";
+        }
         if (!this._delimiter) {
             const localeData = getCachedLocaleDataInstance(getLocale());
             this._delimiter = localeData.getNumberSymbol("decimal") || ".";
@@ -246,6 +259,9 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
         return this._delimiter;
     }
     get groupSeparator() {
+        if (!this._isDesktop) {
+            return "";
+        }
         if (!this._groupSeparator) {
             const localeData = getCachedLocaleDataInstance(getLocale());
             this._groupSeparator = localeData.getNumberSymbol("group") || ",";
@@ -371,6 +387,14 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
     _parseNumber(formattedValue) {
         return this.formatter.parse(formattedValue);
     }
+    _syncValueFromInput() {
+        const raw = this._removeGroupSeparators(this.input.value);
+        const parsed = this._parseNumber(raw);
+        if (!Number.isNaN(parsed)) {
+            this.value = parsed;
+            this._inputValue = this.input.value;
+        }
+    }
     _incValue() {
         if (this._incIconClickable && !this.disabled && !this.readonly) {
             this._modifyValue(this.step, true);
@@ -397,7 +421,7 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
     }
     _onInputChange() {
         this._setDefaultInputValueIfNeeded();
-        const updatedValue = this._removeGroupSeparators(this.input.value);
+        const updatedValue = this._isDesktop ? this._removeGroupSeparators(this.input.value) : this.input.value;
         const inputValue = this._parseNumber(updatedValue);
         if (this._isValueChanged(inputValue)) {
             this._updateValueAndValidate(Number.isNaN(inputValue) ? this.min || 0 : inputValue);
@@ -481,7 +505,13 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
         else if (!isUpCtrl(e) && !isDownCtrl(e) && !isUpShift(e) && !isDownShift(e)) {
             preventDefault = false;
         }
+        if (isCtrlA(e)) {
+            return;
+        }
         if (e.key && e.key.length !== 1) {
+            return;
+        }
+        if (!this._isDesktop) {
             return;
         }
         const caretPosition = this._getCaretPosition();
@@ -516,6 +546,9 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
             e.preventDefault();
         }
         if (!this._decIconDisabled) {
+            if (this._isFocused) {
+                this._syncValueFromInput();
+            }
             this._spinValue(false, true);
         }
         else {
@@ -527,6 +560,9 @@ let NumericInput = NumericInput_1 = class NumericInput extends UI5Element {
             e.preventDefault();
         }
         if (!this._incIconDisabled) {
+            if (this._isFocused) {
+                this._syncValueFromInput();
+            }
             this._spinValue(true, true);
         }
         else {

@@ -1,4 +1,5 @@
 import createInstanceChecker from "@ui5/webcomponents-base/dist/util/createInstanceChecker.js";
+import getActiveElement from "@ui5/webcomponents-base/dist/util/getActiveElement.js";
 const isInstanceOfTable = createInstanceChecker("isTable");
 const isSelectionCell = (e) => {
     return e.composedPath().some((el) => el.hasAttribute?.("data-ui5-table-selection-cell"));
@@ -11,6 +12,12 @@ const findRowInPath = (composedPath) => {
 };
 const findRowBaseInPath = (composedPath) => {
     return composedPath.find((el) => el instanceof HTMLElement && el.hasAttribute("ui5-table-row-base"));
+};
+// Checks whether the currently focused element is nested interactive content inside the given element
+const isFocusedElementInside = async (element, event) => {
+    const composedPath = event.composedPath();
+    await new Promise(resolve => setTimeout(resolve)); // wait for the focus to be set
+    return composedPath.slice(0, composedPath.indexOf(element)).includes(getActiveElement());
 };
 const findVerticalScrollContainer = (element, requireOverflow = false) => {
     while (element) {
@@ -105,5 +112,5 @@ const isValidColumnWidth = (width) => {
     element.style.width = `max(3rem, ${width})`;
     return element.style.width !== "";
 };
-export { isInstanceOfTable, isSelectionCell, isHeaderSelectionCell, findRowInPath, findRowBaseInPath, findVerticalScrollContainer, computeAxisScrollDelta, isFeature, throttle, toggleAttribute, isValidColumnWidth, };
+export { isInstanceOfTable, isSelectionCell, isHeaderSelectionCell, findRowInPath, findRowBaseInPath, isFocusedElementInside, findVerticalScrollContainer, computeAxisScrollDelta, isFeature, throttle, toggleAttribute, isValidColumnWidth, };
 //# sourceMappingURL=TableUtils.js.map

@@ -38,6 +38,9 @@ __decorate([
     property()
 ], ListItemGroupBase.prototype, "headerText", void 0);
 __decorate([
+    property({ noAttribute: true })
+], ListItemGroupBase.prototype, "_inheritedAccessibleRole", void 0);
+__decorate([
     slot({
         "default": true,
         invalidateOnChildChange: true,

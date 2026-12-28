@@ -4,6 +4,7 @@ import type TableRowActionBase from "./TableRowActionBase.js";
 import type Button from "./Button.js";
 import type { UI5CustomEvent } from "@ui5/webcomponents-base";
 import type { Slot, DefaultSlot } from "@ui5/webcomponents-base/dist/UI5Element.js";
+import type TableRowStatus from "./TableRowStatus.js";
 /**
  * @class
  *
@@ -20,7 +21,7 @@ import type { Slot, DefaultSlot } from "@ui5/webcomponents-base/dist/UI5Element.
  * @since 2.0.0
  * @public
  */
-declare class TableRow extends TableRowBase<TableCell> {
+declare class TableRow extends TableRowBase<TableCell, TableRowStatus> {
     /**
      * Defines the cells of the component.
      *
@@ -38,6 +39,15 @@ declare class TableRow extends TableRowBase<TableCell> {
      * @public
      */
     actions: Slot<TableRowActionBase>;
+    /**
+     * Defines the status indicator of the row.
+     *
+     * **Note:** The status is only rendered if the `ui5-table-header-row` contains a `ui5-table-header-row-status`.
+     *
+     * @since 2.30.0
+     * @public
+     */
+    status: Slot<TableRowStatus>;
     /**
      * Unique identifier of the row.
      *
@@ -85,6 +95,7 @@ declare class TableRow extends TableRowBase<TableCell> {
     _setActive(deactivationEvent: string): void;
     _onOverflowButtonClick(e: UI5CustomEvent<Button, "click">): void;
     get _isInteractive(): boolean;
+    get _navigationAction(): TableRowActionBase | undefined;
     get _isNavigable(): boolean;
     get _rowIndex(): number;
     get _hasOverflowActions(): boolean;

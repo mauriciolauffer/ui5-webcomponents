@@ -149,11 +149,11 @@ declare class UserSettingsDialog extends UI5Element {
     _handleDialogBeforeClose(e: CustomEvent<PopupBeforeCloseEventDetail>): void;
     _handleDialogAfterClose(): void;
     get accessibleNameText(): string;
-    get ariaRoleDescList(): string;
     get closeButtonText(): string;
     get saveButtonText(): string;
     get cancelButtonText(): string;
     get noSearchResultsText(): string;
+    get _searchInSettingsText(): string;
     get _searchResultsText(): string;
     get _selectedItemSlotName(): string | undefined;
     get _showSettingWithNavigation(): boolean;

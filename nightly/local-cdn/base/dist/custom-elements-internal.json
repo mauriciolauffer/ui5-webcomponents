@@ -278,6 +278,26 @@
             },
             {
               "kind": "method",
+              "name": "attachStateChange",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "callback",
+                  "type": {
+                    "text": "(param: StateChangeInfo) => void"
+                  },
+                  "_ui5privacy": "public"
+                }
+              ],
+              "description": "Attach a callback that will be executed whenever the component state is changed",
+              "privacy": "public"
+            },
+            {
+              "kind": "method",
               "name": "define",
               "static": true,
               "return": {
@@ -326,6 +346,26 @@
                 }
               ],
               "description": "Detach the callback that is executed whenever the component is invalidated",
+              "privacy": "public"
+            },
+            {
+              "kind": "method",
+              "name": "detachStateChange",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "callback",
+                  "type": {
+                    "text": "(param: StateChangeInfo) => void"
+                  },
+                  "_ui5privacy": "public"
+                }
+              ],
+              "description": "Detach the callback that is executed whenever the component state is changed",
               "privacy": "public"
             },
             {
@@ -1021,81 +1061,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/animations/AnimationQueue.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "AnimationQueue",
-            "module": "dist/animations/AnimationQueue.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/animations/animate.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "animate",
-            "module": "dist/animations/animate.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/animations/scroll.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "scroll",
-            "module": "dist/animations/scroll.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/animations/slideDown.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "slideDown",
-            "module": "dist/animations/slideDown.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "dist/animations/slideUp.js",
-      "declarations": [],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "slideUp",
-            "module": "dist/animations/slideUp.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "dist/asset-registries/Icons.js",
       "declarations": [],
       "exports": []
@@ -1207,6 +1172,81 @@
       "path": "dist/config/UrlParams.js",
       "declarations": [],
       "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/animations/AnimationQueue.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "AnimationQueue",
+            "module": "dist/animations/AnimationQueue.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/animations/animate.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "animate",
+            "module": "dist/animations/animate.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/animations/scroll.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "scroll",
+            "module": "dist/animations/scroll.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/animations/slideDown.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "slideDown",
+            "module": "dist/animations/slideDown.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/animations/slideUp.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "slideUp",
+            "module": "dist/animations/slideUp.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
@@ -2432,6 +2472,21 @@
       "path": "dist/util/HTMLSanitizer.js",
       "declarations": [],
       "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/util/HighZoom.js",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "isHighZoom",
+            "module": "dist/util/HighZoom.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",

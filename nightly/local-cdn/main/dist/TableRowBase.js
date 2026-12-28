@@ -25,6 +25,7 @@ let TableRowBase = class TableRowBase extends UI5Element {
         this._invalidate = 0;
         this._rowActionCount = 0;
         this._renderNavigated = false;
+        this._renderStatus = false;
         this._alternate = false;
         this._renderDummyCell = false;
     }
@@ -83,6 +84,9 @@ let TableRowBase = class TableRowBase extends UI5Element {
     get _tableId() {
         return this._table?._id;
     }
+    get _status() {
+        return this.status[0];
+    }
     get _tableSelection() {
         return this._table?._getSelection();
     }
@@ -111,7 +115,8 @@ let TableRowBase = class TableRowBase extends UI5Element {
         return (this._table?.rows.length ?? 0) > 0 && this.cells.some(c => c._popin && !c._popinHidden);
     }
     get _stickyCells() {
-        return [this._selectionCell, this._actionsCell, this._navigatedCell].filter(Boolean);
+        const rowHeader = this._table?.overflowMode === "Scroll" && this.cells[0]?.rowHeader ? this.cells[0] : undefined;
+        return [this._statusCell, this._selectionCell, rowHeader, this._actionsCell, this._navigatedCell].filter(Boolean);
     }
 };
 __decorate([
@@ -123,6 +128,9 @@ __decorate([
 __decorate([
     property({ type: Boolean, noAttribute: true })
 ], TableRowBase.prototype, "_renderNavigated", void 0);
+__decorate([
+    property({ type: Boolean, noAttribute: true })
+], TableRowBase.prototype, "_renderStatus", void 0);
 __decorate([
     property({ type: Boolean, noAttribute: true })
 ], TableRowBase.prototype, "_alternate", void 0);
@@ -138,6 +146,9 @@ __decorate([
 __decorate([
     query("#navigated-cell")
 ], TableRowBase.prototype, "_navigatedCell", void 0);
+__decorate([
+    query("#status-cell")
+], TableRowBase.prototype, "_statusCell", void 0);
 __decorate([
     i18n("@ui5/webcomponents")
 ], TableRowBase, "i18nBundle", void 0);

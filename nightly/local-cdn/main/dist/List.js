@@ -36,7 +36,7 @@ import ListTemplate from "./ListTemplate.js";
 // Styles
 import listCss from "./generated/themes/List.css.js";
 // Texts
-import { LIST_ROLE_DESCRIPTION, LIST_ROLE_LIST_GROUP_DESCRIPTION, LIST_ROLE_LISTBOX_GROUP_DESCRIPTION, LOAD_MORE_TEXT, ARIA_LABEL_LIST_SELECTABLE, ARIA_LABEL_LIST_MULTISELECTABLE, ARIA_LABEL_LIST_DELETABLE, LIST_ITEM_SELECTED, LIST_ITEM_NOT_SELECTED, } from "./generated/i18n/i18n-defaults.js";
+import { LIST_ROLE_DESCRIPTION, LIST_ROLE_LISTBOX_GROUP_DESCRIPTION, LOAD_MORE_TEXT, ARIA_LABEL_LIST_SELECTABLE, ARIA_LABEL_LIST_MULTISELECTABLE, ARIA_LABEL_LIST_DELETABLE, LIST_ITEM_SELECTED, LIST_ITEM_NOT_SELECTED, } from "./generated/i18n/i18n-defaults.js";
 import { isInstanceOfListItemGroup } from "./ListItemGroup.js";
 import { isInstanceOfListItemCustom } from "./ListItemCustom.js";
 const INFINITE_SCROLL_DEBOUNCE_RATE = 250; // ms
@@ -243,7 +243,6 @@ let List = List_1 = class List extends UI5Element {
         });
         this.handleResizeCallback = this._handleResize.bind(this);
         this._groupCount = 0;
-        this._groupItemCount = 0;
         this.onItemFocusedBound = this.onItemFocused.bind(this);
         this.onForwardAfterBound = this.onForwardAfter.bind(this);
         this.onForwardBeforeBound = this.onForwardBefore.bind(this);
@@ -426,13 +425,12 @@ let List = List_1 = class List extends UI5Element {
     }
     _getDescriptionForGroups() {
         let description = "";
-        if (this._groupCount > 0) {
-            if (this.accessibleRole === ListAccessibleRole.List) {
-                description = List_1.i18nBundle.getText(LIST_ROLE_LIST_GROUP_DESCRIPTION, this._groupCount, this._groupItemCount);
-            }
-            else if (this.accessibleRole === ListAccessibleRole.ListBox) {
-                description = List_1.i18nBundle.getText(LIST_ROLE_LISTBOX_GROUP_DESCRIPTION, this._groupCount);
-            }
+        // The List role conveys grouping structurally via each group's role="group"
+        // and heading, so no extra "contains N sub groups" summary is added (it was
+        // the second confusing announcement reported in issue #14184). The ListBox
+        // role keeps its summary, as its grouping is announced differently.
+        if (this._groupCount > 0 && this.accessibleRole === ListAccessibleRole.ListBox) {
+            description = List_1.i18nBundle.getText(LIST_ROLE_LISTBOX_GROUP_DESCRIPTION, this._groupCount);
         }
         return description;
     }
@@ -488,6 +486,12 @@ let List = List_1 = class List extends UI5Element {
             }
             item.hasBorder = showBottomBorder;
             item.mediaRange = this.mediaRange;
+        });
+        // Propagate the inherited item role to groups so each adapts its structure.
+        this.getSlottedNodes("items").forEach(item => {
+            if (isInstanceOfListItemGroup(item)) {
+                item._inheritedAccessibleRole = inheritedItemRole;
+            }
         });
     }
     async observeListEnd() {
@@ -590,14 +594,11 @@ let List = List_1 = class List extends UI5Element {
         const items = [];
         const slottedItems = this.getSlottedNodes("items");
         let groupCount = 0;
-        let groupItemCount = 0;
         slottedItems.forEach(item => {
             if (isInstanceOfListItemGroup(item)) {
                 const groupItems = [item.groupHeaderItem, ...item.items.filter(listItem => listItem.assignedSlot)].filter(Boolean);
                 items.push(...groupItems);
                 groupCount++;
-                // subtract group itself for proper group header item count
-                groupItemCount += groupItems.length - 1;
             }
             else if (hasListItems(item)) {
                 item.assignedSlot && items.push(...item.listItems);
@@ -607,7 +608,6 @@ let List = List_1 = class List extends UI5Element {
             }
         });
         this._groupCount = groupCount;
-        this._groupItemCount = groupItemCount;
         return items;
     }
     getItemsForProcessing() {

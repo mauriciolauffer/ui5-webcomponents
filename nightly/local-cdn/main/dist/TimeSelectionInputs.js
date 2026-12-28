@@ -11,7 +11,7 @@ import "@ui5/webcomponents-localization/dist/features/calendar/Gregorian.js"; //
 import { isEnter, isNumber, } from "@ui5/webcomponents-base/dist/Keys.js";
 import TimePickerInternals from "./TimePickerInternals.js";
 import InputType from "./types/InputType.js";
-import { TIMEPICKER_INPUTS_ENTER_HOURS, TIMEPICKER_INPUTS_ENTER_MINUTES, TIMEPICKER_INPUTS_ENTER_SECONDS, } from "./generated/i18n/i18n-defaults.js";
+import { TIMEPICKER_INPUTS_ENTER_HOURS, TIMEPICKER_INPUTS_ENTER_MINUTES, TIMEPICKER_INPUTS_ENTER_SECONDS, TIMEPICKER_HOURS_LABEL_SHORT, TIMEPICKER_MINUTES_LABEL_SHORT, TIMEPICKER_SECONDS_LABEL_SHORT, } from "./generated/i18n/i18n-defaults.js";
 // Template
 import TimeSelectionInputsTemplate from "./TimeSelectionInputsTemplate.js";
 // Styles
@@ -37,6 +37,8 @@ let TimeSelectionInputs = class TimeSelectionInputs extends TimePickerInternals 
     constructor() {
         super(...arguments);
         this._editedInput = -1;
+        /** When true, shows visible labels above each input (used in keyboard/input mode on mobile) */
+        this._showLabels = false;
     }
     get enterHoursLabel() {
         return TimePickerInternals.i18nBundle.getText(TIMEPICKER_INPUTS_ENTER_HOURS);
@@ -46,6 +48,15 @@ let TimeSelectionInputs = class TimeSelectionInputs extends TimePickerInternals 
     }
     get enterSecondsLabel() {
         return TimePickerInternals.i18nBundle.getText(TIMEPICKER_INPUTS_ENTER_SECONDS);
+    }
+    get hoursShortLabel() {
+        return TimePickerInternals.i18nBundle.getText(TIMEPICKER_HOURS_LABEL_SHORT);
+    }
+    get minutesShortLabel() {
+        return TimePickerInternals.i18nBundle.getText(TIMEPICKER_MINUTES_LABEL_SHORT);
+    }
+    get secondsShortLabel() {
+        return TimePickerInternals.i18nBundle.getText(TIMEPICKER_SECONDS_LABEL_SHORT);
     }
     get _numberType() {
         return InputType.Number;
@@ -295,6 +306,9 @@ __decorate([
 __decorate([
     property()
 ], TimeSelectionInputs.prototype, "_editedInputValue", void 0);
+__decorate([
+    property({ type: Boolean, noAttribute: true })
+], TimeSelectionInputs.prototype, "_showLabels", void 0);
 TimeSelectionInputs = __decorate([
     customElement({
         tag: "ui5-time-selection-inputs",

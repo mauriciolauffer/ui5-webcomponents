@@ -1,4 +1,3 @@
-import generateHighlightedMarkup from "@ui5/webcomponents-base/dist/util/generateHighlightedMarkup.js";
 import "../SuggestionItem.js";
 import "../SuggestionItemGroup.js";
 import InputSuggestionsTemplate from "./InputSuggestionsTemplate.js";
@@ -336,9 +335,6 @@ class Suggestions {
         }
         const itemPositionText = Suggestions.i18nBundle.getText(LIST_ITEM_POSITION, this.accInfo.currentPos || 0, this.accInfo.listSize || 0);
         return `${this.accInfo.additionalText} ${itemPositionText}`.trim();
-    }
-    hightlightInput(text, input) {
-        return generateHighlightedMarkup(text, input);
     }
     get _hasValueState() {
         return this.component.hasValueStateMessage;

@@ -98,7 +98,7 @@ let DateComponentBase = class DateComponentBase extends UI5Element {
         return `${this._id}-calendar`;
     }
     get hasSecondaryCalendarType() {
-        return !!this.secondaryCalendarType && this.secondaryCalendarType !== this.primaryCalendarType;
+        return !!this._secondaryCalendarType && this._secondaryCalendarType !== this._primaryCalendarType;
     }
     _getMinMaxCalendarDateFromString(date) {
         if (this.getFormat().parse(date)) {
@@ -148,18 +148,15 @@ let DateComponentBase = class DateComponentBase extends UI5Element {
         const localDate = UI5Date.getInstance(timestamp);
         return this.getValueFormat().format(localDate, true);
     }
-    getFormat() {
+    getFormat(formatOptions) {
+        const base = {
+            strictParsing: true,
+            calendarType: this._primaryCalendarType,
+            ...formatOptions,
+        };
         return this._isPattern
-            ? DateFormat.getDateInstance({
-                strictParsing: true,
-                pattern: this._formatPattern,
-                calendarType: this._primaryCalendarType,
-            })
-            : DateFormat.getDateInstance({
-                strictParsing: true,
-                style: this._formatPattern,
-                calendarType: this._primaryCalendarType,
-            });
+            ? DateFormat.getDateInstance({ ...base, pattern: this._formatPattern })
+            : DateFormat.getDateInstance({ ...base, style: this._formatPattern });
     }
     get _displayFormat() {
         if (this.displayFormat) {
@@ -176,42 +173,51 @@ let DateComponentBase = class DateComponentBase extends UI5Element {
         }
         return "";
     }
-    getDisplayFormat() {
+    _getIsoDateFormatOptions() {
+        return {
+            strictParsing: true,
+            pattern: "yyyy-MM-dd",
+            calendarType: this._primaryCalendarType,
+        };
+    }
+    getDisplayFormat(formatOptions) {
         return this._isDisplayFormatPattern
             ? DateFormat.getDateInstance({
                 strictParsing: true,
                 pattern: this._displayFormat,
                 calendarType: this._primaryCalendarType,
+                ...formatOptions,
             })
             : DateFormat.getDateInstance({
                 strictParsing: true,
                 style: this._displayFormat,
                 calendarType: this._primaryCalendarType,
+                ...formatOptions,
             });
     }
-    getValueFormat() {
+    getValueFormat(formatOptions) {
         if (!this._valueFormat) {
-            return this.getISOFormat();
+            return formatOptions
+                ? DateFormat.getDateInstance({ ...this._getIsoDateFormatOptions(), ...formatOptions })
+                : this.getISOFormat();
         }
         return this._isValueFormatPattern
             ? DateFormat.getDateInstance({
                 strictParsing: true,
                 pattern: this._valueFormat,
                 calendarType: this._primaryCalendarType,
+                ...formatOptions,
             })
             : DateFormat.getDateInstance({
                 strictParsing: true,
                 style: this._valueFormat,
                 calendarType: this._primaryCalendarType,
+                ...formatOptions,
             });
     }
     getISOFormat() {
         if (!this._isoFormatInstance) {
-            this._isoFormatInstance = DateFormat.getDateInstance({
-                strictParsing: true,
-                pattern: "yyyy-MM-dd",
-                calendarType: this._primaryCalendarType,
-            });
+            this._isoFormatInstance = DateFormat.getDateInstance(this._getIsoDateFormatOptions());
         }
         return this._isoFormatInstance;
     }

@@ -7,6 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var TimePicker_1;
 import { isDesktop, isPhone, isTablet } from "@ui5/webcomponents-base/dist/Device.js";
 import UI5Element from "@ui5/webcomponents-base/dist/UI5Element.js";
+import ResizeHandler from "@ui5/webcomponents-base/dist/delegate/ResizeHandler.js";
 import customElement from "@ui5/webcomponents-base/dist/decorators/customElement.js";
 import property from "@ui5/webcomponents-base/dist/decorators/property.js";
 import event from "@ui5/webcomponents-base/dist/decorators/event-strict.js";
@@ -26,7 +27,9 @@ import getCachedLocaleDataInstance from "@ui5/webcomponents-localization/dist/ge
 import { isShow, isPageUp, isPageDown, isPageUpShift, isPageDownShift, isPageUpShiftCtrl, isPageDownShiftCtrl, isTabNext, isTabPrevious, isF6Next, isF6Previous, } from "@ui5/webcomponents-base/dist/Keys.js";
 import UI5Date from "@ui5/webcomponents-localization/dist/dates/UI5Date.js";
 import TimePickerTemplate from "./TimePickerTemplate.js";
-import { TIMEPICKER_SUBMIT_BUTTON, TIMEPICKER_CANCEL_BUTTON, TIMEPICKER_INPUT_DESCRIPTION, TIMEPICKER_POPOVER_ACCESSIBLE_NAME, DATETIME_COMPONENTS_PLACEHOLDER_PREFIX, VALUE_STATE_ERROR, VALUE_STATE_INFORMATION, VALUE_STATE_SUCCESS, VALUE_STATE_WARNING, TIMEPICKER_VALUE_MISSING, TIMEPICKER_PATTERN_MISSMATCH, TIMEPICKER_OPEN_ICON_TITLE_OPENED, TIMEPICKER_OPEN_ICON_TITLE, INPUT_SUGGESTIONS_TITLE, } from "./generated/i18n/i18n-defaults.js";
+import announce from "@ui5/webcomponents-base/dist/util/InvisibleMessage.js";
+import isHighZoom from "@ui5/webcomponents-base/dist/util/HighZoom.js";
+import { TIMEPICKER_SUBMIT_BUTTON, TIMEPICKER_CANCEL_BUTTON, TIMEPICKER_INPUT_DESCRIPTION, TIMEPICKER_POPOVER_ACCESSIBLE_NAME, DATETIME_COMPONENTS_PLACEHOLDER_PREFIX, VALUE_STATE_ERROR, VALUE_STATE_INFORMATION, VALUE_STATE_SUCCESS, VALUE_STATE_WARNING, TIMEPICKER_VALUE_MISSING, TIMEPICKER_PATTERN_MISSMATCH, TIMEPICKER_OPEN_ICON_TITLE_OPENED, TIMEPICKER_OPEN_ICON_TITLE, TIMEPICKER_SWITCH_TO_KEYBOARD, TIMEPICKER_SWITCH_TO_CLOCK, TIMEPICKER_TOGGLE_INPUT_VIEW_LABEL, TIMEPICKER_TOGGLE_DESC_CLOCK_VIEW, TIMEPICKER_TOGGLE_DESC_INPUTS_VIEW, TIMEPICKER_ANNOUNCE_KEYBOARD, TIMEPICKER_ANNOUNCE_CLOCK, } from "./generated/i18n/i18n-defaults.js";
 // Styles
 import TimePickerCss from "./generated/themes/TimePicker.css.js";
 import TimePickerPopoverCss from "./generated/themes/TimePickerPopover.css.js";
@@ -98,7 +101,7 @@ const DEFAULT_ISO_FORMAT = "HH:mm:ss";
  */
 let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
     constructor() {
-        super(...arguments);
+        super();
         /**
          * Defines a formatted time value.
          * @default ""
@@ -139,7 +142,28 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
          * @public
          */
         this.required = false;
-        this._isInputsPopoverOpen = false;
+        /**
+         * True when the user has toggled to keyboard (numeric inputs) mode in the mobile picker dialog.
+         * @private
+         */
+        this._useInputs = false;
+        /**
+         * True when the viewport is narrower than the high-zoom breakpoint (< 300 px).
+         * Forces numeric inputs to replace the clock view and hides the toggle button.
+         * @private
+         */
+        this._highZoom = false;
+        this._handleResizeBound = this._handleResize.bind(this);
+    }
+    onEnterDOM() {
+        ResizeHandler.register(document.body, this._handleResizeBound);
+        this._handleResize(); // sync on first attach
+    }
+    onExitDOM() {
+        ResizeHandler.deregister(document.body, this._handleResizeBound);
+    }
+    _handleResize() {
+        this._highZoom = isHighZoom();
     }
     get formValidityMessage() {
         const validity = this.formValidity;
@@ -178,12 +202,13 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
         return TimePicker_1.i18nBundle.getText(TIMEPICKER_POPOVER_ACCESSIBLE_NAME, this.ariaLabelText);
     }
     get accInfo() {
+        const accessibleDescText = getAllAccessibleDescriptionRefTexts(this) || getEffectiveAriaDescriptionText(this) || "";
+        const ariaDescription = [this.roleDescription, accessibleDescText].filter(Boolean).join(" ");
         return {
-            "ariaRoledescription": this.roleDescription,
             "ariaHasPopup": "grid",
             "ariaRequired": this.required,
             "ariaLabel": this.ariaLabelText || undefined,
-            "ariaDescription": getAllAccessibleDescriptionRefTexts(this) || getEffectiveAriaDescriptionText(this) || undefined,
+            "ariaDescription": ariaDescription || undefined,
         };
     }
     get ariaLabelText() {
@@ -251,7 +276,7 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
         return !isDesktop() && (isPhone() || isTablet());
     }
     get shouldDisplayValueStateMessageInResponsivePopover() {
-        return this.hasValueStateText && !this._inputsPopover?.open;
+        return this.hasValueStateText;
     }
     /**
      * Defines whether the value help icon is hidden
@@ -259,6 +284,37 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
      */
     get _iconMode() {
         return isDesktop() ? IconMode.Decorative : IconMode.Interactive;
+    }
+    /**
+     * Returns true when numeric inputs should be displayed — either because the user toggled
+     * to keyboard mode or because the viewport is at high zoom (< 300 px).
+     * @private
+     */
+    get _effectiveUseInputs() {
+        return this._highZoom || this._useInputs;
+    }
+    /**
+     * Toggles between clock view and keyboard input view in the mobile picker dialog.
+     * @private
+     */
+    _togglePickerMode() {
+        this._useInputs = !this._useInputs;
+        announce(TimePicker_1.i18nBundle.getText(this._useInputs ? TIMEPICKER_ANNOUNCE_KEYBOARD : TIMEPICKER_ANNOUNCE_CLOCK), "Assertive");
+    }
+    get _switchToKeyboardLabel() {
+        return TimePicker_1.i18nBundle.getText(TIMEPICKER_SWITCH_TO_KEYBOARD);
+    }
+    get _switchToClockLabel() {
+        return TimePicker_1.i18nBundle.getText(TIMEPICKER_SWITCH_TO_CLOCK);
+    }
+    get _pickerModeToggleAccessibleName() {
+        return TimePicker_1.i18nBundle.getText(TIMEPICKER_TOGGLE_INPUT_VIEW_LABEL);
+    }
+    get _pickerModeToggleAccessibleDesc() {
+        return TimePicker_1.i18nBundle.getText(this._useInputs ? TIMEPICKER_TOGGLE_DESC_INPUTS_VIEW : TIMEPICKER_TOGGLE_DESC_CLOCK_VIEW);
+    }
+    get _pickerModeToggleLabel() {
+        return this._useInputs ? this._switchToClockLabel : this._switchToKeyboardLabel;
     }
     onTimeSelectionChange(e) {
         this.tempValue = e.detail.value; // every time the user changes the time selection -> update tempValue
@@ -271,9 +327,6 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
     }
     _togglePicker() {
         this.open = !this.open;
-        if (this._isMobileDevice) {
-            this._inputsPopover.open = false;
-        }
     }
     /**
      * Prevents the inner input from taking focus when the value-help icon is pressed,
@@ -302,6 +355,7 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
     }
     onResponsivePopoverAfterClose() {
         this.open = false;
+        this._useInputs = false;
         if (isPhone()) {
             this.blur(); // close device's keyboard and prevent further typing
         }
@@ -319,59 +373,35 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
     }
     onResponsivePopoverAfterOpen() {
         this.fireDecoratorEvent("open");
-    }
-    /**
-     * Opens the Inputs popover.
-     * @private
-     * @returns Resolves when the Inputs popover is open
-     */
-    openInputsPopover() {
-        this.tempValue = this.value && this.isValidValue(this.value) ? this.value : this.getValueFormat().format(UI5Date.getInstance());
-        const popover = this._inputsPopover;
-        popover.opener = this;
-        popover.open = true;
-        this._isInputsPopoverOpen = true;
-    }
-    /**
-     * Closes the Inputs popover
-     * @private
-     * @returns Resolves when the Inputs popover is closed
-     */
-    closeInputsPopover() {
-        const popover = this._inputsPopover;
-        popover.open = false;
-    }
-    toggleInputsPopover() {
-        if (this.isInputsPopoverOpen()) {
-            this.closeInputsPopover();
-        }
-        else if (this._canOpenInputsPopover()) {
-            this.openInputsPopover();
-        }
-    }
-    /**
-     * Checks if the inputs popover is open
-     * @private
-     */
-    isInputsPopoverOpen() {
-        return !!this._isInputsPopoverOpen;
-    }
-    submitInputsPopover() {
-        this._updateValueAndFireEvents(this.tempValue, true, ["change", "value-changed"]);
-        this.closeInputsPopover();
-    }
-    onInputsPopoverAfterOpen() {
-        const popover = this._inputsPopover;
-        popover.querySelector("[ui5-time-selection-inputs]")._addNumericAttributes();
-    }
-    onInputsPopoverAfterClose() {
-        this._isInputsPopoverOpen = false;
-    }
-    _handleInputClick(e) {
-        if (this._isMobileDevice) {
+        if (!this.showHeader) {
             return;
         }
+        if (this._effectiveUseInputs) {
+            this.shadowRoot?.querySelector(`[id="${this._id}-time-sel"]`)?.focus();
+        }
+        else {
+            this.shadowRoot?.querySelector(`[id="${this._id}-mode-toggle"]`)?.focus();
+        }
+    }
+    /**
+     * Opens the picker in keyboard/input mode (triggered by clicking the input field on mobile).
+     * @private
+     */
+    _openPickerInInputsMode() {
+        this.tempValue = this.value && this.isValidValue(this.value) ? this.value : this.getValueFormat().format(UI5Date.getInstance());
+        this._useInputs = true;
+        if (!this.open) {
+            this._togglePicker();
+        }
+    }
+    _handleInputClick(e) {
         if (this._isIconClick(e) || this.open) {
+            return;
+        }
+        if (this._isMobileDevice) {
+            if (this._isInputFieldClick(e)) {
+                this._openPickerInInputsMode();
+            }
             return;
         }
         const inputField = this._getInputField();
@@ -436,18 +466,18 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
     _canOpenPicker() {
         return !this.disabled && !this.readonly;
     }
-    _canOpenInputsPopover() {
-        return !this.disabled && this._isMobileDevice;
-    }
     _getInputField() {
         const input = this._dateTimeInput;
         return input && input.getInputDOMRef();
     }
     _onkeydown(e) {
-        if (this._isMobileDevice && !this.isInputsPopoverOpen()) {
+        if (this._isMobileDevice && !this.open) {
             e.preventDefault();
         }
         if (isShow(e)) {
+            if (!this._canOpenPicker()) {
+                return;
+            }
             e.preventDefault();
             this._togglePicker();
         }
@@ -456,6 +486,9 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
             this._togglePicker();
         }
         if (this.open) {
+            return;
+        }
+        if (!this._canOpenPicker()) {
             return;
         }
         if (isPageUpShiftCtrl(e)) {
@@ -676,15 +709,6 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
             return;
         }
         this._hideMobileKeyboard();
-        if (this._isInputsPopoverOpen) {
-            this._inputsPopover.applyFocus();
-            e.preventDefault();
-            return;
-        }
-        if (this._isInputFieldFocus(e)) {
-            this.toggleInputsPopover();
-            e.preventDefault();
-        }
     }
     get valueStateDefaultText() {
         if (this.valueState === ValueState.None) {
@@ -719,13 +743,13 @@ let TimePicker = TimePicker_1 = class TimePicker extends UI5Element {
         return this.valueStateMessage.length > 0 && !this.open && !this._isMobileDevice;
     }
     get _headerTitleText() {
-        return this.ariaLabelText || TimePicker_1.i18nBundle.getText(INPUT_SUGGESTIONS_TITLE);
+        return this.ariaLabelText;
     }
     get showHeader() {
         return isPhone();
     }
     get _preventPickerInitialFocus() {
-        return isPhone();
+        return false;
     }
     /**
      * Defines whether the dialog on mobile should have header
@@ -787,20 +811,20 @@ __decorate([
     property()
 ], TimePicker.prototype, "accessibleDescriptionRef", void 0);
 __decorate([
-    property({ type: Boolean, noAttribute: true })
-], TimePicker.prototype, "_isInputsPopoverOpen", void 0);
-__decorate([
     slot()
 ], TimePicker.prototype, "valueStateMessage", void 0);
 __decorate([
     query("[ui5-time-selection-clocks]")
 ], TimePicker.prototype, "_timeSelectionClocks", void 0);
 __decorate([
-    query("[ui5-popover]")
-], TimePicker.prototype, "_inputsPopover", void 0);
-__decorate([
     query("[ui5-datetime-input]")
 ], TimePicker.prototype, "_dateTimeInput", void 0);
+__decorate([
+    property({ type: Boolean, noAttribute: true })
+], TimePicker.prototype, "_useInputs", void 0);
+__decorate([
+    property({ type: Boolean, noAttribute: true })
+], TimePicker.prototype, "_highZoom", void 0);
 __decorate([
     i18n("@ui5/webcomponents")
 ], TimePicker, "i18nBundle", void 0);

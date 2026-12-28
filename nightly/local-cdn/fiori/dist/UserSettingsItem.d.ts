@@ -130,6 +130,7 @@ declare class UserSettingsItem extends UI5Element {
     onAfterRendering(): void;
     get _hasSelectedPageView(): boolean;
     get _selectedPageView(): UserSettingsView;
+    get _titleText(): string | undefined;
     get ariaLabelledByText(): string;
     get _tooltip(): string;
     get _icon(): string;

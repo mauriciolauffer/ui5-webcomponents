@@ -4,7 +4,6 @@ import ListItemBase from "./ListItemBase.js";
 import type { ExpandableTextTemplateParams } from "./types/ExpandableTextTemplateParams.js";
 import ListItemAccessibleRole from "./types/ListItemAccessibleRole.js";
 import type WrappingType from "./types/WrappingType.js";
-import type { Slot } from "@ui5/webcomponents-base/dist/UI5Element.js";
 type ExpandableTextTemplate = (this: ListItemGroupHeader, params: ExpandableTextTemplateParams) => JSX.Element;
 /**
  * @class
@@ -26,7 +25,7 @@ declare class ListItemGroupHeader extends ListItemBase {
      * @public
      */
     accessibleName?: string;
-    accessibleRole: `${ListItemAccessibleRole}` | "Group";
+    accessibleRole: `${ListItemAccessibleRole}` | "Group" | "Heading";
     /**
      * Defines if the text of the component should wrap when it's too long.
      * When set to "Normal", the content (title, description) will be wrapped
@@ -56,15 +55,17 @@ declare class ListItemGroupHeader extends ListItemBase {
      * @private
      */
     expandableTextTemplate?: ExpandableTextTemplate;
-    subItems: Slot<HTMLElement>;
     static i18nBundle: I18nBundle;
     get effectiveAccRole(): AriaRole;
+    get accAriaLevel(): number | undefined;
+    get isPresentational(): boolean;
+    get accAriaLabel(): string | undefined;
+    get accAriaRoleDescription(): string | undefined;
     get groupItem(): boolean;
     get _pressable(): boolean;
     get groupHeaderText(): string;
     get defaultSlotText(): string;
     get ariaLabelText(): string;
-    get hasSubItems(): boolean;
     onBeforeRendering(): void;
     /**
      * Determines the maximum characters to display based on the current media range.

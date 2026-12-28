@@ -5,7 +5,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 var ListItemGroupHeader_1;
-import { slotStrict as slot, property, customElement } from "@ui5/webcomponents-base/dist/decorators.js";
+import { property, customElement } from "@ui5/webcomponents-base/dist/decorators.js";
 import i18n from "@ui5/webcomponents-base/dist/decorators/i18n.js";
 import toLowercaseEnumValue from "@ui5/webcomponents-base/dist/util/toLowercaseEnumValue.js";
 import ListItemBase from "./ListItemBase.js";
@@ -25,6 +25,12 @@ const MAX_CHARACTERS_SIZE_S = 100;
  * @private
  */
 const MAX_CHARACTERS_SIZE_M = 300;
+/**
+ * ARIA heading level for the group header. A list group is a shallow,
+ * single-level grouping, so a fixed level is used; 3 matches sap.m.
+ * @private
+ */
+const GROUP_HEADING_ARIA_LEVEL = 3;
 /**
  * @class
  * The `ui5-li-group-header` is a special list item, used only to separate other list items into logical groups.
@@ -67,6 +73,21 @@ let ListItemGroupHeader = ListItemGroupHeader_1 = class ListItemGroupHeader exte
     get effectiveAccRole() {
         return toLowercaseEnumValue(this.accessibleRole);
     }
+    get accAriaLevel() {
+        return this.effectiveAccRole === "heading" ? GROUP_HEADING_ARIA_LEVEL : undefined;
+    }
+    // Presentational (role="none") under listbox/menu/tree. ARIA ignores naming
+    // attributes there, so the template omits aria-label/aria-roledescription.
+    // The header stays focusable, as it is still a navigable item.
+    get isPresentational() {
+        return this.effectiveAccRole === "none";
+    }
+    get accAriaLabel() {
+        return this.isPresentational ? undefined : this.ariaLabelText;
+    }
+    get accAriaRoleDescription() {
+        return this.isPresentational ? undefined : this.groupHeaderText;
+    }
     get groupItem() {
         return true;
     }
@@ -81,9 +102,6 @@ let ListItemGroupHeader = ListItemGroupHeader_1 = class ListItemGroupHeader exte
     }
     get ariaLabelText() {
         return [this.textContent, this.accessibleName].filter(Boolean).join(" ");
-    }
-    get hasSubItems() {
-        return this.subItems.length > 0;
     }
     onBeforeRendering() {
         super.onBeforeRendering();
@@ -133,9 +151,6 @@ __decorate([
 __decorate([
     property({ noAttribute: true })
 ], ListItemGroupHeader.prototype, "expandableTextTemplate", void 0);
-__decorate([
-    slot()
-], ListItemGroupHeader.prototype, "subItems", void 0);
 __decorate([
     i18n("@ui5/webcomponents")
 ], ListItemGroupHeader, "i18nBundle", void 0);

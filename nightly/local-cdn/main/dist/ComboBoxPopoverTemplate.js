@@ -9,7 +9,6 @@ import Popover from "./Popover.js";
 import ResponsivePopover from "./ResponsivePopover.js";
 import BusyIndicator from "./BusyIndicator.js";
 import SuggestionItem from "./SuggestionItem.js";
-import generateHighlightedMarkupFirstMatch from "@ui5/webcomponents-base/dist/util/generateHighlightedMarkupFirstMatch.js";
 import { LOADING_DELAY } from "./features/ComboBoxLazyLoading.js";
 export default function ComboBoxPopoverTemplate() {
     return (_jsxs(_Fragment, { children: [_jsxs(ResponsivePopover, { id: this.responsivePopoverId, class: this.classes.popover, style: this.styles.suggestionsPopover, tabindex: -1, open: this.open, opener: this, hideArrow: true, preventFocusRestore: true, preventInitialFocus: true, placement: "Bottom", horizontalAlign: "Start", accessibleName: this._popupLabel, onBeforeOpen: this._beforeOpenPopover, onOpen: this._afterOpenPopover, onClose: this._afterClosePopover, onKeyDown: this._handlePopoverKeydown, onFocusOut: this._handlePopoverFocusout, children: [this._isPhone && dialogHeader.call(this), valueStateHeader.call(this), content.call(this), this._isPhone && dialogFooter.call(this)] }), this.shouldOpenValueStateMessagePopover &&
@@ -52,10 +51,10 @@ function dialogHeader() {
                                 // For group items, return all nested items
                                 return item.items
                                     .filter(nestedItem => !!nestedItem)
-                                    .map(nestedItem => _jsx(SuggestionItem, { text: nestedItem.text, additionalText: nestedItem.additionalText, markupText: generateHighlightedMarkupFirstMatch(nestedItem.text || "", this.filterValue) }));
+                                    .map(nestedItem => _jsx(SuggestionItem, { text: nestedItem.text, additionalText: nestedItem.additionalText, markupText: this.filterValue }));
                             }
                             // For regular items
-                            return _jsx(SuggestionItem, { text: item.text, additionalText: item.additionalText, markupText: generateHighlightedMarkupFirstMatch(item.text || "", this.filterValue) });
+                            return _jsx(SuggestionItem, { text: item.text, additionalText: item.additionalText, markupText: this.filterValue });
                         }) }) })] }) });
 }
 //# sourceMappingURL=ComboBoxPopoverTemplate.js.map

@@ -464,7 +464,7 @@ let TabContainer = TabContainer_1 = class TabContainer extends UI5Element {
         }
         e.stopPropagation();
         e.preventDefault();
-        if (e.target.hasAttribute("ui5-button")) {
+        if (e.target.closest(".ui5-tab-expand-button")) {
             this._onTabExpandButtonClick(e);
             return;
         }
@@ -487,9 +487,10 @@ let TabContainer = TabContainer_1 = class TabContainer extends UI5Element {
         if (tabInstance) {
             tabInstance.focus();
         }
-        let opener = e.target;
+        const target = e.target;
+        let opener = target.closest(".ui5-tab-expand-button") ?? target;
         if (e.type === "keydown" && !e.target.realTabReference.isSingleClickArea) {
-            opener = e.target.querySelector(".ui5-tab-expand-button [ui5-button]");
+            opener = e.target.querySelector(".ui5-tab-expand-button");
         }
         // if clicked between the expand button and the tab
         if (!tabInstance) {

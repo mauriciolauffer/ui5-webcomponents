@@ -11,16 +11,19 @@ import type Table from "./Table.js";
  * @since 2.0.0
  * @public
  */
-declare abstract class TableRowBase<TCell extends TableCellBase = TableCellBase> extends UI5Element {
+declare abstract class TableRowBase<TCell extends TableCellBase = TableCellBase, TStatus extends HTMLElement = HTMLElement> extends UI5Element {
     cells: Array<TCell>;
+    status: Array<TStatus>;
     _invalidate: number;
     _rowActionCount: number;
     _renderNavigated: boolean;
+    _renderStatus: boolean;
     _alternate: boolean;
     _renderDummyCell: boolean;
     _selectionCell?: HTMLElement;
     _actionsCell?: HTMLElement;
     _navigatedCell?: HTMLElement;
+    _statusCell?: HTMLElement;
     static i18nBundle: I18nBundle;
     isHeaderRow(): boolean;
     isGroupRow(): boolean;
@@ -32,6 +35,7 @@ declare abstract class TableRowBase<TCell extends TableCellBase = TableCellBase>
     _handleCustomFocusOutline(): void;
     get _table(): Table | undefined;
     get _tableId(): string | undefined;
+    get _status(): TStatus;
     get _tableSelection(): import("./TableSelectionBase.js").default | import("./TableSelection.js").default | undefined;
     get _isSelected(): boolean;
     get _isSelectable(): boolean;

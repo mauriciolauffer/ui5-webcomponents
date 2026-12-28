@@ -81,6 +81,7 @@ type ItemsInfo = {
  * @since 1.0.0
  * @public
  * @csspart content - Used to style the content of the component
+ * @csspart item - Used to style the item of the component
  */
 declare class Carousel extends UI5Element {
     eventDetails: {
@@ -246,6 +247,7 @@ declare class Carousel extends UI5Element {
     _onmouseout(): void;
     _onmouseover(): void;
     _ontouchstart(e: TouchEvent): void;
+    _ontouchend(e: TouchEvent): void;
     _onmousedown(e: MouseEvent): void;
     _handleF7Key(e: KeyboardEvent): Promise<void>;
     _observeContentItems(): void;
@@ -261,7 +263,8 @@ declare class Carousel extends UI5Element {
     navigateArrowRight(): Promise<void>;
     navigateArrowLeft(): Promise<void>;
     focusItem(): void;
-    _navButtonClick(e: UI5CustomEvent<Icon, "click">): void;
+    _onNavButtonClick(e: UI5CustomEvent<Icon, "click">): void;
+    _handleArrowNavigation(e: MouseEvent | TouchEvent | UI5CustomEvent<Icon, "click">): void;
     /**
      * Changes the currently displayed page.
      * @param itemIndex The index of the target item

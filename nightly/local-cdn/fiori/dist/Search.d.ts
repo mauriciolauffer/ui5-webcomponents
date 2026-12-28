@@ -205,6 +205,13 @@ declare class Search extends SearchField {
     _handleClear(): void;
     _popoupHasAnyContent(): boolean;
     _onItemKeydown(e: KeyboardEvent): void;
+    /**
+     * Returns focus to the active search input. On phone the open picker is a full-screen
+     * dialog with its own input (`mobileInput`); the host focus ref sits under the dialog,
+     * so focusing the host would lose the focus. Target the dialog input directly in that case.
+     * @private
+     */
+    _focusSearchInput(): void;
     _onListItemFocusIn(e: FocusEvent): void;
     _onItemClick(e: CustomEvent): void;
     _onItemDelete(e: CustomEvent): void;

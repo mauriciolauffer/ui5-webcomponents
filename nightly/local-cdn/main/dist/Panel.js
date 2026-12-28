@@ -105,7 +105,10 @@ let Panel = Panel_1 = class Panel extends UI5Element {
         /**
          * Sets the accessible ARIA role of the component.
          * Depending on the usage, you can change the role from the default `Form`
-         * to `Region` or `Complementary`.
+         * to `Region`, `Complementary` or `None`.
+         *
+         * **Note:** When set to `None`, no ARIA role is rendered on the root element.
+         * Use this when the Panel is purely presentational and should not appear as a landmark in the accessibility tree.
          * @default "Form"
          * @public
          */
@@ -248,9 +251,15 @@ let Panel = Panel_1 = class Panel extends UI5Element {
         return !this.collapsed;
     }
     get accRole() {
+        if (this.accessibleRole === "None") {
+            return undefined;
+        }
         return this.accessibleRole.toLowerCase();
     }
     get effectiveAccessibleName() {
+        if (this.accessibleRole === "None") {
+            return undefined;
+        }
         return typeof this.accessibleName === "string" && this.accessibleName.length ? this.accessibleName : undefined;
     }
     get accInfo() {
@@ -272,6 +281,9 @@ let Panel = Panel_1 = class Panel extends UI5Element {
         return (this.nonFocusableButton && this.headerText && !this.fixed) ? `${this._id}-header-title` : undefined;
     }
     get fixedPanelAriaLabelledbyReference() {
+        if (this.accessibleRole === "None") {
+            return undefined;
+        }
         return this.fixed && !this.effectiveAccessibleName ? `${this._id}-header-title` : undefined;
     }
     get headerAriaLevel() {

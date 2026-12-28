@@ -72,7 +72,7 @@
 			height: 2rem;
 		}
 	</style>
-  <script type="module" crossorigin src="/webcomponents/nightly/assets/bundle.esm-Cfkaj8eR.js"></script>
+  <script type="module" crossorigin src="/webcomponents/nightly/assets/bundle.esm-DqYI_j2K.js"></script>
 </head>
 <body>
 	<h1>ShellBar Feature Toggle</h1>
@@ -658,7 +658,7 @@
 		});
 
 		shellbar.addEventListener('ui5-content-item-visibility-change', (e) => {
-			console.log('Content visibility changed:', e.detail.items.length, 'items hidden');
+			console.log('Content visibility changed:', e.detail.items.length, 'items hidden,', e.detail.revealedItems.length, 'items revealed');
 		});
 
 		shellbar.addEventListener('ui5-search-field-toggle', (e) => {

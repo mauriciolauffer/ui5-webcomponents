@@ -81,6 +81,7 @@ import CarouselCss from "./generated/themes/Carousel.css.js";
  * @since 1.0.0
  * @public
  * @csspart content - Used to style the content of the component
+ * @csspart item - Used to style the item of the component
  */
 let Carousel = Carousel_1 = class Carousel extends UI5Element {
     static get pageTypeLimit() {
@@ -346,6 +347,9 @@ let Carousel = Carousel_1 = class Carousel extends UI5Element {
             e.preventDefault();
         }
     }
+    _ontouchend(e) {
+        this._handleArrowNavigation(e);
+    }
     _onmousedown(e) {
         const target = e.target;
         if (target.hasAttribute("data-ui5-arrow-forward") || target.hasAttribute("data-ui5-arrow-back")) {
@@ -466,12 +470,15 @@ let Carousel = Carousel_1 = class Carousel extends UI5Element {
     focusItem() {
         this.carouselItemDomRef(this._focusedItemIndex)[0].focus({ preventScroll: true });
     }
-    _navButtonClick(e) {
+    _onNavButtonClick(e) {
+        this._handleArrowNavigation(e);
+    }
+    _handleArrowNavigation(e) {
         const target = e.target;
         if (target.hasAttribute("data-ui5-arrow-forward")) {
             this.navigateArrowRight();
         }
-        else {
+        else if (target.hasAttribute("data-ui5-arrow-back")) {
             this.navigateArrowLeft();
         }
     }

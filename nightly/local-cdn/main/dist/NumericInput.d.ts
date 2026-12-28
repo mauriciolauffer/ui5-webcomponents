@@ -179,7 +179,8 @@ declare class NumericInput extends UI5Element implements IFormInputElement {
     get formValidityMessage(): string;
     get formValidity(): ValidityStateFlags;
     get formFormattedValue(): FormData | string | null;
-    get type(): InputType;
+    get _isDesktop(): boolean;
+    get type(): InputType.Text | InputType.Number;
     get decIconTitle(): string;
     get incIconTitle(): string;
     get _decIconClickable(): boolean;
@@ -230,6 +231,7 @@ declare class NumericInput extends UI5Element implements IFormInputElement {
      * @private
     */
     _parseNumber(formattedValue: string): number;
+    _syncValueFromInput(): void;
     _incValue(): void;
     _decValue(): void;
     get _isValueWithCorrectPrecision(): boolean;

@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunk_ui5_webcomponents_website=globalThis.webpackChunk_ui5_webcomponents_website||[]).push([[34288],{73497(e){e.exports=""}}]);

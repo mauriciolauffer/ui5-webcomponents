@@ -35,7 +35,7 @@ import { URLListValidator, sanitizeHTML } from "./util/HTMLSanitizer.js";
 import { registerI18nLoader } from "./asset-registries/i18n.js";
 import { registerLocaleDataLoader } from "./asset-registries/LocaleData.js";
 import { registerThemePropertiesLoader } from "./asset-registries/Themes.js";
-import { registerIconLoader } from "./asset-registries/Icons.js";
+import { registerIconLoader, getRegisteredIconCollections } from "./asset-registries/Icons.js";
 // Boot.ts
 import { attachBoot } from "./Boot.js";
 // CustomElementsScope.ts
@@ -71,7 +71,7 @@ applyDirection, attachDirectionChange, detachDirectionChange, getEffectiveDir, a
 // util/
 URLListValidator, sanitizeHTML, 
 // Assets.ts
-registerI18nLoader, registerLocaleDataLoader, registerThemePropertiesLoader, registerIconLoader, 
+registerI18nLoader, registerLocaleDataLoader, registerThemePropertiesLoader, registerIconLoader, getRegisteredIconCollections, 
 // Boot.ts
 attachBoot, 
 // CustomElementsScope.ts

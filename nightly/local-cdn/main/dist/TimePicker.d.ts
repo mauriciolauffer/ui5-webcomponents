@@ -1,4 +1,5 @@
 import UI5Element from "@ui5/webcomponents-base/dist/UI5Element.js";
+import type { ResizeObserverCallback } from "@ui5/webcomponents-base/dist/delegate/ResizeHandler.js";
 import type { Slot } from "@ui5/webcomponents-base/dist/UI5Element.js";
 import type { IFormInputElement } from "@ui5/webcomponents-base/dist/features/InputElementsFormSupport.js";
 import type I18nBundle from "@ui5/webcomponents-base/dist/i18nBundle.js";
@@ -6,7 +7,6 @@ import ValueState from "@ui5/webcomponents-base/dist/types/ValueState.js";
 import "@ui5/webcomponents-localization/dist/features/calendar/Gregorian.js";
 import DateFormat from "@ui5/webcomponents-localization/dist/DateFormat.js";
 import IconMode from "./types/IconMode.js";
-import type Popover from "./Popover.js";
 import type DateTimeInput from "./DateTimeInput.js";
 import type { InputAccInfo } from "./Input.js";
 import type TimeSelectionClocks from "./TimeSelectionClocks.js";
@@ -202,7 +202,6 @@ declare class TimePicker extends UI5Element implements IFormInputElement {
      * @since 2.14.0
      */
     accessibleDescriptionRef?: string;
-    _isInputsPopoverOpen: boolean;
     /**
      * Defines the value state message that will be displayed as pop up under the `ui5-time-picker`.
      *
@@ -215,15 +214,30 @@ declare class TimePicker extends UI5Element implements IFormInputElement {
      */
     valueStateMessage: Slot<HTMLElement>;
     _timeSelectionClocks?: TimeSelectionClocks;
-    _inputsPopover: Popover;
     _dateTimeInput: DateTimeInput;
     tempValue?: string;
+    /**
+     * True when the user has toggled to keyboard (numeric inputs) mode in the mobile picker dialog.
+     * @private
+     */
+    _useInputs: boolean;
+    /**
+     * True when the viewport is narrower than the high-zoom breakpoint (< 300 px).
+     * Forces numeric inputs to replace the clock view and hides the toggle button.
+     * @private
+     */
+    _highZoom: boolean;
     /**
      * Cached instance of DateFormat with a format pattern of "HH:mm:ss".
      * Used by the getISOFormat method to avoid creating a new DateFormat instance on each call.
      * @private
      */
     _isoFormatInstance?: DateFormat;
+    _handleResizeBound: ResizeObserverCallback;
+    constructor();
+    onEnterDOM(): void;
+    onExitDOM(): void;
+    _handleResize(): void;
     static i18nBundle: I18nBundle;
     get formValidityMessage(): string;
     get formValidity(): ValidityStateFlags;
@@ -261,6 +275,22 @@ declare class TimePicker extends UI5Element implements IFormInputElement {
      * @private
      */
     get _iconMode(): IconMode.Decorative | IconMode.Interactive;
+    /**
+     * Returns true when numeric inputs should be displayed — either because the user toggled
+     * to keyboard mode or because the viewport is at high zoom (< 300 px).
+     * @private
+     */
+    get _effectiveUseInputs(): boolean;
+    /**
+     * Toggles between clock view and keyboard input view in the mobile picker dialog.
+     * @private
+     */
+    _togglePickerMode(): void;
+    get _switchToKeyboardLabel(): string;
+    get _switchToClockLabel(): string;
+    get _pickerModeToggleAccessibleName(): string;
+    get _pickerModeToggleAccessibleDesc(): string;
+    get _pickerModeToggleLabel(): string;
     onTimeSelectionChange(e: CustomEvent<TimeSelectionChangeEventDetail>): void;
     get openIconTitle(): string;
     _togglePicker(): void;
@@ -277,26 +307,10 @@ declare class TimePicker extends UI5Element implements IFormInputElement {
     onResponsivePopoverBeforeOpen(): void;
     onResponsivePopoverAfterOpen(): void;
     /**
-     * Opens the Inputs popover.
-     * @private
-     * @returns Resolves when the Inputs popover is open
-     */
-    openInputsPopover(): void;
-    /**
-     * Closes the Inputs popover
-     * @private
-     * @returns Resolves when the Inputs popover is closed
-     */
-    closeInputsPopover(): void;
-    toggleInputsPopover(): void;
-    /**
-     * Checks if the inputs popover is open
+     * Opens the picker in keyboard/input mode (triggered by clicking the input field on mobile).
      * @private
      */
-    isInputsPopoverOpen(): boolean;
-    submitInputsPopover(): void;
-    onInputsPopoverAfterOpen(): void;
-    onInputsPopoverAfterClose(): void;
+    _openPickerInInputsMode(): void;
     _handleInputClick(e: MouseEvent): void;
     _isInputFieldFocus(e: FocusEvent): boolean;
     _updateValueAndFireEvents(value: string, normalizeValue: boolean, eventsNames: Array<"input" | "change" | "value-changed">): void;
@@ -305,8 +319,7 @@ declare class TimePicker extends UI5Element implements IFormInputElement {
     _onInputRequestSubmit(): void;
     _handleInputLiveChange(e: CustomEvent): void;
     _canOpenPicker(): boolean;
-    _canOpenInputsPopover(): boolean;
-    _getInputField(): HTMLInputElement | import("./Input.js").default | null;
+    _getInputField(): HTMLInputElement | null;
     _onkeydown(e: KeyboardEvent): void;
     get _isPattern(): boolean;
     get _isValueFormatPattern(): boolean;

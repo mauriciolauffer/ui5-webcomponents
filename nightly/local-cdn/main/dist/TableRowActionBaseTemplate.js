@@ -8,7 +8,7 @@ export default function TableRowActionBaseTemplate() {
             _jsx("div", {})
             :
                 this._isInteractive ?
-                    _jsx(Button, { icon: this._icon, tooltip: this._text, onClick: this._onActionClick, design: ButtonDesign.Transparent })
+                    _jsx(Button, { icon: this._icon, tooltip: this._text, disabled: this._isDisabled, onClick: this._onActionClick, design: ButtonDesign.Transparent })
                     :
                         _jsx(Icon, { name: this._icon, accessibleName: this._text, showTooltip: true, design: IconDesign.NonInteractive }) }));
 }

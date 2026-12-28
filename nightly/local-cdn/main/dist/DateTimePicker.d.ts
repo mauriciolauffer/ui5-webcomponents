@@ -97,6 +97,17 @@ declare class DateTimePicker extends DatePicker implements IFormInputElement {
      */
     _phoneMode: boolean;
     /**
+     * True when the user has toggled to keyboard (numeric inputs) mode in the time section of the mobile picker.
+     * @private
+     */
+    _useTimeInputs: boolean;
+    /**
+     * True when the viewport is narrower than the high-zoom breakpoint (< 300 px).
+     * Forces numeric time inputs to replace the clock view and hides the toggle button.
+     * @private
+     */
+    _highZoom: boolean;
+    /**
      * Selected, but not yet confirmed date/time
      * @private
      */
@@ -141,6 +152,14 @@ declare class DateTimePicker extends DatePicker implements IFormInputElement {
     /**
      * @override
      */
+    get showHeader(): boolean;
+    /**
+     * @override
+     */
+    get _headerTitleText(): string;
+    /**
+     * @override
+     */
     get roleDescription(): string;
     /**
      * @override
@@ -160,7 +179,8 @@ declare class DateTimePicker extends DatePicker implements IFormInputElement {
     onSelectedDatesChange(e: CustomEvent<CalendarSelectionChangeEventDetail>): Promise<void>;
     onTimeSelectionChange(e: CustomEvent<TimeSelectionChangeEventDetail>): void;
     /**
-     * Handles document resize to switch between `phoneMode` and normal appearance.
+     * Handles document resize to switch between `phoneMode` and normal appearance,
+     * and to detect high-zoom (viewport < 300 px) for numeric inputs.
      */
     _handleResize(): void;
     get _submitDisabled(): boolean;
@@ -173,6 +193,14 @@ declare class DateTimePicker extends DatePicker implements IFormInputElement {
      * that would disregard the user selection.
      */
     _cancelClick(): void;
+    /**
+     * Toggles between clock view and keyboard input view in the time section on mobile.
+     * @private
+     */
+    _toggleDtpTimeMode(): void;
+    get _showTimeViewToggle(): boolean;
+    get _effectiveUseTimeInputs(): boolean;
+    get _dtpTimeToggleLabel(): string;
     /**
      * Handles the date/time switch available in `phoneMode` to switch
      * between the date and time views.

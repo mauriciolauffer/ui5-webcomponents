@@ -13,6 +13,16 @@ import type { Slot } from "@ui5/webcomponents-base/dist/UI5Element.js";
  * As it is tightly coupled to the `ui5-table`, it should only be used in the `ui5-table-header-row`
  * to ensure correct layout and design.
  *
+ * ### Accessibility
+ *
+ * When the `header-click` event is used to open a menu or a dialog, set the `aria-haspopup` attribute
+ * on the `ui5-table-header-cell` correspondingly.
+ * This allows assistive technologies to properly announce the associated popup.
+ *
+ * ```html
+ * <ui5-table-header-cell interactive aria-haspopup="menu">Column Header</ui5-table-header-cell>
+ * ```
+ *
  * ### ES6 Module Import
  *
  * `import "@ui5/webcomponents/dist/TableHeaderCell.js";`
@@ -23,6 +33,9 @@ import type { Slot } from "@ui5/webcomponents-base/dist/UI5Element.js";
  * @public
  */
 declare class TableHeaderCell extends TableCellBase {
+    eventDetails: TableCellBase["eventDetails"] & {
+        "header-click": void;
+    };
     /**
      * Defines the width of the column.
      *
@@ -91,6 +104,21 @@ declare class TableHeaderCell extends TableCellBase {
      */
     popinHidden: boolean;
     /**
+     * Defines whether the column header is interactive.
+     *
+     * If set to `true`, the column header can be activated by a click, <kbd>Enter</kbd> or <kbd>Space</kbd>,
+     * which fires the `header-click` event and can be used, for example, to open a column menu.
+     * A hover effect is shown to signal the interactivity to the user.
+     *
+     * **Note:** If the click opens a menu or dialog, set the `aria-haspopup` attribute on the `ui5-table-header-cell`
+     * correspondingly. This allows assistive technologies to properly announce the associated popup.
+     *
+     * @default false
+     * @since 2.29.0
+     * @public
+     */
+    interactive: boolean;
+    /**
      * Defines the action of the column.
      *
      * **Note:** While multiple actions are technically possible, this is not supported.
@@ -101,11 +129,16 @@ declare class TableHeaderCell extends TableCellBase {
     action: Slot<TableHeaderCellActionBase>;
     _defaultSlot: HTMLSlotElement;
     _actionSlot: HTMLSlotElement;
-    ariaRole: string;
     _popinWidth: number;
+    get ariaRole(): string;
     get _sortIconComponent(): typeof Icon | undefined;
     get _sortIcon(): string | undefined;
     onBeforeRendering(): void;
+    _onclick(e: MouseEvent): Promise<void>;
+    _onkeydown(e: KeyboardEvent, eventOrigin: HTMLElement): void;
+    _onkeyup(e: KeyboardEvent, eventOrigin: HTMLElement): void;
+    _onpointerdown(e: PointerEvent): Promise<void>;
+    _setActive(deactivationEvent: string): void;
     get accessibilityInfo(): {
         children: HTMLSlotElement[];
     };

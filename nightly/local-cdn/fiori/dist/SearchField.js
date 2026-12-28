@@ -16,7 +16,7 @@ import SearchFieldCss from "./generated/themes/SearchField.css.js";
 import { isPhone } from "@ui5/webcomponents-base/dist/Device.js";
 import { isEnter, } from "@ui5/webcomponents-base/dist/Keys.js";
 import jsxRenderer from "@ui5/webcomponents-base/dist/renderer/JsxRenderer.js";
-import { SEARCH_FIELD_SCOPE_SELECT_LABEL, SEARCH_FIELD_CLEAR_ICON, SEARCH_FIELD_SEARCH_ICON, SEARCH_FIELD_LABEL, SEARCH_FIELD_PLACEHOLDER_WITH_SCOPE, } from "./generated/i18n/i18n-defaults.js";
+import { SEARCH_FIELD_SCOPE_SELECT_LABEL, SEARCH_FIELD_CLEAR_ICON, SEARCH_FIELD_SEARCH_ICON, SEARCH_FIELD_LABEL, SEARCH_FIELD_PLACEHOLDER_WITH_SCOPE, SHELLBAR_SEARCHFIELD_DESCRIPTION, } from "./generated/i18n/i18n-defaults.js";
 const SCREEN_WIDTH_BREAKPOINT = 450;
 /**
  * @class
@@ -211,6 +211,9 @@ let SearchField = SearchField_1 = class SearchField extends UI5Element {
             }
         }
         return this.placeholder;
+    }
+    get _effectiveAccessibleDescription() {
+        return this.accessibleDescription || SearchField_1.i18nBundle.getText(SHELLBAR_SEARCHFIELD_DESCRIPTION);
     }
     get _scopeIconAccessibleName() {
         const selectedScope = this.scopes.find((scope) => scope.value === this.scopeValue);

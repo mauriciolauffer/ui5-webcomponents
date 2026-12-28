@@ -12,7 +12,7 @@ import slot from "@ui5/webcomponents-base/dist/decorators/slot-strict.js";
 import i18n from "@ui5/webcomponents-base/dist/decorators/i18n.js";
 import { isLeft, isRight, isMinus, isPlus, isEnter, } from "@ui5/webcomponents-base/dist/Keys.js";
 import SideNavigationSelectableItemBase from "./SideNavigationSelectableItemBase.js";
-import { SIDE_NAVIGATION_ICON_COLLAPSE, SIDE_NAVIGATION_ICON_EXPAND, SIDE_NAVIGATION_OVERFLOW_ITEM_LABEL, SIDE_NAVIGATION_PARENT_ITEM_SELECTABLE_DESCRIPTION, } from "./generated/i18n/i18n-defaults.js";
+import { SIDE_NAVIGATION_ICON_COLLAPSE, SIDE_NAVIGATION_ICON_EXPAND, SIDE_NAVIGATION_OVERFLOW_ITEM_LABEL, SIDE_NAVIGATION_PARENT_ITEM_SELECTABLE_DESCRIPTION, SIDE_NAVIGATION_LIST_ITEM_TAG_TEXT, } from "./generated/i18n/i18n-defaults.js";
 import "@ui5/webcomponents/dist/Tag.js";
 // Templates
 import SideNavigationItemTemplate from "./SideNavigationItemTemplate.js";
@@ -60,6 +60,7 @@ let SideNavigationItem = SideNavigationItem_1 = class SideNavigationItem extends
         this.items.forEach(item => {
             item._parentDisabled = this.effectiveDisabled;
         });
+        this._syncTagWrapping();
     }
     get overflowItems() {
         return [this];
@@ -151,6 +152,12 @@ let SideNavigationItem = SideNavigationItem_1 = class SideNavigationItem extends
     }
     get hasTag() {
         return !!this.tag.length;
+    }
+    get _tagText() {
+        return this.tag[0]?.textContent?.trim() ?? "";
+    }
+    get _tagDescriptionText() {
+        return this.hasTag ? SideNavigationItem_1.i18nBundle.getText(SIDE_NAVIGATION_LIST_ITEM_TAG_TEXT, this._tagText) : undefined;
     }
     get _textId() {
         return `${this._id}-text`;

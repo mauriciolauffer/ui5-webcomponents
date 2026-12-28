@@ -139,6 +139,7 @@ declare class Toolbar extends UI5Element {
     minContentWidth: number;
     _groupingKey: string;
     _lastFocusedItem?: ToolbarItemBase | HTMLElement;
+    _overflowButtonWasFocused: boolean;
     ITEMS_WIDTH_MAP: Map<string, number>;
     static get styles(): string[];
     constructor();

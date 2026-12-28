@@ -165,7 +165,6 @@ declare class SideNavigation extends UI5Element {
     _onBeforeMenuClose(): void;
     _onMenuClose(): void;
     get accSideNavigationPopoverHiddenText(): string;
-    get ariaRoleDescNavigationList(): string;
     get navigationMenuPrimaryHiddenText(): string;
     get navigationMenuFooterHiddenText(): string;
     get overflowAccessibleName(): string;

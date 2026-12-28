@@ -81,7 +81,6 @@ declare class SearchItem extends ListItemBase {
      * @since 2.16.0
      */
     actions: Slot<HTMLElement>;
-    _markupText: string;
     static i18nBundle: I18nBundle;
     _onfocusin(e: FocusEvent): void;
     _onfocusout(): void;
@@ -92,7 +91,6 @@ declare class SearchItem extends ListItemBase {
     _handleTabNavigation(e: KeyboardEvent): boolean;
     _onDeleteButtonClick(): void;
     _onDeleteButtonKeyDown(e: KeyboardEvent): void;
-    onBeforeRendering(): void;
     get _deleteButtonTooltip(): string;
     get hasActions(): boolean;
 }

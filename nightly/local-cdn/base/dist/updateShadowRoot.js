@@ -11,7 +11,7 @@ const updateShadowRoot = (element) => {
         console.warn(`There is no shadow root to update`); // eslint-disable-line
         return;
     }
-    shadowRoot.adoptedStyleSheets = [getComponentStyles(), ...getConstructableStyle(ctor)];
+    shadowRoot.adoptedStyleSheets = [getComponentStyles(), ...getConstructableStyle(ctor), ...element.additionalStyleSheets];
     ctor.renderer(element, shadowRoot);
 };
 export default updateShadowRoot;

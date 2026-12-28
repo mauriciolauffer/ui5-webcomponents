@@ -189,7 +189,8 @@ let Tree = class Tree extends UI5Element {
         // set level to tree items
         this.walk((item, level, index) => {
             const parent = item.parentNode;
-            const ariaSetSize = (parent && parent.children.length) || this.items.length;
+            const parentItems = parent && "items" in parent ? parent.items : undefined;
+            const ariaSetSize = parentItems ? parentItems.length : this.items.length;
             item.setAttribute("level", level.toString());
             item.forcedSetsize = ariaSetSize;
             item.forcedPosinset = index + 1;

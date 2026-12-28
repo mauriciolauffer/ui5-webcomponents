@@ -80,6 +80,8 @@ declare class SideNavigationItem extends SideNavigationSelectableItemBase {
     get _selectableItemDescriptionId(): string;
     get _selectableItemDescriptionText(): string | undefined;
     get hasTag(): boolean;
+    get _tagText(): string;
+    get _tagDescriptionText(): string | undefined;
     get _textId(): string;
     get classesArray(): string[];
     get _selected(): boolean;

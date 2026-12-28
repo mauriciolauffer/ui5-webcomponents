@@ -226,7 +226,6 @@ declare class MenuItem extends ListItem implements IMenuItem {
         ariaChecked?: boolean;
         ariaLevel?: number;
         ariaLabel: string;
-        ariaLabelRadioButton: string;
         ariaSelectedText?: string;
         posinset?: number;
         setsize?: number;

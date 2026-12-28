@@ -62,6 +62,7 @@ import { TABLE_NO_DATA, } from "./generated/i18n/i18n-defaults.js";
  * * <kbd>F2</kbd> - Focuses the first tabbable element in the row
  * * <kbd>F7</kbd> - If focus position is remembered, moves focus to the corresponding focus position row, otherwise to the first tabbable element within the row
  * * <kbd>[Shift]Tab</kbd> - Move focus to the element in the tab chain outside the table
+ * * <kbd>Alt + Enter</kbd> - Triggers the navigation action of the row, if available
  *
  * If the focus is on a cell, the following keyboard shortcuts are available:
  * * <kbd>Down</kbd> - Navigates down
@@ -76,6 +77,7 @@ import { TABLE_NO_DATA, } from "./generated/i18n/i18n-defaults.js";
  * * <kbd>Enter</kbd> - Focuses the first tabbable cell content
  * * <kbd>F7</kbd> - If the focus is on an interactive element inside a row, moves focus to the corresponding row and remembers the focus position of the element within the row
  * * <kbd>[Shift]Tab</kbd> - Move focus to the element in the tab chain outside the table
+ * * <kbd>Alt + Enter</kbd> - Triggers the navigation action of the row, if available
  *
  * If the focus is on an interactive cell content, the following keyboard shortcuts are available:
  * * <kbd>Down</kbd> - Move the focus to the interactive element in the same column of the previous row, unless the focused element prevents the default
@@ -110,9 +112,11 @@ import { TABLE_NO_DATA, } from "./generated/i18n/i18n-defaults.js";
  * @ui5subcomponent TableHeaderCell
  * @ui5subcomponent TableHeaderCellActionAI
  * @ui5subcomponent TableHeaderRow
+ * @ui5subcomponent TableHeaderRowStatus
  * @ui5subcomponent TableRow
  * @ui5subcomponent TableRowAction
  * @ui5subcomponent TableRowActionNavigation
+ * @ui5subcomponent TableRowStatus
  * @ui5subcomponent TableSelection
  * @ui5subcomponent TableSelectionMulti
  * @ui5subcomponent TableSelectionSingle
@@ -193,6 +197,7 @@ let Table = Table_1 = class Table extends UI5Element {
         this.stickyTop = "0";
         this._invalidate = 0;
         this._renderNavigated = false;
+        this._renderStatus = false;
         this._events = ["keydown", "keyup", "click", "focusin", "focusout", "pointerdown", "dragstart", "dragenter", "dragleave", "dragover", "drop", "dragend"];
         this._poppedIn = [];
         this._containerWidth = 0;
@@ -215,18 +220,26 @@ let Table = Table_1 = class Table extends UI5Element {
         let alternateIndex = 0;
         const hasFlexibleColumns = this._hasFlexibleColumns;
         const rowActionCount = this.rowActionCount > 0 && this.rows.length > 0 ? this.rowActionCount : 0;
+        const headerStatus = this.headerRow[0]?._status;
+        this._renderStatus = !!headerStatus;
         this._renderNavigated = this.rows.some(row => row.navigated);
         [...this.headerRow, ...this.rows].forEach(row => {
             if (!row.isGroupRow()) {
                 row._rowActionCount = rowActionCount;
                 row._renderDummyCell = !hasFlexibleColumns;
                 row._renderNavigated = this._renderNavigated;
+                row._renderStatus = this._renderStatus;
                 row._alternate = this.alternateRowColors && alternateIndex++ % 2 === 0;
+                if (headerStatus && !row.isHeaderRow()) {
+                    const rowStatus = row._status;
+                    rowStatus && (rowStatus._design = headerStatus.design);
+                }
             }
             else {
                 row._rowActionCount = 0;
                 row._renderDummyCell = !hasFlexibleColumns && !this._hasPopin;
                 row._renderNavigated = false;
+                row._renderStatus = false;
                 row._alternate = false;
                 alternateIndex = 1;
             }
@@ -372,6 +385,7 @@ let Table = Table_1 = class Table extends UI5Element {
     }
     get styles() {
         const virtualizer = this._getVirtualizer();
+        const headerStatus = this.headerRow[0]?._status;
         const headerStyleMap = {};
         this.headerRow[0]?.cells.forEach(headerCell => {
             headerStyleMap[`--halign-${headerCell._id}`] = headerCell.horizontalAlign || "initial";
@@ -379,7 +393,9 @@ let Table = Table_1 = class Table extends UI5Element {
         return {
             table: {
                 "grid-template-columns": this._gridTemplateColumns,
-                "--row-height": virtualizer ? `${virtualizer.rowHeight}px` : "auto",
+                "--_ui5_table_row-height": virtualizer ? `${virtualizer.rowHeight}px` : "auto",
+                "--_ui5_table_status_width": headerStatus ? headerStatus._width : "0px",
+                "--_ui5_table_group_header_sticky": this.headerRow[0]?.cells[0]?.rowHeader ? "var(--_ui5_table_row_header_sticky)" : " ",
                 ...headerStyleMap,
             },
             spacer: {
@@ -394,9 +410,14 @@ let Table = Table_1 = class Table extends UI5Element {
         }
         const widths = [];
         const visibleHeaderCells = this.headerRow[0]._visibleCells;
+        // Status Cell Width
+        const headerStatus = this.headerRow[0]._status;
+        if (headerStatus) {
+            widths.push(headerStatus._width);
+        }
         // Selection Cell Width
         if (this._isRowSelectorRequired) {
-            widths.push("min-content");
+            widths.push("var(--_ui5_table_selection_cell_width)");
         }
         // Column Widths
         widths.push(...visibleHeaderCells.map(cell => {
@@ -479,7 +500,7 @@ __decorate([
         type: HTMLElement,
         "default": true,
         invalidateOnChildChange: {
-            properties: ["navigated", "position"],
+            properties: ["navigated", "position", "status"],
             slots: false,
         },
     })
@@ -529,6 +550,9 @@ __decorate([
 __decorate([
     property({ type: Boolean, noAttribute: true })
 ], Table.prototype, "_renderNavigated", void 0);
+__decorate([
+    property({ type: Boolean, noAttribute: true })
+], Table.prototype, "_renderStatus", void 0);
 __decorate([
     query("[ui5-drop-indicator]")
 ], Table.prototype, "dropIndicatorDOM", void 0);

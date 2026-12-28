@@ -5,10 +5,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 import { customElement, slotStrict as slot, property } from "@ui5/webcomponents-base/dist/decorators.js";
-import { isEnter } from "@ui5/webcomponents-base/dist/Keys.js";
+import { isEnter, isEnterAlt } from "@ui5/webcomponents-base/dist/Keys.js";
 import getActiveElement from "@ui5/webcomponents-base/dist/util/getActiveElement.js";
 import query from "@ui5/webcomponents-base/dist/decorators/query.js";
-import { toggleAttribute } from "./TableUtils.js";
+import { toggleAttribute, isFocusedElementInside } from "./TableUtils.js";
 import TableRowTemplate from "./TableRowTemplate.js";
 import TableRowBase from "./TableRowBase.js";
 import TableRowCss from "./generated/themes/TableRow.css.js";
@@ -66,11 +66,7 @@ let TableRow = class TableRow extends TableRowBase {
         if (e.button !== 0 || !this._isInteractive) {
             return;
         }
-        const composedPath = e.composedPath();
-        composedPath.splice(composedPath.indexOf(this));
-        await new Promise(resolve => setTimeout(resolve)); // wait for the focus to be set
-        const activeElement = getActiveElement();
-        if (!composedPath.includes(activeElement)) {
+        if (!await isFocusedElementInside(this, e)) {
             this._setActive("pointerup");
         }
     }
@@ -78,6 +74,13 @@ let TableRow = class TableRow extends TableRowBase {
         if (eventOrigin === this && this._isInteractive && isEnter(e)) {
             this._setActive("keyup");
             this._onclick();
+        }
+        else if ((eventOrigin === this || eventOrigin.hasAttribute("ui5-table-cell-base")) && isEnterAlt(e)) {
+            const navigationAction = this._navigationAction;
+            if (navigationAction?._isInteractive) {
+                navigationAction._fireClickEvent();
+                e.preventDefault();
+            }
         }
     }
     _onclick() {
@@ -99,10 +102,14 @@ let TableRow = class TableRow extends TableRowBase {
     get _isInteractive() {
         return this.interactive || (this._isSelectable && !this._hasSelector) || this._isNavigable;
     }
+    get _navigationAction() {
+        return this.actions.find(action => {
+            return action.hasAttribute("ui5-table-row-action-navigation") && !action.invisible;
+        });
+    }
     get _isNavigable() {
-        return this._fixedActions.find(action => {
-            return action.hasAttribute("ui5-table-row-action-navigation") && !action.invisible && !action._isInteractive;
-        }) !== undefined;
+        const action = this._navigationAction;
+        return !!action && !action._isInteractive;
     }
     get _rowIndex() {
         if (this.position !== undefined) {
@@ -171,7 +178,7 @@ let TableRow = class TableRow extends TableRowBase {
             return 0;
         }
         return [...this._flexibleActions, ...this._fixedActions].filter(action => {
-            return !action.invisible && action._isInteractive;
+            return !action.invisible && action._isInteractive && !action._isDisabled;
         }).length + (this._hasOverflowActions ? 1 : 0);
     }
     get _actionCellAccText() {
@@ -188,7 +195,7 @@ __decorate([
         "default": true,
         individualSlots: true,
         invalidateOnChildChange: {
-            properties: ["merged", "_popin", "_popinHidden"],
+            properties: ["merged", "_popin", "_popinHidden", "rowHeader"],
             slots: false,
         },
     })
@@ -197,8 +204,15 @@ __decorate([
     slot({
         type: HTMLElement,
         individualSlots: true,
+        invalidateOnChildChange: {
+            properties: ["disabled"],
+            slots: false,
+        },
     })
 ], TableRow.prototype, "actions", void 0);
+__decorate([
+    slot({ type: HTMLElement })
+], TableRow.prototype, "status", void 0);
 __decorate([
     property()
 ], TableRow.prototype, "rowKey", void 0);

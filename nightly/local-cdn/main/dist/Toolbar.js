@@ -100,6 +100,7 @@ let Toolbar = Toolbar_1 = class Toolbar extends UI5Element {
         // Snapshot of children's `overflowGroup` values, joined with "|". Tracks whether
         // the grouping decision has changed even when total content width has not.
         this._groupingKey = "";
+        this._overflowButtonWasFocused = false;
         this.ITEMS_WIDTH_MAP = new Map();
         this._onResize = this.onResize.bind(this);
         this._onCloseOverflow = this.closeOverflow.bind(this);
@@ -198,24 +199,33 @@ let Toolbar = Toolbar_1 = class Toolbar extends UI5Element {
         }
     }
     onBeforeRendering() {
-        if (getActiveElement() === this.overflowButtonDOM?.getFocusDomRef() && this.hideOverflowButton) {
-            const items = this.standardItems.filter(item => item.isToolbarNavigatable);
-            const lastItem = items.at(-1);
-            if (lastItem) {
-                this._lastFocusedItem = lastItem;
-                lastItem.focusForToolbarNavigation(false);
-            }
+        const activeEl = getActiveElement();
+        const overflowBtnFocusRef = this.overflowButtonDOM?.getFocusDomRef();
+        if (overflowBtnFocusRef && activeEl === overflowBtnFocusRef) {
+            this._overflowButtonWasFocused = true;
         }
         this.prePopulateAlwaysOverflowItems();
     }
     async onAfterRendering() {
         await renderFinished();
+        if (!this.isConnected) {
+            return;
+        }
         this.storeItemsWidth();
         this.processOverflowLayout();
         this.items.forEach(item => {
             this.addItemsAdditionalProperties(item);
         });
         this._reconcileLastFocusedItem();
+        if (this._overflowButtonWasFocused && this.hideOverflowButton) {
+            this._overflowButtonWasFocused = false;
+            const items = this.standardItems.filter(item => item.isToolbarNavigatable);
+            const lastItem = items.at(-1);
+            if (lastItem) {
+                this._lastFocusedItem = lastItem;
+                lastItem.focus();
+            }
+        }
     }
     /**
      * Drops the tracked re-entry item once it leaves the navigation chain

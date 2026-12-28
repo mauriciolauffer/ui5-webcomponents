@@ -47,7 +47,7 @@ __decorate([
     property()
 ], SuggestionItem.prototype, "additionalText", void 0);
 __decorate([
-    property()
+    property({ noAttribute: true })
 ], SuggestionItem.prototype, "markupText", void 0);
 SuggestionItem = __decorate([
     customElement({

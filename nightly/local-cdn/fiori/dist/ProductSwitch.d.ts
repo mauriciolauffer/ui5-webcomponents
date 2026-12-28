@@ -44,6 +44,21 @@ interface IProductSwitchItem extends HTMLElement, ITabbable {
  */
 declare class ProductSwitch extends UI5Element {
     /**
+     * Defines whether the component is in loading state.
+     * When set to `true`, the component displays a busy indicator over its content.
+     * @default false
+     * @public
+     * @since 2.29.0
+     */
+    loading: boolean;
+    /**
+     * Defines the delay in milliseconds, after which the busy indicator will show up for this component.
+     * @default 1000
+     * @public
+     * @since 2.29.0
+     */
+    loadingDelay: number;
+    /**
      * Indicates how many columns are displayed.
      * @private
      */
@@ -59,10 +74,6 @@ declare class ProductSwitch extends UI5Element {
     _handleResizeBound: ResizeObserverCallback;
     constructor();
     static i18nBundle: I18nBundle;
-    static get ROW_MIN_WIDTH(): {
-        ONE_COLUMN: number;
-        THREE_COLUMN: number;
-    };
     get _ariaLabelText(): string;
     onEnterDOM(): void;
     onExitDOM(): void;

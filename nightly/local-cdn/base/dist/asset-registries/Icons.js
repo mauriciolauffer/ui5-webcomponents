@@ -176,5 +176,29 @@ const _getRegisteredNames = async () => {
     await getIconData("business-suite/3d");
     return Array.from(registry.keys());
 };
-export { registerIconLoader, getIconData, getIconDataSync, getIconAccessibleName, registerIcon, unsafeRegisterIcon, _getRegisteredNames, };
+// Reverse map from internal versioned collection names to public canonical names.
+const versionedToCanonical = {
+    "SAP-icons-v4": "SAP-icons",
+    "SAP-icons-v5": "SAP-icons",
+    "tnt-v2": "SAP-TNT-Icons",
+    "tnt-v3": "SAP-TNT-Icons",
+    "business-suite-v1": "SAP-Business-Suite-Icons",
+    "business-suite-v2": "SAP-Business-Suite-Icons",
+};
+/**
+ * Returns all registered icon collections and their icon names, keyed by canonical collection name.
+ * Built-in SAP collections are mapped to their public names (e.g. "SAP-icons", "SAP-TNT-Icons",
+ * "SAP-Business-Suite-Icons"). Unknown collections are returned as-is and can be treated as custom.
+ * @public
+ */
+const getRegisteredIconCollections = () => {
+    const sets = Array.from(registry.keys()).reduce((result, key) => {
+        const [internalCollection, name] = key.split("/");
+        const collection = versionedToCanonical[internalCollection] ?? internalCollection;
+        (result[collection] ??= new Set()).add(name);
+        return result;
+    }, {});
+    return Object.fromEntries(Object.entries(sets).map(([collection, names]) => [collection, Array.from(names)]));
+};
+export { registerIconLoader, getIconData, getIconDataSync, getIconAccessibleName, registerIcon, unsafeRegisterIcon, getRegisteredIconCollections, _getRegisteredNames, };
 //# sourceMappingURL=Icons.js.map

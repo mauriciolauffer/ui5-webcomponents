@@ -202,6 +202,8 @@ declare class DateRangePicker extends DatePicker implements IFormInputElement {
      */
     _modifyDateValue(amount: number, unit: string, preserveDate?: boolean): Promise<void>;
     get _effectiveDelimiter(): string;
+    _getIntervalValueFormat(): DateFormat;
+    _getIntervalDisplayFormat(): DateFormat;
     _splitValueByDelimiter(value: string): string[];
     /**
      * The parser understands many formats, but we need one format

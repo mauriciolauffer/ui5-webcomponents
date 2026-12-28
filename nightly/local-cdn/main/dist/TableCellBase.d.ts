@@ -27,7 +27,24 @@ declare abstract class TableCellBase extends UI5Element {
     horizontalAlign?: `${TableCellHorizontalAlign}`;
     _popin: boolean;
     _popinHidden: boolean;
-    ariaRole: string;
+    /**
+     * Defines whether the cell identifies its row for assistive technologies.
+     * Set this on both the column header and the corresponding cells in each row.
+     *
+     * When the table's `overflowMode` is `Scroll`,
+     * it stays visible while the table is scrolled horizontally on viewports at least 600px wide.
+     * A divider is shown at its inline end only while the table is scrolled away from the inline start.
+     * On smaller viewports, it scrolls with the other data columns.
+     *
+     * **Note:** Only the first data column can be a row header, excluding selection and status columns.
+     * Setting this property on cells in other columns has no effect.
+     *
+     * @default false
+     * @since 2.30.0
+     * @private
+     */
+    rowHeader: boolean;
+    get ariaRole(): string;
     static i18nBundle: I18nBundle;
     onEnterDOM(): void;
     getFocusDomRef(): this;

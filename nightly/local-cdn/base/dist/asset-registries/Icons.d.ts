@@ -70,5 +70,13 @@ declare const getIconData: (iconName: string) => Promise<IconData | UnsafeIconDa
  */
 declare const getIconAccessibleName: (name: string | undefined) => Promise<string | undefined>;
 declare const _getRegisteredNames: () => Promise<string[]>;
-export { registerIconLoader, getIconData, getIconDataSync, getIconAccessibleName, registerIcon, unsafeRegisterIcon, _getRegisteredNames, };
-export type { IconData, UnsafeIconData, CollectionData, };
+/**
+ * Returns all registered icon collections and their icon names, keyed by canonical collection name.
+ * Built-in SAP collections are mapped to their public names (e.g. "SAP-icons", "SAP-TNT-Icons",
+ * "SAP-Business-Suite-Icons"). Unknown collections are returned as-is and can be treated as custom.
+ * @public
+ */
+declare const getRegisteredIconCollections: () => RegisteredIconCollections;
+export { registerIconLoader, getIconData, getIconDataSync, getIconAccessibleName, registerIcon, unsafeRegisterIcon, getRegisteredIconCollections, _getRegisteredNames, };
+type RegisteredIconCollections = Record<string, string[]>;
+export type { IconData, UnsafeIconData, CollectionData, RegisteredIconCollections, };

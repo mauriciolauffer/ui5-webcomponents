@@ -62,6 +62,9 @@ declare class NavigationMenuItem extends MenuItem {
     get isExternalLink(): boolean | "" | undefined;
     get _href(): string | undefined;
     get _tagContainerId(): string;
+    get _tagTextId(): string;
+    get _tagText(): string;
+    get _tagDescriptionText(): string | undefined;
     get _ariaDescribedByIds(): string;
     get _accInfo(): {
         role: import("@ui5/webcomponents-base/dist/types.js").AriaRole;
@@ -72,7 +75,6 @@ declare class NavigationMenuItem extends MenuItem {
         ariaChecked?: boolean;
         ariaLevel?: number;
         ariaLabel: string;
-        ariaLabelRadioButton: string;
         ariaSelectedText?: string;
         posinset?: number;
         setsize?: number;

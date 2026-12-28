@@ -12,7 +12,7 @@ function ShellBarSearchField() {
     _jsx("div", { class: "ui5-shellbar-search-field-area ui5-shellbar-gap-start", children: this.showSearchField && !this.showFullWidthSearch && (_jsx("div", { class: "ui5-shellbar-search-field", children: _jsx("slot", { name: "searchField" }) })) }));
 }
 function ShellBarSearchFieldFullWidth() {
-    return (_jsxs("div", { class: "ui5-shellbar-search-full-width-wrapper", children: [_jsx("div", { class: "ui5-shellbar-search-full-field", children: _jsx("slot", { name: "searchField" }) }), _jsx(Button, { class: "ui5-shellbar-cancel-button ui5-shellbar-gap-start", design: ButtonDesign.Transparent, onClick: this.handleCancelButtonClick, children: "Cancel" })] }));
+    return (_jsxs("div", { class: "ui5-shellbar-search-full-width-wrapper", children: [_jsx("div", { class: "ui5-shellbar-search-full-field", children: _jsx("slot", { name: "searchField" }) }), _jsx(Button, { class: "ui5-shellbar-cancel-button ui5-shellbar-gap-start", design: ButtonDesign.Transparent, onClick: this.handleCancelButtonClick, children: this.texts.cancel })] }));
 }
 function ShellBarSearchButton() {
     const searchAction = this.getAction("search");

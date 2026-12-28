@@ -25,4 +25,5 @@ declare class DateFormat extends DateFormatWrapped {
     static getDateInstance(oFormatOptions?: DateFormatOptions, oLocale?: LocaleWrapped): DateFormat;
     static getDateInstance(oLocale?: LocaleWrapped): DateFormat;
 }
+export type { DateFormatOptions };
 export default DateFormat;

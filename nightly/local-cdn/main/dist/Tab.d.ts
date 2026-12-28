@@ -2,7 +2,6 @@ import UI5Element from "@ui5/webcomponents-base/dist/UI5Element.js";
 import type { Slot, DefaultSlot } from "@ui5/webcomponents-base/dist/UI5Element.js";
 import type I18nBundle from "@ui5/webcomponents-base/dist/i18nBundle.js";
 import type { ITabbable } from "@ui5/webcomponents-base/dist/delegate/ItemNavigation.js";
-import type { AccessibilityAttributes } from "@ui5/webcomponents-base/dist/types.js";
 import "@ui5/webcomponents-icons/dist/error.js";
 import "@ui5/webcomponents-icons/dist/alert.js";
 import "@ui5/webcomponents-icons/dist/sys-enter-2.js";
@@ -128,7 +127,6 @@ declare class Tab extends UI5Element implements ITabbable, ITab {
     get _effectiveSlotName(): string | undefined;
     get _defaultSlotName(): "" | "disabled-slot";
     get hasOwnContent(): boolean;
-    get expandBtnAccessibilityAttributes(): Pick<AccessibilityAttributes, "hasPopup">;
     receiveStripInfo({ getElementInStrip, posinset, setsize, isInline, isTopLevelTab, mixedMode, }: TabContainerStripInfo): void;
     receiveOverflowInfo({ getElementInOverflow, style }: TabContainerOverflowInfo): void;
     /**
@@ -170,9 +168,6 @@ declare class Tab extends UI5Element implements ITabbable, ITab {
     _ondragend(e: DragEvent): void;
     captureRef(ref: HTMLElement & {
         realTabReference?: UI5Element;
-    } | null): void;
-    captureButtonRef(ref: HTMLElement & {
-        tab?: UI5Element;
     } | null): void;
 }
 export default Tab;

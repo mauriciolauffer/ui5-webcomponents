@@ -19,6 +19,9 @@ type ChangeInfo = {
 type InvalidationInfo = ChangeInfo & {
     target: UI5Element;
 };
+type StateChangeInfo = ChangeInfo & {
+    target: UI5Element;
+};
 type ChildChangeListener = (param: InvalidationInfo) => void;
 type SlotChangeListener = (this: HTMLSlotElement, ev: Event) => void;
 type SlottedChild = Record<string, any>;
@@ -71,8 +74,8 @@ declare abstract class UI5Element extends HTMLElement {
     };
     __id?: string;
     _suppressInvalidation: boolean;
-    _changedState: Array<ChangeInfo>;
     _invalidationEventProvider: EventProvider<InvalidationInfo, void>;
+    _stateChangeEventProvider: EventProvider<StateChangeInfo, void>;
     _componentStateFinalizedEventProvider: EventProvider<void, void>;
     _inDOM: boolean;
     _fullyConnected: boolean;
@@ -172,6 +175,20 @@ declare abstract class UI5Element extends HTMLElement {
      * @public
      */
     detachInvalidate(callback: (param: InvalidationInfo) => void): void;
+    /**
+     * Attach a callback that will be executed whenever the component state is changed
+     *
+     * @param callback
+     * @public
+     */
+    attachStateChange(callback: (param: StateChangeInfo) => void): void;
+    /**
+     * Detach the callback that is executed whenever the component state is changed
+     *
+     * @param callback
+     * @public
+     */
+    detachStateChange(callback: (param: StateChangeInfo) => void): void;
     /**
      * Callback that is executed whenever a monitored child changes its state
      *
@@ -292,6 +309,10 @@ declare abstract class UI5Element extends HTMLElement {
      */
     focus(focusOptions?: FocusOptions): Promise<void>;
     /**
+     * @private
+     */
+    _focusDomRef(focusOptions?: FocusOptions): void;
+    /**
      *
      * @public
      * @param name - name of the event
@@ -398,6 +419,13 @@ declare abstract class UI5Element extends HTMLElement {
      */
     static styles: ComponentStylesData;
     /**
+     * Instance-specific styles appended after the component styles on each render.
+     * Read after onBeforeRendering; stylesheet creation and caching belong to the component.
+     * Return an empty array to remove previous contributions on the next render.
+     * @private
+     */
+    get additionalStyleSheets(): readonly CSSStyleSheet[];
+    /**
      * Returns an array with the dependencies for this UI5 Web Component, which could be:
      *  - composed components (used in its shadow root)
      *  - slotted components that the component may need to communicate with
@@ -448,4 +476,4 @@ declare abstract class UI5Element extends HTMLElement {
 declare const instanceOfUI5Element: (object: any) => object is UI5Element;
 export default UI5Element;
 export { instanceOfUI5Element, };
-export type { ChangeInfo, InvalidationInfo, Renderer, SlottedChild, };
+export type { ChangeInfo, InvalidationInfo, StateChangeInfo, Renderer, SlottedChild, };

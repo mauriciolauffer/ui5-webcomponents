@@ -85,7 +85,11 @@ let ShellBarSearch = ShellBarSearch_1 = class ShellBarSearch extends Search {
         return isPhone() ? domRef?.querySelector(`[ui5-responsive-popover] input`) : super.nativeInput;
     }
     getSearchButtonDomRef() {
-        return this.shadowRoot?.querySelector(".ui5-shell-search-field-button") ?? null;
+        if (this.collapsed) {
+            return this.shadowRoot?.querySelector(".ui5-shell-search-field-button") ?? null;
+        }
+        // When expanded there is no toggle button - the search input is the focusable target.
+        return this.nativeInput ?? null;
     }
     _onfocusin() {
         super._onfocusin();
